@@ -1,38 +1,163 @@
 {
   "version": 1,
-  "checked_at": "2026-12-26T04:23:05.775Z",
+  "checked_at": "2026-12-26T17:00:32.000Z",
   "reports": [
     {
       "id": "github",
       "mode": "api",
       "status": "partial",
-      "count": 8,
+      "count": 25,
       "organizations": 13,
-      "checked_at": "2026-12-26T04:11:09.013Z"
+      "checked_at": "2026-12-26T17:00:32.000Z",
+      "error": "配置中的 mindspore-lab 搜索返回 422，复查仍无法通过。"
     },
     {
       "id": "x",
       "mode": "index",
       "status": "partial",
       "count": 5,
-      "checked_at": "2026-12-26T04:11:09.013Z"
+      "checked_at": "2026-12-26T17:00:32.000Z",
+      "handles_searched": 96,
+      "error": "2 条上轮链接本轮未能重新确认，已保留。公开索引不能确认完整时间线。"
+    },
+    {
+      "id": "field-x",
+      "mode": "index",
+      "status": "partial",
+      "count": 20,
+      "checked_at": "2026-12-26T17:00:32.000Z",
+      "deep_group": 0,
+      "deep_attempted": 16,
+      "deep_checked": 10,
+      "deep_failed": 6,
+      "failed_handles": [
+        "karpathy",
+        "jensenhuang",
+        "chelseabfinn",
+        "thom_wolf",
+        "anjjei",
+        "du_yilun"
+      ],
+      "error": "6 个账号仅取得范围不足的索引或较早的快照。"
     },
     {
       "id": "x-discovery",
       "mode": "index",
       "status": "partial",
-      "count": 6,
-      "checked_at": "2026-12-26T04:11:09.013Z"
-    },
-    {
-      "id": "field-x",
-      "status": "partial",
-      "checked_at": "2026-12-26T04:23:05.775Z",
-      "mode": "index",
-      "count": 19
+      "count": 26,
+      "checked_at": "2026-12-26T17:00:32.000Z",
+      "error": "Advance Intelligence 的 12 月 26 日归档暂不可用。已检查当日 FollowAtlas 与 NEWS21。"
     }
   ],
   "items": [
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "deepseek-ai/deepseek-harness",
+      "company": "DeepSeek",
+      "region": "cn",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "published_at": "2026-12-26T16:14:27.000Z",
+      "title_zh": "DeepSeek Harness 0.4.0 首个候选版加入会话全文搜索",
+      "summary_zh": "可检索对话正文及工具调用记录。标题、翻译和自动审查等任务可以单独选用辅助模型，工作区也支持多个本地目录。",
+      "evidence_url": "https://github.com/deepseek-ai/deepseek-harness",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "opendatalab/MinerU",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.5-released",
+      "published_at": "2026-12-26T15:22:46.000Z",
+      "title_zh": "MinerU 4.5.5 修复 Apple 芯片 Mac 首次加载版面模型卡住的问题",
+      "summary_zh": "新版在并行加载前预热模型权重，降低文档入库和解析服务启动时卡住的风险。文档库也会同步监听目录内的子文件夹重命名和移动。",
+      "evidence_url": "https://github.com/opendatalab/MinerU",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "InternLM/lmdeploy",
+      "company": "InternLM",
+      "region": "cn",
+      "url": "https://github.com/InternLM/lmdeploy/commit/0b449d4a089c533a558b4ee7205d12b3bd9a21b8",
+      "published_at": "2026-12-26T12:19:19.000Z",
+      "title_zh": "LMDeploy 合并并行执行 GLM 解码输入投影的改动",
+      "summary_zh": "新提交将 GLM 门控投影按已捕获的 MTP 解码批次处理，并在 CUDA 图重放时让门控投影和 QKV 投影重叠执行。",
+      "evidence_url": "https://github.com/InternLM/lmdeploy",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "ggml-org/llama.cpp",
+      "company": "llama.cpp",
+      "region": "global",
+      "url": "https://github.com/ggml-org/llama.cpp/commit/9835ebd03ce75497e8c6ab04397d1ef4a5c47ebe",
+      "published_at": "2026-12-26T09:03:03.000Z",
+      "title_zh": "llama.cpp 为两代 Intel 平台启用 XMX 推理内核",
+      "summary_zh": "SYCL 后端在 Panther Lake 和 Wildcat Lake 上启用使用 XMX 的 ESIMD 内核。",
+      "evidence_url": "https://github.com/ggml-org/llama.cpp",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "QwenLM/qwen-code",
+      "company": "阿里通义 / Qwen",
+      "region": "cn",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "published_at": "2026-12-26T07:10:05.000Z",
+      "title_zh": "Qwen Code 0.32.0 支持 SSH 工作区及会话迁移",
+      "summary_zh": "托管智能体可使用 SSH 存储上的独立工作树。服务端可发送会话包，网页控制台新增会话级智能体团队面板。",
+      "evidence_url": "https://github.com/QwenLM/qwen-code",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "opendatalab/MinerU",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.4-released",
+      "published_at": "2026-12-26T05:31:17.000Z",
+      "title_zh": "MinerU 4.5.4 改用 WebP 压缩扫描件区域切图",
+      "summary_zh": "团队在一份 36 页合成扫描件上测得，切图处理用时从 2.56 秒降至 0.28 秒，默认结果包由 7.12 MB 降至 1.16 MB。",
+      "evidence_url": "https://github.com/opendatalab/MinerU",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
     {
       "channel": "github",
       "mode": "commit",
@@ -53,6 +178,45 @@
     {
       "channel": "github",
       "mode": "release",
+      "repo": "erfanzar/inferrax",
+      "company": "Inferrax",
+      "region": "global",
+      "url": "https://github.com/erfanzar/inferrax/releases/tag/v0.1.1",
+      "published_at": "2026-12-26T00:51:59.000Z",
+      "title_zh": "Inferrax 0.1.1 在 Apple Silicon 加入共享 INT8 KV 缓存",
+      "summary_zh": "Rust 和 Metal 推理引擎支持 Inkling-2 和 Inkling-2-Mini，并加入 DFlash2 推测解码。项目报告称，INT8 模式约可将 Qwen4 的 KV 缓存内存和带宽需求减半。",
+      "evidence_url": "https://github.com/erfanzar/inferrax",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/AntLingAGI/status/2136548667024883920",
+      "published_at": "2026-12-25T19:44:32.030Z",
+      "title_zh": "蚂蚁开放 Ling-3.3-flash 多模态模型权重",
+      "summary_zh": "模型采用 MIT 许可，总参数 5600 亿，每词元激活 250 亿。支持文本、图片和视频输入，上下文窗口为 100 万词元。",
+      "handle": "AntLingAGI",
+      "person": "Ant Ling",
+      "org": "蚂蚁集团 / inclusionAI",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-25/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true,
+      "cross_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+    },
+    {
+      "channel": "github",
+      "mode": "release",
       "repo": "opendatalab/MinerU",
       "company": "OpenDataLab",
       "region": "cn",
@@ -63,6 +227,81 @@
       "evidence_url": "https://github.com/opendatalab/MinerU",
       "topics": [
         "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/theo/status/2136532744041607632",
+      "published_at": "2026-12-25T18:41:15.695Z",
+      "title_zh": "Theo 开源为 AI 编程智能体设计的 t3os",
+      "summary_zh": "这个早期项目基于 Ubuntu，默认无桌面。每个智能体线程需要图形界面时可按需创建独立的虚拟显示器。",
+      "handle": "theo",
+      "person": "Theo Browne",
+      "org": "T3 Tools",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-25/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true,
+      "cross_url": "https://github.com/pingdotgg/t3os"
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "stablyai/orca",
+      "company": "Orca",
+      "region": "global",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.323",
+      "published_at": "2026-12-25T17:04:15.000Z",
+      "title_zh": "Orca 1.4.323 加入 Claude 子智能体追踪",
+      "summary_zh": "可查看子智能体的指令、步骤和结果，固定常用机器人及集中查看待处理请求。",
+      "evidence_url": "https://github.com/stablyai/orca",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "vllm-project/vllm",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "published_at": "2026-12-25T10:21:27.000Z",
+      "title_zh": "vLLM 0.36.0 扩大跨硬件的 Qwen4 MoE 支持",
+      "summary_zh": "新版让 Qwen4 MoE 可在 NVIDIA、AMD ROCm 和 Intel XPU 上部署，同时新增 Molmo3 多模态及 Cohere Transcribe 2.0 等模型支持。",
+      "evidence_url": "https://github.com/vllm-project/vllm",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "Tencent/AngelSpec",
+      "company": "腾讯混元",
+      "region": "cn",
+      "url": "https://github.com/Tencent/AngelSpec/commit/a82c5bd89cdff9f984692b93e90fb1ebf5777af5",
+      "published_at": "2026-12-25T09:08:23.000Z",
+      "title_zh": "腾讯公开 Hy4.1 Flash 的 DFly2.1 草稿模型训练与导出代码",
+      "summary_zh": "AngelSpec 加入 DFly2.1 的训练和导出流程，对应 Hy4.1 Flash 用来做推测解码的草稿模型。",
+      "evidence_url": "https://github.com/Tencent/AngelSpec",
+      "topics": [
+        "ai",
+        "chips",
         "open-source"
       ],
       "reviewed": true
@@ -87,6 +326,24 @@
     {
       "channel": "github",
       "mode": "release",
+      "repo": "opendatalab/Sciverse-Agent-Tools",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/Sciverse-Agent-Tools/releases/tag/v1.6.0",
+      "published_at": "2026-12-25T08:04:45.000Z",
+      "title_zh": "Sciverse Agent Tools 1.6 增加学术搜索过滤选项",
+      "summary_zh": "面向智能体的学术搜索工具新增硬性过滤和资源类型加权，支持透传 12 项筛选条件。",
+      "evidence_url": "https://github.com/opendatalab/Sciverse-Agent-Tools",
+      "topics": [
+        "ai",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
       "repo": "Tencent/WeKnora",
       "company": "腾讯",
       "region": "cn",
@@ -100,6 +357,27 @@
         "open-source"
       ],
       "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/benenzhu/status/2136367972872761387",
+      "published_at": "2026-12-25T07:46:31.187Z",
+      "title_zh": "Inferact 披露用智能体优化 AMD MI355X 推理的初步结果",
+      "summary_zh": "团队称 Agent V 重写 vLLM 的部分推理内核后，在并发 4 到 48 的区间达到或超过 GPT-Ada 的此前测试结果。完整结果仍待提交。",
+      "handle": "benenzhu",
+      "person": "Benen Zhu",
+      "org": "Inferact",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-25/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "chips",
+        "research"
+      ],
+      "reviewed": true,
+      "cross_url": "https://x.com/vllm_project/status/2136375615737786449"
     },
     {
       "channel": "x",
@@ -140,6 +418,46 @@
       ],
       "reviewed": true,
       "beat": "产品与商业化"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/elonmusk/status/2136222634945790377",
+      "published_at": "2026-12-24T22:08:59.925Z",
+      "title_zh": "马斯克称 Grok 4.8 将采用 1.8 万亿参数循环模型",
+      "summary_zh": "他称该版本已进入强化学习阶段，另一个 3.6 万亿参数的循环模型已开始训练。公开帖披露的是训练进度和测试版计划。",
+      "handle": "elonmusk",
+      "person": "Elon Musk",
+      "org": "xAI",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-24/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "company"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/ArtificialAnlys/status/2136162065693966674",
+      "published_at": "2026-12-24T18:08:19.090Z",
+      "title_zh": "Artificial Analysis 上线 48 小时机器学习研究评测 DeepRSI v1.1",
+      "summary_zh": "评测包含 13 项真实机器学习研究任务，由独立验证程序评分。首轮 Claude Opus 5.6（max）取得 1987 Elo，在 7 项任务上得分最高。",
+      "handle": "ArtificialAnlys",
+      "person": "Artificial Analysis",
+      "org": "Artificial Analysis / Hillclimb",
+      "evidence_url": "https://followatlas.ai/en/discover/2026-12-25",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "research"
+      ],
+      "reviewed": true,
+      "cross_url": "https://artificialanalysis.ai/articles/deeprsi-v1-1"
     },
     {
       "channel": "x",
@@ -204,6 +522,27 @@
       "beat": "多模态与视频"
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/NaceAI/status/2136139949028360536",
+      "published_at": "2026-12-24T16:40:26.066Z",
+      "title_zh": "Nace.AI 发布多模态判断模型 Drex Max v2.5",
+      "summary_zh": "模型可通过 API 接收文本和图像，输入定价为每百万词元 0.035 美元。Nace 公布其在 Artificial Analysis Decision Index 上取得 81 分。",
+      "handle": "NaceAI",
+      "person": "Nace AI",
+      "org": "Nace.AI",
+      "evidence_url": "https://teapawt.org/NaceAI/status/2136139949028360536",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://www.nace.ai/blog/drex-max-v2-5"
+    },
+    {
       "channel": "github",
       "mode": "commit",
       "repo": "adaptyteam/paywall-expert",
@@ -246,6 +585,27 @@
       "channel": "x",
       "mode": "index",
       "region": "cn",
+      "url": "https://x.com/OpenBMB/status/2136101592537702450",
+      "published_at": "2026-12-24T14:08:01.166Z",
+      "title_zh": "OpenBMB 与面壁智能发布 MiniCPM-o 5.5 API",
+      "summary_zh": "模型在交互中可同时处理音视频输入、生成语音并调用工具。团队也在技术开放日展示了它在 M4 iPad 上的运行效果。",
+      "handle": "OpenBMB",
+      "person": "OpenBMB",
+      "org": "OpenBMB / 面壁智能",
+      "evidence_url": "https://teapawt.org/OpenBMB/status/2136101592537702450",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://github.com/OpenBMB/MiniCPM-o"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
       "url": "https://x.com/boosterobotics/status/2136086050728710620",
       "published_at": "2026-12-24T13:06:15.710Z",
       "title_zh": "加速进化让 Codex 和 Claude Code 在模拟球场对阵",
@@ -279,6 +639,27 @@
         "open-source"
       ],
       "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/TencentHunyuan/status/2135963306020180200",
+      "published_at": "2026-12-24T04:58:31.091Z",
+      "title_zh": "腾讯混元开放 Hy4.1 Flash 权重",
+      "summary_zh": "模型支持图文输入和最长 100 万词元上下文。腾讯同时提供 INT4 权重，并报告模型在 OSWorld 2.1 上取得 74.9%。",
+      "handle": "TencentHunyuan",
+      "person": "Tencent Hy",
+      "org": "腾讯混元",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-23/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true,
+      "cross_url": "https://huggingface.co/tencent/Hy4.1-flash"
     },
     {
       "channel": "x",
@@ -321,6 +702,27 @@
       ],
       "reviewed": true,
       "beat": "模型与研究"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/dakshgup/status/2135828435364933912",
+      "published_at": "2026-12-23T20:02:35.421Z",
+      "title_zh": "Greptile 发布 v6 代码审查工具和公开评测集",
+      "summary_zh": "新版按代码库和变更选择多种模型做审查。随版本开放的 Validation Bench v0.1 包含从 36 个开源仓库收集的 1,046 个已验证缺陷。",
+      "handle": "dakshgup",
+      "person": "Daksh Gupta",
+      "org": "Greptile",
+      "evidence_url": "https://www.teapawt.org/dakshgup/status/2135828435364933912",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "research"
+      ],
+      "reviewed": true,
+      "cross_url": "https://www.greptile.com/blog/greptile-v6"
     },
     {
       "channel": "x",
@@ -385,6 +787,48 @@
       ],
       "reviewed": true,
       "beat": "具身与机器人"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/jerryjliu0/status/2135799652658368740",
+      "published_at": "2026-12-23T18:08:13.089Z",
+      "title_zh": "LlamaIndex 更新多日后台办公评测 BackOfficeBench",
+      "summary_zh": "榜首 Gemini 4 Neon 通过了 71 个模拟工作日中的 48 个。在 20 家模拟公司中，它完整通过了 5 家的多日任务。",
+      "handle": "jerryjliu0",
+      "person": "Jerry Liu",
+      "org": "LlamaIndex",
+      "evidence_url": "https://teapawt.org/jerryjliu0/status/2135799652658368740",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "research"
+      ],
+      "reviewed": true,
+      "cross_url": "https://backofficebench.ai/",
+      "beat": "智能体与编程"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/aelluswamy/status/2135787140839551427",
+      "published_at": "2026-12-23T17:18:30.039Z",
+      "title_zh": "Tesla AI 负责人确认一辆 Cybercab 自行驶抵客户处",
+      "summary_zh": "Tesla AI 副总裁称，该车在没有车内驾驶员的情况下完成交付。客户也公开发布了车辆到达的视频。",
+      "handle": "aelluswamy",
+      "person": "Ashok Elluswamy",
+      "org": "Tesla",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-23/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "robotics",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://x.com/MattHolm3/status/2135781925860110636"
     },
     {
       "channel": "x",
@@ -511,6 +955,44 @@
       "beat": "产品与商业化"
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/boosterobotics/status/2135680997341684206",
+      "published_at": "2026-12-23T10:16:43.457Z",
+      "title_zh": "加速进化展示 T2 人形机器人用双臂完成套环操作",
+      "summary_zh": "演示中，T2 使用 Skydive 控制双臂夹爪拾取彩环，再将彩环套到木柱上。",
+      "handle": "boosterobotics",
+      "person": "Booster Robotics",
+      "org": "加速进化",
+      "evidence_url": "https://www.teapaw.org/boosterobotics/status/2135680997341684206",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "robotics"
+      ],
+      "reviewed": true,
+      "cross_url": "https://robottoday.com/industry-briefing/booster-robotics-shows-booster-t2-using-skydive-for-a-ring-toss-challenge/21226"
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "boraiks/illustrate",
+      "company": "illustrate",
+      "region": "global",
+      "url": "https://github.com/boraiks/illustrate",
+      "published_at": "2026-12-23T07:22:47.000Z",
+      "title_zh": "illustrate 开源用智能体制作交互剖视图的工具",
+      "summary_zh": "项目把设备名等输入变成可交互的剖视图，让读者探索内部零件与工作原理。",
+      "evidence_url": "https://github.com/boraiks/illustrate",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
       "channel": "github",
       "mode": "commit",
       "repo": "ComposioHQ/botstack",
@@ -549,6 +1031,24 @@
       ],
       "reviewed": true,
       "beat": "具身与机器人"
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "openai/codex",
+      "company": "OpenAI",
+      "region": "global",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+      "published_at": "2026-12-23T01:47:07.000Z",
+      "title_zh": "Codex CLI 0.180.0 新增长任务跟踪与推理强度选项",
+      "summary_zh": "终端界面和非交互模式可持续跟踪长时间运行的 MCP 任务。命令行也可为执行和审查指定推理强度。",
+      "evidence_url": "https://github.com/openai/codex",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
     },
     {
       "channel": "x",
@@ -596,6 +1096,27 @@
       "channel": "x",
       "mode": "index",
       "region": "global",
+      "url": "https://x.com/ZyphraAI/status/2135482871704134108",
+      "published_at": "2026-12-22T21:09:26.624Z",
+      "title_zh": "Zyphra 开放 ZONOS3-Small 音频模型权重",
+      "summary_zh": "模型采用 Apache 2.0 许可，总参数 610 亿，每词元激活 39 亿。它把语音生成、转写和音频问答合并到同一个模型中。",
+      "handle": "ZyphraAI",
+      "person": "Zyphra",
+      "org": "Zyphra",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true,
+      "cross_url": "https://www.zyphra.com/our-work/zonos3-small"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
       "url": "https://x.com/Tim_Dettmers/status/2135448100978201016",
       "published_at": "2026-12-22T18:51:16.637Z",
       "title_zh": "FlashCUA 在单张 B300 上把电脑操作延迟降至约 100 毫秒",
@@ -613,6 +1134,90 @@
       ],
       "reviewed": true,
       "beat": "开源与推理"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/HeyGen/status/2135423369830961229",
+      "published_at": "2026-12-22T17:13:00.272Z",
+      "title_zh": "HeyGen 发布供外部智能体使用的视频工作环境",
+      "summary_zh": "用户可通过连接 HeyGen 的智能体调用视频模型、数字人和剪辑工具。项目文件会保留，便于后续继续编辑。",
+      "handle": "HeyGen",
+      "person": "HeyGen",
+      "org": "HeyGen",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://www.heygen.com/heygen-computer"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/MistralAI/status/2135411818650534072",
+      "published_at": "2026-12-22T16:27:06.256Z",
+      "title_zh": "Mistral 成立面向开放科学的研究团队 Discovery",
+      "summary_zh": "团队将与外部研究者合作，开发和评估面向科研工作的 AI 工具。",
+      "handle": "MistralAI",
+      "person": "Mistral AI",
+      "org": "Mistral AI",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "company",
+        "research"
+      ],
+      "reviewed": true,
+      "cross_url": "https://mistral.ai/news/mistral-discovery/"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/cognition/status/2135408967232991441",
+      "published_at": "2026-12-22T16:15:46.425Z",
+      "title_zh": "Cognition 将编程智能体 Devin 带到 iPhone 和 iPad",
+      "summary_zh": "用户可以在移动端分派任务、查看会话结果和进度。任务在 Devin 的远程环境运行。",
+      "handle": "cognition",
+      "person": "Cognition",
+      "org": "Cognition",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://apps.apple.com/us/app/devin/id6803634474"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/VivixLabs_HQ/status/2135396256805523833",
+      "published_at": "2026-12-22T15:25:16.023Z",
+      "title_zh": "Vivix 开启 A1.2 实时交互视频模型的定向预览",
+      "summary_zh": "团队展示了可在交互中实时响应用户的全身数字角色，A1.2 目前采用邀请预览。",
+      "handle": "VivixLabs_HQ",
+      "person": "Vivix.AI",
+      "org": "Vivix Labs",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://studio.vivix.ai/model-a1.2-preview"
     },
     {
       "channel": "x",
@@ -657,6 +1262,42 @@
       "beat": "早期投资"
     },
     {
+      "channel": "github",
+      "mode": "release",
+      "repo": "sgl-project/sglang",
+      "company": "SGLang",
+      "region": "global",
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+      "published_at": "2026-12-22T05:08:06.000Z",
+      "title_zh": "SGLang 1.0.1 新增多个开权模型的部署支持",
+      "summary_zh": "新增 Qwen4-35B-A3B、Mistral-Large-4、Inkling-2 和腾讯 Hy4 系列支持，并提供对应部署指引。",
+      "evidence_url": "https://github.com/sgl-project/sglang",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "wikieden/EmbodiedRT",
+      "company": "EmbodiedRT",
+      "region": "global",
+      "url": "https://github.com/wikieden/EmbodiedRT/releases/tag/v0.2.1",
+      "published_at": "2026-12-22T02:50:36.000Z",
+      "title_zh": "EmbodiedRT 0.2.1 加入具身模型自动识别",
+      "summary_zh": "Rust 运行时可读取多种机器人模型权重附带的配置，自动识别模型架构和动作维度，并支持覆盖推理精度。",
+      "evidence_url": "https://github.com/wikieden/EmbodiedRT",
+      "topics": [
+        "ai",
+        "robotics",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
       "channel": "x",
       "mode": "index",
       "region": "cn",
@@ -673,6 +1314,24 @@
       "topics": [
         "ai",
         "people"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "google/GNM",
+      "company": "Google",
+      "region": "global",
+      "url": "https://github.com/google/GNM/commit/fb0cc0063fead75e37700e6064b3b279f98426f5",
+      "published_at": "2026-12-21T21:46:58.000Z",
+      "title_zh": "Google GNM 模型目录加入全身人体模型预览",
+      "summary_zh": "新提交为 GNM v4 的公开形状接口增加 Body 变体，扩展此前以头部为主的参数化人体模型。",
+      "evidence_url": "https://github.com/google/GNM",
+      "topics": [
+        "ai",
+        "research",
+        "open-source"
       ],
       "reviewed": true
     },
@@ -742,6 +1401,27 @@
       "channel": "x",
       "mode": "index",
       "region": "global",
+      "url": "https://x.com/claudeai/status/2135097185549070631",
+      "published_at": "2026-12-21T19:36:51.879Z",
+      "title_zh": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
+      "summary_zh": "两款模型进入 Claude 应用和 API，词元价格沿用各自的 5.5 版本。Anthropic 称 Opus 的视觉和空间理解有所改善。",
+      "handle": "claudeai",
+      "person": "Claude",
+      "org": "Anthropic",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
       "url": "https://x.com/theworldlabs/status/2135080019978551330",
       "published_at": "2026-12-21T18:28:39.288Z",
       "title_zh": "World Labs 展示 Martel，用一张图片生成可编辑的三维场景",
@@ -755,6 +1435,24 @@
       "topics": [
         "ai",
         "people"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "SuhZhang/AsyncRUA",
+      "company": "新加坡国立大学 xML Lab",
+      "region": "global",
+      "url": "https://github.com/SuhZhang/AsyncRUA",
+      "published_at": "2026-12-21T16:41:39.000Z",
+      "title_zh": "新加坡国立大学团队开源 AsyncRUA 机器人策略研究代码",
+      "summary_zh": "项目公开检查点和测试数据，用异步执行减少机器人动作间的等待，并在 LIBERO 仿真任务上报告单任务耗时。",
+      "evidence_url": "https://github.com/SuhZhang/AsyncRUA",
+      "topics": [
+        "ai",
+        "robotics",
+        "open-source"
       ],
       "reviewed": true
     },
@@ -798,6 +1496,67 @@
       ],
       "reviewed": true,
       "beat": "开源与推理"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/noahrshinn/status/2134997324795658280",
+      "published_at": "2026-12-21T13:00:03.220Z",
+      "title_zh": "Instinct 接入 Amazon 官方购物能力",
+      "summary_zh": "用户可在 Instinct 对话里按需求和预算研究、比较商品，并前往 Amazon 完成结账。",
+      "handle": "noahrshinn",
+      "person": "Noah Shinn",
+      "org": "Instinct",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "product"
+      ],
+      "reviewed": true,
+      "cross_url": "https://www.aboutamazon.com/news/retail/amazon-instinct-alexa-for-shopping"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/hublabs/status/2134464971623063746",
+      "published_at": "2026-12-20T01:44:40.333Z",
+      "title_zh": "Hub Labs 发布从单目视频重建头手运动的 HubWorld",
+      "summary_zh": "模型从单个摄像头拍摄的视频中估计头部和双手的三维运动。团队公开了技术报告、基准结果和交互样例。",
+      "handle": "hublabs",
+      "person": "Hub",
+      "org": "Hub Labs",
+      "evidence_url": "https://teapawt.org/hublabs/status/2134464971623063746",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "robotics",
+        "research"
+      ],
+      "reviewed": true,
+      "cross_url": "https://hub.xyz/research/hubworld"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/_Claudiu_Musat/status/2134294596129628585",
+      "published_at": "2026-12-19T14:27:39.650Z",
+      "title_zh": "Claudiu Musat 与团队加入 Google Gemma",
+      "summary_zh": "Musat 在本人公开帖中表示，团队从 Google DeepMind 内部转入 Gemma，接下来将重点研究智能体的长程任务。",
+      "handle": "_Claudiu_Musat",
+      "person": "Claudiu Musat",
+      "org": "Google DeepMind / Gemma",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-19/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people",
+        "research"
+      ],
+      "reviewed": true
     }
   ]
 }
