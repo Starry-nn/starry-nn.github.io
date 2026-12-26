@@ -33,7 +33,7 @@ function updateLanguage(chinese,save){
   for(const [s,en,cn] of [
     ['#primary','Portfolio','导航'],['.menu','Menu','菜单'],['.forward','Next view','下一个场景'],
     ['.scenes','Terminal views','航站楼场景'],['.modes','Flight board','航班大屏'],['.views','Layout','布局'],['.photos','Next photo','下一张照片'],
-    ['.copy','Copy email address','复制邮箱地址'],['[data-close]','Close','关闭']
+    ['.telephone','Email Nan Yao','给姚楠发邮件'],['.copy','Copy email address','复制邮箱地址'],['[data-close]','Close','关闭']
   ]){$(s).setAttribute('aria-label',lang([en,cn]))}
   all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.lang==='zh')===zh)));
   all('.cv').forEach(a=>a.href='../Nan_Yao_Resume_'+(zh?'CN':'EN')+'.pdf');
@@ -165,7 +165,7 @@ const roomLinks=['#experience','#work','#cafe'];
 const roomCtas=[['Flight board','航班大屏'],['See projects','查看项目'],['Café menu','咖啡厅菜单']];
 const roomCopy=[
   [$('.intro p').textContent,$('.intro p').dataset.zh],
-  ['Six gates, from my first course on AI to the tools I build to track it.','六个登机口，从我参与策划的 AI 公开课，到我用来追踪行业动态的工具。'],
+  ['Six gates, from an AI course I co-led to the tools I use to follow new companies.','六个登机口，从我参与策划的 AI 公开课，到我用来追踪行业动态的工具。'],
   ['Time between flights? Try a small project over coffee, or browse my open-source picks.','转机时喝杯咖啡，试试我的小工具，或者翻一翻我挑的开源项目。']
 ];
 
@@ -248,7 +248,7 @@ function syncScroll(){
   const line=mast.clientHeight+30;
   for(const [a,target] of links){
     const b=target.getBoundingClientRect();
-    if(b.top<=line&&b.bottom>line)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+    if((scrollY+innerHeight>=document.documentElement.scrollHeight-2)?target.id==='contact':b.top<=line&&b.bottom>line)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
   }
 }
 window.addEventListener('scroll',syncScroll,{passive:true});

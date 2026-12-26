@@ -411,3 +411,10 @@ button.flight:hover .station strong,button.flight:focus-visible .station strong{
  .pass-label{font-size:10px}
  .pass-label svg{width:2.3em}
 }
+.telephone img{transition:transform .45s var(--ease)}
+.telephone:hover img{transform:translateY(-.5vw)}
+html[lang^=zh] .flight:has(.active) .landing b{width:1.12em}
+@media(max-width:760px){
+ .panel{border-radius:9px}
+ .timetable h2{color:var(--alabaster)}
+}

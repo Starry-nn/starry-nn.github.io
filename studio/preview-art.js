@@ -30,7 +30,7 @@ const covers=(()=>{
     </g></g>`);
   const sync=page('#493025',`
     <defs><linearGradient id="fold" x1="0%" y1="0%" x2="98%" y2="10%"><stop stop-color="#fffcf7"/><stop offset=".35" stop-color="#ffe698"/><stop offset=".7" stop-color="#d38a29"/><stop offset="1" stop-color="#81390d"/></linearGradient></defs>
-    <g transform="translate(765 248) rotate(-34)"><g class="sync-shape">
+    <g transform="translate(792 220) rotate(-34)"><g class="sync-shape">
     ${many(22,(i,t)=>'<rect x="-53" y="-375" width="108" height="348" rx="53" fill="url(#fold)" transform="rotate('+(i*360/22)+') skewX(15)"/>')}
     </g></g>
     ${label(49,440,87,'Adaptive','#fff',-.067)}${label(49,520,87,'Sync','#fff',-.067)}
