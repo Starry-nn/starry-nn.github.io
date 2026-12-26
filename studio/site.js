@@ -28,6 +28,7 @@ function updateLanguage(chinese,save){
   const offset=topSection&&topSection.getBoundingClientRect().top;
   zh=chinese;
   root.lang=zh?'zh-CN':'en';
+  for(const el of all('.mast .brand,.walk-link'))el.href='./?lang='+(zh?'zh':'en');
   document.title=lang(['Nan Yao — Starry · AI Venture, Product & Media','姚楠 Nan Yao — Starry · AI 创投、产品与媒体']);
   for(const [el,en,cn] of pairs)el.textContent=zh?cn:en;
   for(const [s,en,cn] of [
@@ -332,3 +333,4 @@ if(initialRole!==-1||initialProject!==-1){
     history.replaceState(null,'',url);
   },{once:true});
 }
+if(query.get('graphics')==='unavailable')document.getElementById('graphics-warning').hidden=false;
