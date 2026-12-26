@@ -12,11 +12,13 @@ function fallback(error){
 
 async function launch(){
  const [T,{design},{free,slide,route}]=await Promise.all([
-   import('./three.js'),import('./scene.js'),import('./path.js'),
+   import('./three.js'),import('./scene.js?v=3'),import('./path.js'),
    ...['186px Book','italic 257px Book','700 40px Grotesk','43px Grotesk'].map(s=>document.fonts.load(s))
  ]);
  const walk=$('#walk'),canvas=$('#world'),room=$('#room'),map=$('#plan'),inspect=$('#inspect'),stop=$('#stop'),stick=$('#stick'),step=$('#step');
- const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+ const config={antialias:true,alpha:false,powerPreference:'high-performance'};
+ const gl=canvas.getContext('webgl2',config)||canvas.getContext('webgl',config);
+ const renderer=gl?new T.WebGLRenderer({canvas,context:gl,...config}):(await import('./software.js')).software(canvas);
  const {scene,camera,targets,refresh,zs}=await design(renderer);
  const {PI,sin,cos,hypot,abs,atan2,min,max}=Math,clamp=(n,a,b)=>max(a,min(b,n));
  const easeAngle=n=>atan2(sin(n),cos(n));
@@ -303,13 +305,16 @@ async function launch(){
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
-  ratio=min(devicePixelRatio,1.8,Math.sqrt(2100000/(w*h)));
+  ratio=renderer.isSoftware?min(1.48,Math.sqrt(1950000/(w*h))):min(devicePixelRatio,1.8,Math.sqrt(2100000/(w*h)));
   drawRatio=0;camera.aspect=w/h;
   camera.fov=clamp(65+(1.28-w/h)*32,62,90);camera.updateProjectionMatrix();
   paint()
  }
  function render(){
-  const scale=ratio*(slow>=4&&(moving()||drag)?.62:1);
+  const active=moving()||drag?.turned;
+  let scale=ratio;
+  if(active&&renderer.isSoftware)scale=min(.83,Math.sqrt(218000/(canvas.clientWidth*canvas.clientHeight)));
+  else if(active&&slow>=4)scale=ratio*.62;
   if(scale!==drawRatio){
    renderer.setSize(Math.round(canvas.clientWidth*scale),Math.round(canvas.clientHeight*scale),false);
    drawRatio=scale
@@ -354,5 +359,5 @@ async function launch(){
  }
  setLocale();resize();
  if(!motion.matches){pos.z=16.8;approach=performance.now()}
- render();walk.classList.add('ready');
+ render();if(approach)approach=performance.now();walk.classList.add('ready');
 }

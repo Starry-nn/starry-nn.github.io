@@ -29,8 +29,10 @@ export function daylight(scene,renderer){
   c.fillStyle='#fff';c.fillRect(210,12,120,35)
  });
  room.mapping=T.EquirectangularReflectionMapping;
+ if(!renderer.isSoftware){
  const pmrem=new T.PMREMGenerator(renderer);scene.environment=pmrem.fromEquirectangular(room).texture;
- pmrem.dispose();room.dispose();
+ pmrem.dispose();}
+ room.dispose();
  scene.fog=new T.FogExp2(0xffe4c4,.005);
  const fill=new T.HemisphereLight(0xfff5ee,0xffd1b4,.85);scene.add(fill);
  const sun=new T.DirectionalLight(0xffead0,2.82);sun.position.set(19,11,-23);sun.target.position.set(0,0,-3);scene.add(sun,sun.target);sun.castShadow=true;

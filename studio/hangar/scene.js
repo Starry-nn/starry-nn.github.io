@@ -1,7 +1,7 @@
 import {exhibits} from './exhibits.js';
 import * as T from './three.js';
 import {P,batch} from './build.js';
-import {daylight,outside} from './sky.js';
+import {daylight,outside} from './sky.js?v=3';
 import {architecture} from './architecture.js';
 import {aircraft} from './aircraft.js';
 import {cafe} from './cafe.js';
