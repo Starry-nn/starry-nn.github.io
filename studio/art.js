@@ -72,13 +72,15 @@ function setupPrint(){
     frame=0;
     if(!img.naturalWidth||!print.classList.contains('zoom'))return;
     const size=img.naturalWidth, area=size*.147;
-    const r=lens.width/2,step=lens.width/n;
+    const step=lens.width/n, r=lens.width/2;
+    const crop=matchMedia('(max-width:760px)').matches?(print.offsetHeight-print.offsetWidth)/2:0;
+    const srcX=(x*print.offsetWidth+crop)/print.offsetHeight*size;
     const u=x*print.offsetWidth-lens.offsetWidth/2,v=y*print.offsetHeight-lens.offsetHeight/2;
     lens.style.transform='translate('+u+'px,'+v+'px)';
     s.fillStyle='#fff';s.fillRect(0,0,n,n);
-    s.drawImage(img,x*size-area/2,y*size-area/2,area,area,0,0,n,n);
+    s.drawImage(img,srcX-area/2,y*size-area/2,area,area,0,0,n,n);
     let data;
-    try{data=s.getImageData(0,0,n,n).data}catch{ctx.drawImage(img,x*size-area/2,y*size-area/2,area,area,0,0,lens.width,lens.height);return}
+    try{data=s.getImageData(0,0,n,n).data}catch{ctx.drawImage(img,srcX-area/2,y*size-area/2,area,area,0,0,lens.width,lens.height);return}
     ctx.fillStyle='#fff';ctx.fillRect(0,0,lens.width,lens.height);
     for(let layer=0;layer<2;layer++){
       ctx.fillStyle=layer?'#151311':'#ff3c00';

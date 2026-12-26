@@ -37,21 +37,21 @@ sup{margin-left:3px;vertical-align:top;font-size:.64em;letter-spacing:0}
 .contact-link:hover::after,.cv:hover::after,.bio .link:hover::after{animation:draw .6s var(--ease)}
 @keyframes draw{0%{transform-origin:right;transform:scaleX(1)}49%{transform-origin:right;transform:scaleX(0)}50%{transform-origin:left;transform:scaleX(0)}100%{transform-origin:left;transform:scaleX(1)}}
 .menu,.mobile-contact{display:none}
-#hero{position:relative;isolation:isolate;display:flex;align-items:center;height:100vh;height:100svh;min-height:max(630px,55vw);max-height:76vw;border-bottom:1px solid var(--black);overflow:clip}
+#hero{position:relative;isolation:isolate;background:var(--paper);display:flex;align-items:center;height:100vh;height:100svh;min-height:max(630px,56.5vw);max-height:76vw;border-bottom:1px solid var(--black)}
 .intro{position:relative;z-index:1;pointer-events:none;margin:1vw 0 0 var(--gap)}
 .intro>*{pointer-events:auto}
 .eyebrow{gap:1.22em;letter-spacing:.11em}
 .eyebrow em{font:inherit;color:#7d7b73}
 h1,h2,h3{font-family:var(--serif);font-weight:400}
-h1{line-height:.95;font-size:15.7vw;letter-spacing:-.075em;margin:.065em 0 .14em -.046em;white-space:nowrap;word-spacing:-.045em}
+h1{line-height:.95;font-size:15.5vw;letter-spacing:-.075em;margin:.065em 0 .14em -.046em;white-space:nowrap;word-spacing:-.045em}
 h1 i,h2 i{letter-spacing:-.066em}
 .intro p{font-size:clamp(20px,1.8vw,36px);letter-spacing:-.037em;line-height:1.29;width:20em;max-width:39vw;text-wrap:balance}
 .actions{margin-top:clamp(28px,2.65vw,55px);gap:clamp(27px,2.5vw,46px);font-size:clamp(15px,1.15vw,21px)}
 .pill{padding:.94em 1.63em;border-radius:4em;background:var(--black);color:white;gap:1.4em;line-height:1.2;width:max-content;transition:background .26s,transform .26s}
 .pill:hover{background:#373732;transform:translateY(-2px)}
 .pill:hover .arrow{transform:translateY(3px)}
-.print{position:absolute;width:min(53.6vw,89%);height:auto;aspect-ratio:1;right:-1.9vw;bottom:0;display:block;mix-blend-mode:multiply;cursor:zoom-in;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.print img{width:100%;height:auto;filter:var(--process,none);transform-origin:45% 100%;animation:open-print 1.35s var(--ease) backwards}
+.print{position:absolute;--size:53vw;width:49.6%;height:var(--size);right:0;bottom:0;overflow:clip;display:block;mix-blend-mode:multiply;cursor:zoom-in;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.print img{width:100%;height:100%;object-fit:cover;object-position:left center;filter:brightness(1.017) var(--process,brightness(1));transform-origin:45% 100%;animation:open-print 1.35s var(--ease) backwards}
 .print[aria-pressed=true]{cursor:zoom-out}
 .print:focus-visible{outline-offset:-12px}
 @keyframes open-print{from{transform:translateY(3%) rotate(3deg);opacity:.18}}
@@ -96,7 +96,7 @@ details{border-bottom:1px solid var(--rule)}details:first-child{border-top:1px s
 summary{display:grid;align-items:center;grid-template-columns:1fr auto;gap:.4em 1em;cursor:pointer;list-style:none;padding:clamp(18px,1.8vw,42px) 0}
 summary::-webkit-details-marker{display:none}
 summary strong{font-weight:400;font-size:clamp(24px,2.15vw,54px);letter-spacing:-.046em;line-height:1.13}
-summary .arrow{grid-column:2;grid-row:1/3;width:1.6em;height:1.6em;stroke-width:1.4}
+summary .arrow{grid-column:2;grid-row:1/3;margin-right:.5em;width:1.6em;height:1.6em;stroke-width:1.4}
 summary:hover .arrow,details[open] .arrow{color:var(--ink)}
 details[open] .arrow{transform:rotate(45deg)}
 summary small{font-size:clamp(14px,1.08vw,22px);color:var(--grey)}
@@ -130,7 +130,7 @@ html:has(dialog[open]){overflow:hidden}
 dialog{padding:0;border:0;box-shadow:0 25px 120px #0002;color:var(--black);background:var(--paper);width:min(690px,92vw);max-width:100%;max-height:91vh;max-height:91dvh;overscroll-behavior:contain;--pad:clamp(24px,4vw,55px)}
 dialog::backdrop{background:rgba(21,20,17,.46)}
 dialog[open]{animation:reveal .36s var(--ease)}
-@keyframes reveal{from{opacity:0;transform:translateY(24px)}}
+@keyframes reveal{from{transform:translateY(24px)}}
 .case-head{position:sticky;top:0;padding:15px var(--pad);border-bottom:1px solid var(--rule);background:var(--paper);z-index:1}
 .case-head .round{width:39px;height:39px;border-color:var(--black)}
 #story{padding:clamp(23px,3vw,44px) var(--pad) 32px}
@@ -148,15 +148,16 @@ html[lang^=zh] h2 i{font-style:normal;letter-spacing:inherit}
 html[lang^=zh] .project-name{letter-spacing:-.025em}
 html[lang^=zh] .actions{font-size:clamp(14px,1.1vw,22px)}
 @media(min-aspect-ratio:17/10) and (min-width:901px){
- .print{width:49.6vw;right:-.5vw;bottom:-1.5vw}
+ .print{--size:47vw;width:47%}
  .intro{margin-top:1.8vw}
  .colophon{bottom:1.6vw}
 }
 @media(max-aspect-ratio:4/3) and (min-width:761px){
  #hero{max-height:87vw}
- .print{width:60vw;right:-9vw}
+ .print{--size:59vw;width:49%}
  .intro{margin-top:-4vw}
 }
+@media(max-width:1160px){.inks span{display:none}}
 @media(max-width:1000px){
  .toolbar{gap:2vw}.mast{font-size:14px}
  .intro p{font-size:2.22vw}
@@ -189,7 +190,8 @@ html[lang^=zh] .actions{font-size:clamp(14px,1.1vw,22px)}
  html[lang^=zh] .intro p{line-height:1.54;font-size:clamp(15px,4.1vw,21px)}
  .intro .actions,html[lang^=zh] .intro .actions{margin-top:clamp(20px,2.85svh,32px);font-size:clamp(14px,3.64vw,17px);gap:7.5vw}
  .pill{padding:.92em 1.39em;gap:1.08em}
- .print{width:min(108vw,calc(var(--h) - 249px - 37vw));height:auto;right:-4vw;bottom:0}
+ .print{--size:min(108vw,calc(var(--h) - 249px - 37vw));width:min(100%,var(--size));height:var(--size);bottom:0}
+ .print img{object-position:center}
  .colophon{font-size:10px;bottom:max(12px,env(safe-area-inset-bottom))}
  .inks span{display:none}.inks{gap:0}
  .clock{gap:6px}.clock svg{width:15px;height:15px}
@@ -200,7 +202,7 @@ html[lang^=zh] .actions{font-size:clamp(14px,1.1vw,22px)}
  h2,.experience h2{font-size:clamp(47px,11.4vw,74px)}
  html[lang^=zh] .section-head h2,html[lang^=zh] :is(.experience,.bio) h2{font-size:clamp(36px,9.4vw,62px)}
  .section-head{margin-bottom:28px;align-items:center}
- .views{gap:0;margin:0 -7px 0 0}.views button{padding:11px 8px}.views span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.views svg{width:17px;height:17px}
+ .views{gap:0;margin:0}.views button{padding:11px 8px}.views span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.views svg{width:17px;height:17px}
  .projects{grid-template-columns:minmax(0,1fr);gap:35px}
  .project-name{font-size:clamp(23px,6.2vw,30px)}
  .meta{padding-top:15px;column-gap:12px;font-size:14px}

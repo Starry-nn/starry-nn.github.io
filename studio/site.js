@@ -96,7 +96,7 @@ all('[data-view]').forEach(b=>b.onclick=()=>{
 });
 all('[data-color]').forEach(b=>b.onclick=()=>{
   root.dataset.ink=b.dataset.color;
-  root.style.setProperty('--process',b.dataset.color==='vermilion'?'none':'url(#'+b.dataset.color+')');
+  root.style.setProperty('--process',b.dataset.color==='vermilion'?'brightness(1)':'url(#'+b.dataset.color+')');
   all('[data-color]').forEach(el=>el.setAttribute('aria-pressed',String(b===el)));
 });
 $('.photos').onclick=()=>{photo=(photo+1)%photos.length;setPhoto()};
