@@ -80,6 +80,26 @@ const insights = [
   {id:"latent-agent-experience",region:"global",person:"Akshat Bubna",handle:"Latent Space",org:"Modal",categories:["ai","people"],kind:"深度访谈",date:"07.08",title:"Modal CTO：基础设施要从开发者体验转向 Agent Experience",summary:"Akshat Bubna 讨论 Agent 为什么需要新的沙箱、弹性算力、状态管理和权限接口，而不是直接复用传统云开发流程。",signal:"未来基础设施的主要用户可能部分变成模型，API 可发现性和安全默认值会直接影响采用。",source:"Latent Space",url:"https://www.latent.space/archive"}
 ];
 
+// The two public channels have their own checkpoint and may refresh between
+// main feed builds. Failure must never suppress the rest of the archive.
+async function loadChannels() {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const response = await fetch("./data/channels.json", {cache:"no-store", signal:controller.signal});
+    if (!response.ok) throw new Error("channel snapshot missing");
+    const value = await response.json();
+    if (value.version !== 1 || !Array.isArray(value.items) || !Array.isArray(value.reports)
+        || !Number.isFinite(Date.parse(value.checked_at))) throw new Error("bad channel snapshot");
+    return value;
+  } catch {
+    return {items:[], reports:[], unavailable:true};
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+loadChannels().then(function initialize(channels) {
 const pipeline = window.SIGNAL_PIPELINE || {status:{},items:[]};
 const radarCompanyRules = [
   [/deepseek/i,"DeepSeek"],[/manus/i,"Manus"],[/anthropic|claude/i,"Anthropic"],[/openai|chatgpt/i,"OpenAI"],
@@ -139,9 +159,11 @@ const isRadarDuplicateOfVerified = item => events.some(event => {
   const sameProject = projectKey.length >= 4 && eventTitleKey.includes(projectKey);
   return sameUrl || sameKey || sameTitle || (sameCompany && (sameProject || sameSignalTitle(item.project || item.kind, event.title)));
 });
+const isGithubSignal = item => item.channel === "github" || /github/i.test([item.source_id,item.source_type,item.source].join(" ")) || /^https?:\/\/(?:www\.)?github\.com\//i.test(item.url || "");
+const isXSignal = item => item.channel === "x" || /^(?:(core|extended)-x|x-discovery)$/i.test(item.source_id || "") || /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/\d+/i.test(item.url || "") || /^x\s*\//i.test(item.source || "");
 const radarItems = (pipeline.items || [])
   .filter(item => item.language !== "en" || item.translation_ready || item.title_zh)
-  .filter(item => !isRadarDuplicateOfVerified(item))
+  .filter(item => isXSignal(item) || isGithubSignal(item) || !isRadarDuplicateOfVerified(item))
   .map(item => ({...item,title:item.title_zh || item.title,summary:item.summary_zh || item.summary,categories:item.topics || [],date:item.date || "01.01",company:inferRadarCompany(item),project:inferRadarProject(item),kind:inferRadarKind(item)}));
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[character]);
 const safeUrl = value => /^https?:\/\//i.test(String(value || "")) ? String(value) : "#";
@@ -162,8 +184,6 @@ const dialog = document.querySelector("#detailDialog");
 const dialogContent = document.querySelector("#dialogContent");
 const eventDate = item => item.published_at ? new Date(item.published_at) : new Date(`2026-${item.date.replace(".", "-")}T12:00:00Z`);
 const sortNewest = (a,b) => eventDate(b) - eventDate(a) || Number(b.importance || b.taste_score || b.score || 0) - Number(a.importance || a.taste_score || a.score || 0);
-const isGithubSignal = item => /github/i.test(`${item.source_id || ""} ${item.source_type || ""} ${item.source || ""}`) || /^https?:\/\/(?:www\.)?github\.com\//i.test(String(item.url || ""));
-const isXSignal = item => item.channel === "x" || /(?:^|\b)(?:core-x|extended-x)\b/i.test(String(item.source_id || "")) || /(?:x\.com|twitter\.com)/i.test(String(item.url || "")) || /^x\s*\//i.test(String(item.source || ""));
 const isUnattributed = value => /未归属|其他项目|其他公司|其他机构|^其他$/i.test(String(value || ""));
 const githubHistory = Array.isArray(pipeline.github_history) ? pipeline.github_history : [];
 const signalProject = item => item.project || item.label || item.kind || "公司与技术动态";
@@ -199,13 +219,47 @@ const mondayKey = item => {
   shanghaiDay.setUTCDate(shanghaiDay.getUTCDate() - weekday + 1);
   return shanghaiDay.toISOString().slice(0, 10);
 };
-const allSignals = [...events, ...insights, ...radarItems];
-// Pre-create the current Shanghai week every Monday, even before the first
-// item is collected. This keeps the weekly navigation stable and gives the
-// scheduled 14:00 run a visible landing section on a quiet news morning.
+const nyDate = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"2-digit",day:"2-digit"});
+const nyTime = new Intl.DateTimeFormat("zh-CN",{timeZone:"America/New_York",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false});
+const laneItems = channels.items.filter(item => {
+  if (!item || !Number.isFinite(Date.parse(item.published_at)) || !item.title_zh) return false;
+  if (item.channel === "x") return /^https:\/\/x\.com\/\w{1,15}\/status\/\d{17,19}$/.test(item.url);
+  return item.channel === "github" && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+(?:\/|$)/i.test(item.url);
+}).map(item => ({
+  ...item, title:item.title_zh, summary:item.summary_zh, project:item.repo,
+  date:nyDate.format(new Date(item.published_at)).replace("/","."),
+  kind:item.channel === "x" ? (item.mode === "official" ? "X API · 原帖" : "公开索引") :
+       ({release:"正式版本",commit:"功能提交",new:"新仓库"}[item.mode] || "仓库动态"),
+  categories:Array.isArray(item.topics) ? item.topics : [], source:item.channel === "x" ? "X" : "GitHub"
+}));
+const uniqueBy = (list, key) => {
+  const seen = new Set();
+  return list.filter(item => {
+    const id = key(item);
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+};
+const pool = [...laneItems, ...events, ...insights, ...radarItems];
+const xSignals = uniqueBy(pool.filter(isXSignal), item =>
+  String(item.url || "").match(/\/status\/(\d+)/)?.[1] || item.url || item.id || item.title);
+// The old popularity table remains accessible in the separate archive.
+const ghWeeks = new Set(laneItems.filter(isGithubSignal).map(mondayKey));
+const githubWeekKey = item => {
+  const path = String(item.url || "").match(/^https?:\/\/(?:www\.)?github\.com\/([\w.-]+\/[\w.-]+)/i);
+  const repo = item.repo || path?.[1];
+  return repo ? mondayKey(item) + "/" + repo.toLowerCase() : canonicalSignalUrl(item.url) || item.id || item.title;
+};
+const githubSignals = uniqueBy(pool.filter(item => isGithubSignal(item) && !isXSignal(item) &&
+  !(item.source_id === "github-cn-top" && ghWeeks.has(mondayKey(item)))).sort(sortNewest),
+  githubWeekKey);
+const ordinary = item => !isGithubSignal(item) && !isXSignal(item);
+const allSignals = [...events.filter(ordinary), ...insights.filter(ordinary), ...radarItems.filter(ordinary), ...githubSignals, ...xSignals];
 const currentWeekKey = mondayKey({published_at:new Date().toISOString()});
 const weekKeys = [...new Set([currentWeekKey, ...allSignals.map(mondayKey)])].sort((a,b) => b.localeCompare(a));
-let activeWeek = weekKeys[0];
+const requestedWeek = new URLSearchParams(location.search).get("week");
+let activeWeek = weekKeys.includes(requestedWeek) ? requestedWeek : currentWeekKey;
 let activeRegion = "all";
 let activeTopic = "all";
 let activeCompany = "all";
@@ -226,7 +280,7 @@ function filteredEvents() {
 
 function filteredInsights() {
   const query = search.value.trim().toLowerCase();
-  return insights.filter(item => !isXSignal(item)).filter(item => {
+  return insights.filter(ordinary).filter(item => {
     const weekMatch = activeWeek === "all" || mondayKey(item) === activeWeek;
     const regionMatch = activeRegion === "all" || item.region === activeRegion;
     const topicMatch = activeTopic === "all" || item.categories.includes(activeTopic);
@@ -236,15 +290,15 @@ function filteredInsights() {
   });
 }
 
-function filteredX() {
-  const query = search.value.trim().toLowerCase();
-  return [...insights.filter(isXSignal), ...radarItems.filter(isXSignal)].filter(item => {
-    const weekMatch = activeWeek === "all" || mondayKey(item) === activeWeek;
-    const regionMatch = activeRegion === "all" || item.region === activeRegion;
-    const topicMatch = activeTopic === "all" || (item.categories || item.topics || []).includes(activeTopic);
-    const companyMatch = activeCompany === "all" || `${item.company || ""} ${item.org || ""}`.includes(activeCompany);
-    const haystack = `${item.person || item.author || ""} ${item.handle || ""} ${item.company || ""} ${item.org || ""} ${item.title_zh || item.title || ""} ${item.summary_zh || item.summary || ""} ${item.kind || ""} ${item.source || ""}`.toLowerCase();
-    return weekMatch && regionMatch && topicMatch && companyMatch && haystack.includes(query);
+function filterLane(items) {
+  const query = search.value.trim().toLowerCase().replace(/^@/, "");
+  return items.filter(item => {
+    const matches = (activeWeek === "all" || mondayKey(item) === activeWeek) &&
+      (activeRegion === "all" || item.region === activeRegion) &&
+      (activeTopic === "all" || (item.categories || item.topics || []).includes(activeTopic)) &&
+      (activeCompany === "all" || [item.company, item.org].includes(activeCompany));
+    return matches && [item.company, item.project, item.org, item.repo, item.handle, item.person, item.author,
+      item.title, item.summary, item.kind, item.source, item.url].join(" ").toLowerCase().includes(query);
   }).sort(sortNewest);
 }
 
@@ -264,8 +318,8 @@ function weekLabel(key, compact = false) {
   if (key === "all") return "全部周次";
   const start = new Date(`${key}T12:00:00Z`);
   const end = new Date(start);
-  end.setDate(end.getDate() + 6);
-  const range = `${start.getMonth()+1}/${start.getDate()}-${end.getMonth()+1}/${end.getDate()}`;
+  end.setUTCDate(end.getUTCDate() + 6);
+  const range = `${start.getUTCMonth()+1}/${start.getUTCDate()}-${end.getUTCMonth()+1}/${end.getUTCDate()}`;
   return compact ? range : `${range} · 周一至周日`;
 }
 
@@ -274,9 +328,9 @@ function renderWeekFilters() {
     const inWeek = item => key === "all" || mondayKey(item) === key;
     const weekSignals = [...events.map(normalizedEvent), ...radarItems.map(normalizedRadar)];
     const weekCompany = weekSignals.filter(item=>inWeek(item) && !isGithubSignal(item) && !isXSignal(item)).length;
-    const weekGithub = weekSignals.filter(item=>inWeek(item) && isGithubSignal(item)).length;
-    const weekX = [...insights.filter(isXSignal), ...radarItems.filter(isXSignal)].filter(item=>inWeek(item)).length;
-    const weekInsights = (key === "all" ? insights : insights.filter(item=>mondayKey(item)===key)).filter(item=>!isXSignal(item)).length;
+    const weekGithub = githubSignals.filter(inWeek).length;
+    const weekX = xSignals.filter(inWeek).length;
+    const weekInsights = (key === "all" ? insights : insights.filter(item=>mondayKey(item)===key)).filter(ordinary).length;
     return `<button class="week-button ${key === activeWeek ? "active" : ""}" type="button" data-week="${key}"><span>${key === "all" ? "ARCHIVE" : index === 1 ? "LATEST" : "WEEK"}</span><strong>${weekLabel(key, true)}</strong><small>${weekCompany} 公司动态 + ${weekGithub} GitHub + ${weekX} X + ${weekInsights} 观察</small></button>`;
   }).join("");
 }
@@ -302,8 +356,38 @@ function renderCompanyProjects(items) {
   return projects.map(([project,projectItems])=>`<section class="company-project"><header class="company-project-head"><div><span>PROJECT</span><strong>${escapeHtml(project)}</strong></div><small>${projectItems.length} 条</small></header>${projectItems.sort(sortNewest).map(renderSignalRow).join("")}</section>`).join("");
 }
 
+function coverage(channel) {
+  if (channels.unavailable) return "本次读取失败 · 仅显示主站已有记录";
+  const reports = channels.reports.filter(r => r && (channel === "x" ? ["x","core-x","extended-x","x-discovery"].includes(r.id) : r.id === "github"));
+  if (!reports.length) return "本轮未检查";
+  const stale = Date.now() - Date.parse(channels.checked_at) > 48 * 3600000;
+  const status = reports.every(r=>r.status === "error") ? "采集失败 · 保留历史" :
+    reports.some(r=>r.status !== "ok") ? "部分覆盖" : "已检查";
+  return [status, nyTime.format(new Date(channels.checked_at)) + " ET", stale && "超过 48 小时未更新"].filter(Boolean).join(" · ");
+}
+
+function noResults(channel, list) {
+  const filtered = search.value.trim() || [activeTopic, activeRegion, activeCompany].some(value => value !== "all");
+  if (filtered) return "当前筛选条件下没有匹配内容。";
+  const recent = list.slice().sort(sortNewest)[0];
+  const note = recent ? ' <button class="jump-week" type="button" data-latest="' + mondayKey(recent) + '">查看最近一期 ' + weekLabel(mondayKey(recent), true) + ' ↗</button>' : "";
+  return "所选周暂无可显示的" + channel + "记录。" + note;
+}
+
+function outbound(url, label) {
+  return '<a href="' + escapeHtml(safeUrl(url)) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>';
+}
+
 function renderGithub(items) {
-  githubFeed.innerHTML = items.length ? `<header class="github-head"><div><span>GITHUB OPEN SOURCE</span><h3>GitHub 开源专栏</h3></div><p>仓库发布、代码更新与华人团队当日 Top 项目统一归档；按真实更新时间倒序，不与普通公司新闻混排。</p></header><div class="github-list">${items.sort(sortNewest).map(item=>`<article class="github-item"><div class="github-meta"><span>${escapeHtml(item.company || item.source || "GitHub")}</span><time>${escapeHtml(item.date)}</time><b>${escapeHtml(signalScore(item))}</b></div><div><span class="category">${escapeHtml(item.kind)}</span><h4>${escapeHtml(item.title)}</h4>${item.summary ? `<p>${escapeHtml(item.summary)}</p>` : ""}<small>${escapeHtml(signalProject(item))}</small></div><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener">打开仓库 / 来源 ↗</a></article>`).join("")}</div><a class="github-library-link" href="#githubLibrary">查看历史上榜项目 ↓</a>` : "";
+  githubFeed.innerHTML = `<header class="github-head"><div><span>GITHUB / ${items.length} 条</span>
+    <h3>GitHub 项目动态</h3></div><p>按发布或提交时间排序，同一仓库每周保留最新一条。<small>${escapeHtml(coverage("github"))}</small></p></header>
+    <div class="github-list">${items.map(item=>`<article class="github-item">
+      <div class="github-meta"><span>${escapeHtml(item.company || item.source || "GitHub")}</span><time>${escapeHtml(item.date)}</time></div>
+      <div><span class="category">${escapeHtml(item.kind || item.label || "项目动态")}</span><h4>${escapeHtml(item.title)}</h4>
+        <p>${escapeHtml(item.summary)}</p><small>${escapeHtml(signalProject(item))}</small></div>
+      <div class="source-actions">${outbound(item.url, item.mode==="release" ? "版本说明" : item.mode==="commit" ? "查看提交" : "查看项目")}
+      ${item.repo && item.evidence_url !== item.url ? outbound("https://github.com/" + item.repo, "打开仓库") : ""}</div>
+    </article>`).join("") || `<p class="channel-empty">${noResults(" GitHub ", githubSignals)}</p>`}</div>`;
 }
 
 function renderGithubLibrary() {
@@ -321,9 +405,35 @@ function renderGithubLibrary() {
   }).join("")}</div>` : `<div class="github-library-empty">历史库将在下一次可用的 GitHub Top 5 采集后开始累积。</div>`}`;
 }
 
-function renderX(items) {
-  xFeed.innerHTML = items.length ? `<header class="x-head"><div><span>X SIGNALS / ORIGINAL POSTS</span><h3>X 关键人物动态</h3></div><p>只收录你指定作者的原创技术、产品、组织、政策或市场信息；回复、情绪争论和重复观点不进入专栏。英文内容先翻译为中文，并保留原帖。</p></header><div class="x-list">${items.map(item=>`<article class="x-item"><div class="x-meta"><strong>${escapeHtml(item.person || item.author || item.handle || "X 作者")}</strong><span>${escapeHtml(item.handle || item.source || "")}</span><time>${escapeHtml(item.date)}</time></div><div class="x-copy"><span class="category">${escapeHtml(item.kind || "X 原创动态")}</span><h4>${escapeHtml(item.title_zh || item.title)}</h4>${(item.summary_zh || item.summary) ? `<p>${escapeHtml(item.summary_zh || item.summary)}</p>` : ""}${item.signal ? `<small>${escapeHtml(item.signal)}</small>` : ""}</div><a href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener">打开原帖 / 来源 ↗</a></article>`).join("")}</div>` : `<section class="x-unavailable"><header class="x-head"><div><span>X SIGNALS / ACCESS STATUS</span><h3>X 关键人物动态</h3></div><p>本轮未发布 X 条目。公开主页受限后已自动回查作者博客、公司页与公开搜索索引，未发现可核验的近期原创更新。</p></header><div><strong>当前状态：已启用一手来源兜底</strong><p>已检查核心与扩展名单，含 @ilyasut；X 公开时间线仍受限。重大技术、组织或产品主张会继续回到作者博客、公司公告、论文或 GitHub 原文核验，未核实内容保持空栏。</p></div></section>`;
+let xScope = "all";
+function renderX(all) {
+  const discoveryCount = all.filter(item => item.discovery).length;
+  const items = xScope === "all" ? all : all.filter(item => Boolean(item.discovery) === (xScope === "discovery"));
+  const groups = [["all","全部",all.length],["discovery","主题发现",discoveryCount],["watch","重点作者",all.length - discoveryCount]];
+  xFeed.innerHTML = `<header class="x-head"><div><span>X / ${items.length} 条</span><h3>X 关键人物动态</h3></div>
+    <p>按产品、技术和团队动向发现名单外作者。公开索引可能漏帖。<small>${escapeHtml(coverage("x"))}</small></p></header>
+    <div class="x-tabs" role="group" aria-label="按发现方式筛选">
+      ${groups.map(([key,label,count])=>`<button type="button" data-x-scope="${key}" aria-pressed="${xScope === key}">${label} <b>${count}</b></button>`).join("")}
+    </div>
+    <div class="x-list">${items.map(item=>`<article class="x-item">
+      <div class="x-meta"><strong>${escapeHtml(item.person || item.author || item.org || "X 作者")}</strong>
+      <span>${escapeHtml(item.handle ? "@" + item.handle.replace(/^@/,"") : item.source)}</span><time>${escapeHtml(item.date)}</time></div>
+      <div class="x-copy"><span class="category">${escapeHtml([item.discovery ? "主题发现" : "重点作者",item.org,item.mode==="index" ? "公开索引" : item.kind || "人物观点"].filter(Boolean).join(" · "))}</span>
+        <h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.summary)}</p>
+        ${item.signal ? `<small>${escapeHtml(item.signal)}</small>` : ""}</div>
+      <div class="source-actions">${outbound(item.url,"查看原帖")}
+        ${item.evidence_url && item.evidence_url !== item.url ? outbound(item.evidence_url,"公开索引") : ""}
+        ${item.cross_url ? outbound(item.cross_url,"相关资料") : ""}</div>
+    </article>`).join("") || `<p class="channel-empty">${xScope === "all" ? noResults(" X ", xSignals) : "当前分组暂无匹配记录，可切换到全部。"}</p>`}</div>`;
 }
+
+xFeed.addEventListener("click", event => {
+  const button = event.target.closest("[data-x-scope]");
+  if (!button) return;
+  xScope = button.dataset.xScope;
+  renderX(filterLane(xSignals));
+  xFeed.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+});
 
 const EVENT_TYPE_ORDER = [
   ["人事变动", "CEO、CTO、创始人和关键研究/业务负责人的加入、离任与任命", "people"],
@@ -399,40 +509,43 @@ function renderWeeklyArchive() {
   const all = ["all", ...weekKeys];
   archive.innerHTML = all.map((key, index) => {
     const inWeek = item => key === "all" || mondayKey(item) === key;
-    const count = [...events, ...radarItems, ...insights].filter(inWeek).length;
+    const count = allSignals.filter(inWeek).length;
     return `<button type="button" class="archive-week ${key === activeWeek ? "active" : ""}" data-archive-week="${key}"><span>${key === "all" ? "全量" : `第 ${all.length - index - 1} 周`}</span><strong>${weekLabel(key, true)}</strong><small>${count} 条收集</small></button>`;
   }).join("");
 }
 
 function render() {
+  xScope = "all";
   const visibleInsights = filteredInsights().sort(sortNewest);
-  const visibleX = filteredX();
+  const visibleX = filterLane(xSignals);
   const allVisibleSignals = [...filteredEvents().map(normalizedEvent), ...filteredRadar().map(normalizedRadar)].sort(sortNewest);
-  const githubSignals = allVisibleSignals.filter(isGithubSignal);
+  const visibleGithub = filterLane(githubSignals);
   const companySignals = allVisibleSignals.filter(item=>!isGithubSignal(item) && !isXSignal(item));
   resultLabel.textContent = `${weekLabel(activeWeek, true)} / ${activeCompany === "all" ? regionNames[activeRegion] : activeCompany}`;
-  resultCount.textContent = `${companySignals.length} 条公司/项目动态 + ${githubSignals.length} 条 GitHub + ${visibleX.length} 条 X + ${visibleInsights.length} 条观察`;
+  resultCount.textContent = `${companySignals.length} 条公司/项目动态 + ${visibleGithub.length} 条 GitHub + ${visibleX.length} 条 X + ${visibleInsights.length} 条观察`;
   feed.innerHTML = renderTypeGroups(companySignals);
-  renderGithub(githubSignals);
-  renderGithubLibrary();
+  renderGithub(visibleGithub);
+  document.getElementById("jumpGithub").textContent = "GitHub · " + visibleGithub.length + " ↓";
+  document.getElementById("jumpX").textContent = "X · " + visibleX.length + " ↓";
   renderX(visibleX);
   insightFeed.innerHTML = visibleInsights.length ? `<header class="insight-head"><div><span>PEOPLE & SOURCE WATCH</span><h3>人物与来源动态</h3></div><p>观点、实践与技术解读单独标注，不与已确认公司事件混写。</p></header><div class="insight-grid">${visibleInsights.map(item=>`<article class="insight-item"><div class="insight-author"><strong>${item.person}</strong><span>${item.handle}</span><small>${item.org}</small></div><div class="insight-copy"><div><span class="category">${item.kind}</span><time>${item.date}</time></div><h4>${item.title}</h4><p>${item.summary}</p><small>${item.signal}</small></div><a href="${item.url}" target="_blank" rel="noopener" aria-label="打开 ${item.person} 的原始来源">${item.source} ↗</a></article>`).join("")}</div>` : "";
-  if (activeWeek === currentWeekKey && companySignals.length + githubSignals.length + visibleX.length + visibleInsights.length === 0) {
+  if (activeWeek === currentWeekKey && companySignals.length + visibleGithub.length + visibleX.length + visibleInsights.length === 0) {
     empty.innerHTML = `<strong>本周情报正在更新</strong><span>本周已建立，按纽约时间周一、周三、周五上午 10:00 增量更新。</span>`;
   } else {
     empty.innerHTML = `<strong>没有匹配的情报</strong><span>换一个区域、赛道或搜索词试试。</span>`;
   }
-  empty.hidden = companySignals.length + githubSignals.length + visibleX.length + visibleInsights.length > 0;
+  empty.hidden = companySignals.length + visibleGithub.length + visibleX.length + visibleInsights.length > 0;
   renderWeeklyArchive();
 }
 
 function renderPipelineStatus() {
   const status = pipeline.status || {};
-  document.querySelector("#pipelineCandidates").textContent = String(radarItems.length);
+  document.querySelector("#pipelineCandidates").textContent = String(radarItems.filter(ordinary).length);
   document.querySelector("#pipelineSources").textContent = String(status.sources_total || 0);
   document.querySelector("#pipelineUpdated").textContent = status.generated_at ? new Intl.DateTimeFormat("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false,timeZone:"America/New_York"}).format(new Date(status.generated_at)) : "尚未运行";
   const ingested = status.last_ingest?.count || 0;
-  document.querySelector("#pipelineMessage").textContent = status.generated_at ? `本轮浏览器采集 ${ingested} 条，${status.sources_agent || 0} 个来源由定时 Codex 任务直接检查，${status.sources_error || 0} 个来源失败。` : "候选雷达等待首次采集，不影响已经验证的历史内容。";
+  document.querySelector("#pipelineMessage").textContent = status.generated_at ?
+    `主站上次导入 ${ingested} 条，${status.sources_error || 0} 个来源报错。GitHub 和 X 独立更新，覆盖情况见各栏。` : "主站暂无采集记录，GitHub 和 X 独立更新。";
 }
 
 function renderAtlas() {
@@ -515,10 +628,37 @@ document.querySelector(".dialog-close").addEventListener("click",()=>dialog.clos
 dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
 document.querySelector("#themeToggle").addEventListener("click",()=>{const current=document.documentElement.dataset.theme;const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.dataset.theme=current==="dark"||(!current&&prefersDark)?"light":"dark";});
 
-document.querySelector("#statEvents").textContent=String(events.length + radarItems.length + insights.length).padStart(2,"0");
+document.querySelector("#statEvents").textContent=String(allSignals.length).padStart(2,"0");
 document.querySelector("#statCompanies").textContent=String(new Set([...events,...radarItems].map(x=>x.company)).size).padStart(2,"0");
-document.querySelector("#statChina").textContent=String([...events,...radarItems,...insights].filter(x=>x.region==="cn").length).padStart(2,"0");
+document.querySelector("#statChina").textContent=String(allSignals.filter(x=>x.region==="cn").length).padStart(2,"0");
+const shortcuts = document.createElement("div");
+shortcuts.className = "channel-jumps";
+shortcuts.innerHTML = '<a id="jumpGithub" href="#githubFeed">GitHub</a><a id="jumpX" href="#xFeed">X</a><a href="#githubLibrary">历史榜单 ↓</a>';
+feed.before(shortcuts);
+document.querySelector("#briefing").addEventListener("click", event => {
+  const jump = event.target.closest("[data-latest]");
+  if (!jump) return;
+  const panel = jump.closest(".github-feed, .x-feed");
+  activeWeek = jump.dataset.latest;
+  renderWeekFilters();
+  render();
+  panel.scrollIntoView();
+});
+renderGithubLibrary();
+const history = document.createElement("details");
+history.className = "archive-fold";
+history.innerHTML = '<summary>查看历史上榜项目和星数变化</summary>';
+while (githubLibrary.firstChild) history.append(githubLibrary.firstChild);
+githubLibrary.append(history);
+xFeed.after(githubLibrary);
+document.querySelector('a[href="#githubLibrary"]').addEventListener("click",()=>{history.open=true;});
 renderAtlas();
 renderWeekFilters();
 renderPipelineStatus();
 render();
+if (["#xFeed","#githubFeed","#githubLibrary"].includes(location.hash)) {
+  const target = document.querySelector(location.hash);
+  if (target === githubLibrary) history.open = true;
+  requestAnimationFrame(() => target.scrollIntoView({behavior:"instant"}));
+}
+});

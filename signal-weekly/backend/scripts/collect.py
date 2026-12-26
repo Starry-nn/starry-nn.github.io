@@ -28,6 +28,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
 
+from public_channels import EAST, WATCH, collect_x, fetch_json, fetch_text, search_repos
+
 ROOT = Path(__file__).resolve().parents[1]
 STATE_ROOT = Path(os.environ.get("SIGNAL_STATE_DIR", str(ROOT))).expanduser()
 if not STATE_ROOT.is_absolute():
@@ -543,16 +545,15 @@ def collect_github_cn(source: dict, since: str) -> list[dict]:
     """Daily Top 5 from explicitly curated Chinese teams; never infer ethnicity from names."""
     # The rest of the collector may look back 45 days, but this lane is a rolling
     # daily list. Do not accidentally turn it into a monthly popularity chart.
-    since = (utc_now() - dt.timedelta(hours=24)).date().isoformat()
-    repos = {}
-    for org in source.get("organizations", [])[:int(source.get("organization_limit", 8))]:
-        query = urllib.parse.urlencode({
-            "q": f"org:{org} pushed:>={since}", "sort": "stars", "order": "desc", "per_page": 5,
-        })
-        payload = json.loads(fetch(f"https://api.github.com/search/repositories?{query}")[0])
-        for repo in payload.get("items", []):
-            repos[repo["full_name"]] = repo
-    ranked = sorted(repos.values(), key=lambda repo: (int(repo.get("stargazers_count", 0)), repo.get("pushed_at", "")), reverse=True)
+    now = utc_now()
+    cutoff = now - dt.timedelta(hours=24)
+    repos, failures, checks = search_repos(source.get("organizations", []), cutoff, fetch_json, discover=False)
+    if failures and failures == checks and not repos:
+        raise RuntimeError("All GitHub searches failed")
+    ranked = sorted((repo for repo in repos
+                     if cutoff <= parse_date(repo["pushed_at"]) <= now
+                     and repo.get("stargazers_count", 0) >= source.get("min_stars", 0)),
+                    key=lambda repo: repo["pushed_at"], reverse=True)
     items = []
     for repo in ranked:
         rank = len(items) + 1
@@ -571,8 +572,28 @@ def collect_github_cn(source: dict, since: str) -> list[dict]:
     return items
 
 
+def collect_watchlists(sources, since):
+    now = utc_now()
+    rows, reports = collect_x(sources, max(since, now - dt.timedelta(days=7)), now, fetch_json, fetch_text)
+    by_id = {s["id"]: s for s in sources}
+    by_handle = {h.lstrip("@").lower(): s["id"] for s in sources for h in s.get("handles", [])}
+    records = []
+    for row in rows:
+        source = by_id["x-discovery" if row.get("discovery") else by_handle[row["handle"].lower()]]
+        item = base_item(source, row["title_zh"], row["url"], row["summary_zh"], parse_date(row["published_at"]))
+        if item:
+            item.update(row)
+            item["channel"] = "x"
+            item["date"] = parse_date(row["published_at"]).astimezone(EAST).strftime("%m.%d")
+            item["topics"] = infer_topics(row["title_zh"], ["ai", "people"])
+            records.append(item)
+    return records, reports
+
+
 def collect_source(source: dict, since: str) -> list[dict]:
     source_type = source["type"]
+    if source["id"] in WATCH:
+        return collect_watchlists([source], parse_date(since))[0]
     if source_type == "agent": return []
     if source_type == "rss" or source_type == "arxiv": return parse_feed(fetch(source["url"])[0], source)
     if source_type == "wechat_rss": return collect_wechat_rss(source)
@@ -719,9 +740,9 @@ def write_outputs(items: list[dict], runs: list[dict], window_days: int) -> None
     active_items = [
         item for item in cap_sources(items, config)
         if item["score"] >= min_score
-        and int(item.get("taste_score", 0)) >= min_taste
         and is_public_radar_item(item)
-        and is_display_ready(item)
+        and ((item.get("channel") == "x" and item.get("mode") in {"index", "official"})
+             or (int(item.get("taste_score", 0)) >= min_taste and is_display_ready(item)))
     ][:candidate_limit]
     source_runs = [run for run in runs if run.get("id") != "codex-browser-ingest"]
     ingest_run = next((run for run in runs if run.get("id") == "codex-browser-ingest"), None)
@@ -731,7 +752,8 @@ def write_outputs(items: list[dict], runs: list[dict], window_days: int) -> None
         "generated_at": iso_now(), "window_days": window_days, "candidate_min_score": min_score, "taste_min_score": min_taste,
         "candidate_count": len(active_items),
         "raw_count": len(items), "sources_total": len(source_runs), "sources_ok": source_ok,
-        "sources_agent": source_agent, "sources_error": sum(1 for run in source_runs if run["status"] == "error"),
+        "sources_agent": source_agent, "sources_partial": sum(1 for r in source_runs if r["status"]=="partial"),
+        "sources_error": sum(1 for run in source_runs if run["status"] == "error"),
         "last_ingest": ingest_run,
         "runs": runs,
     }
@@ -776,7 +798,7 @@ def main() -> int:
         for source in config["sources"]:
             if source.get("enabled", True) is False:
                 continue
-            if source["type"] == "agent":
+            if source["type"] == "agent" and source["id"] not in WATCH:
                 runs.append({"id": source["id"], "name": source["name"], "status": "agent", "count": 0, "note": source.get("note", "由定时任务检查")})
             else:
                 runs.append(prior_runs.get(source["id"], {"id": source["id"], "name": source["name"], "status": "pending", "count": 0}))
@@ -792,7 +814,14 @@ def main() -> int:
     if args.max_sources: sources = sources[:args.max_sources]
     all_items, run_by_id = [], {}
     direct_sources = []
+    watchlists = [s for s in sources if s["id"] in WATCH]
+    if watchlists:
+        collected, reports = collect_watchlists(watchlists, cutoff)
+        all_items.extend(collected)
+        run_by_id.update({r["id"]: r for r in reports})
     for source in sources:
+        if source["id"] in WATCH:
+            continue
         if source["type"] == "agent":
             run_by_id[source["id"]] = {"id": source["id"], "name": source["name"], "status": "agent", "count": 0, "note": source.get("note", "由定时任务检查")}
         else:

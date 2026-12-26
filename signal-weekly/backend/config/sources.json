@@ -664,7 +664,6 @@
       ],
       "max_items": 5,
       "min_stars": 100,
-      "organization_limit": 8,
       "organizations": [
         "deepseek-ai",
         "QwenLM",
@@ -943,7 +942,7 @@
         "swyx",
         "JensenHuang"
       ],
-      "note": "每天由 Codex 浏览器逐个检查公开主页，抓取器不伪造 X API"
+      "note": "优先使用 X API，受限时从公开索引核验帖子链接和作者，标注部分覆盖"
     },
     {
       "id": "extended-x",
@@ -981,6 +980,16 @@
         "andrew_n_carr"
       ],
       "note": "只抓有技术、组织、产品、政策或市场信息量的原创内容"
+    },
+    {
+      "id": "x-discovery",
+      "name": "X 主题发现",
+      "type": "agent",
+      "url": "https://x.com/",
+      "tier": "A",
+      "region": "global",
+      "topics": ["ai", "people", "company", "robotics", "chips"],
+      "note": "独立检索产品、研究、开源、融资与团队动向，作者无需在关注名单内。"
     },
     {
       "id": "podcasts-cn",

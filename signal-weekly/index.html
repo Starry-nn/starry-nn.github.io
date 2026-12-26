@@ -6,7 +6,7 @@
   <meta name="description" content="每日更新的全球及中国 AI、具身智能、脑机接口与芯片情报，按周、区域与公司组织。">
   <title>SIGNAL / 科技情报</title>
   <link rel="preload" as="image" href="assets/signal-network.png">
-  <link rel="stylesheet" href="styles.css?v=843ca00696f06cae">
+  <link rel="stylesheet" href="styles.css?v=26ffe675a87af23b">
 </head>
 <body>
   <header class="site-header">
@@ -14,6 +14,7 @@
     <nav aria-label="主导航">
       <a href="#briefing">情报归档</a>
       <a href="#companies">公司地图</a>
+      <a href="#githubFeed">GitHub</a>
       <a href="#xFeed">X 动态</a>
       <a href="#pulse">本周判断</a>
       <a href="#weeklyArchive">每周收集</a>
@@ -44,7 +45,7 @@
     <section class="briefing shell" id="briefing">
       <header class="section-heading split-heading">
         <div><p class="section-index">WEEKLY INTELLIGENCE</p><h2>按周阅读</h2></div>
-        <p>已验证事件与高价值新增按公司、项目合并进对应周；GitHub 开源、X 关键人物动态和人物观察独立成栏。所有层级都按真实时间倒序。</p>
+        <p>已验证事件与主站候选按公司、项目合并进对应周；GitHub 开源、X 关键人物动态和人物观察独立成栏。所有层级都按真实时间倒序。</p>
       </header>
 
       <div class="week-switch" id="weekFilters" aria-label="周次筛选"></div>
@@ -68,9 +69,9 @@
       </div>
 
       <div class="pipeline-status" id="pipelineStatus" aria-live="polite">
-        <div><span>高价值新增</span><strong id="pipelineCandidates">0</strong></div>
+        <div><span>主站候选</span><strong id="pipelineCandidates">0</strong></div>
         <div><span>登记来源</span><strong id="pipelineSources">31</strong></div>
-        <div><span>上次采集</span><strong id="pipelineUpdated">尚未运行</strong></div>
+        <div><span>主站采集</span><strong id="pipelineUpdated">尚未运行</strong></div>
         <p id="pipelineMessage">候选雷达等待首次采集，不影响已经验证的历史内容。</p>
       </div>
 
@@ -140,6 +141,6 @@
 
   <dialog id="detailDialog" aria-labelledby="dialogTitle"><button class="dialog-close" type="button" aria-label="关闭详情">×</button><div id="dialogContent"></div></dialog>
   <script src="data/feed.js?v=851e0ad82013dc7d"></script>
-  <script src="app.js?v=d2ae1077cf8f07f3"></script>
+  <script src="app.js?v=f918ff315eb43b7e"></script>
 </body>
 </html>

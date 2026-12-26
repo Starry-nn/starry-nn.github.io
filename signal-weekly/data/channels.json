@@ -1,0 +1,386 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-26T04:11:09.013Z",
+  "reports": [
+    {
+      "id": "github",
+      "mode": "api",
+      "status": "partial",
+      "count": 8,
+      "organizations": 13
+    },
+    {
+      "id": "x",
+      "mode": "index",
+      "status": "partial",
+      "count": 5
+    },
+    {
+      "id": "x-discovery",
+      "mode": "index",
+      "status": "partial",
+      "count": 6
+    }
+  ],
+  "items": [
+    {
+      "mode": "commit",
+      "repo": "yetone/alma",
+      "company": "yetone / Alma",
+      "region": "cn",
+      "url": "https://github.com/yetone/alma/commit/cffe10f8f746e89540c2f249308fd86e165cb49a",
+      "published_at": "2026-12-26T03:58:51.000Z",
+      "title_zh": "Alma 在桌面、iOS 和 Android 端加入树状工作区",
+      "summary_zh": "用户可以按真实文件夹展开或收起工作区，查找正在不同目录里运行的 Claude Code、Codex 等编程助手会话。",
+      "evidence_url": "https://github.com/yetone/alma",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "release",
+      "repo": "opendatalab/MinerU",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.3-released",
+      "published_at": "2026-12-25T19:20:16.000Z",
+      "title_zh": "MinerU 4.5.3 修复盖章表格的文字识别",
+      "summary_zh": "印章和表格分别输出，降低红色印文对单元格的干扰。跨页表格也能在印章重叠时继续合并。",
+      "evidence_url": "https://github.com/opendatalab/MinerU",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "commit",
+      "repo": "inclusionAI/Agent-Venus",
+      "company": "蚂蚁集团",
+      "region": "cn",
+      "url": "https://github.com/inclusionAI/Agent-Venus/commit/d7ea1fa7e4b6bb62796eea1857d590e5d517fa60",
+      "published_at": "2026-12-25T08:36:00.000Z",
+      "title_zh": "Agent-Venus 新增桌面操作技能和 macOS 点击演示",
+      "summary_zh": "仓库补充了让智能体操作桌面的工具、macOS 点击示例及推荐推理参数，开发者可以据此测试模型从屏幕识别到执行点击的过程。",
+      "evidence_url": "https://github.com/inclusionAI/Agent-Venus",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "release",
+      "repo": "Tencent/WeKnora",
+      "company": "腾讯",
+      "region": "cn",
+      "url": "https://github.com/Tencent/WeKnora/releases/tag/v0.9.3",
+      "published_at": "2026-12-25T07:47:20.000Z",
+      "title_zh": "WeKnora 0.9.3 增加模型成本跟踪和工具循环检测",
+      "summary_zh": "团队可按模型、智能体、知识库和定时任务查看用量并设置预算提醒。智能体重复遇到同一错误时，会停止调用工具并尝试用已有信息作答。",
+      "evidence_url": "https://github.com/Tencent/WeKnora",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "url": "https://x.com/rauchg/status/2136240031555858900",
+      "published_at": "2026-12-24T23:18:07.600Z",
+      "title_zh": "Vercel 本周部署量达去年同期 7 倍，上线等待时间缩短 61%",
+      "summary_zh": "Rauch 披露，从构建完成到服务上线的中位耗时从 4.24 秒降至 1.66 秒。他把部分提速归功于基础设施优化和向 Go 迁移。",
+      "handle": "rauchg",
+      "person": "Guillermo Rauch",
+      "org": "Vercel",
+      "evidence_url": "https://followatlas.ai/en/discover/2026-12-25",
+      "channel": "x",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "region": "global",
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "url": "https://x.com/fchollet/status/2136153852248485997",
+      "published_at": "2026-12-24T17:35:40.852Z",
+      "title_zh": "Chollet 认为，智能体的发明能力卡在统筹全局",
+      "summary_zh": "他观察到，智能体能完成发明所需的许多单项任务，却仍难以独立完成一项发明。他认为差距在于如何组织整个探索过程。",
+      "handle": "fchollet",
+      "person": "François Chollet",
+      "org": "Ndea",
+      "evidence_url": "https://news21.cz/en/article/2026-12-25-people-4/",
+      "cross_url": "https://followatlas.ai/en/discover/2026-12-25",
+      "channel": "x",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "region": "global",
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/GoogleDeepMind/status/2136144985380864079",
+      "published_at": "2026-12-24T17:00:26.826Z",
+      "title_zh": "DeepMind 用一段音乐为四台机器人编舞",
+      "summary_zh": "团队用 Gemini Helium 和 Antigravity 的人机交互插件，把音轨转换成跟随节拍的动作，演示四台小型机器人同步起舞。",
+      "handle": "GoogleDeepMind",
+      "person": "Google DeepMind",
+      "org": "Google DeepMind",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-24/all",
+      "cross_url": "https://followatlas.ai/en/discover/2026-12-25",
+      "channel": "x",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people",
+        "robotics"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "commit",
+      "repo": "adaptyteam/paywall-expert",
+      "company": "Adapty",
+      "region": "global",
+      "url": "https://github.com/adaptyteam/paywall-expert/commit/65ffc71bdc958cd815d63b89e6e101c14f0a89f9",
+      "published_at": "2026-12-24T15:10:43.000Z",
+      "title_zh": "Adapty 开源订阅应用付费墙与定价分析工具",
+      "summary_zh": "Paywall Expert 可在 Claude Code 中分析订阅应用的 A/B 测试，结合转化率、每用户收入和统计不确定性，建议上线、继续观察或回滚。",
+      "evidence_url": "https://github.com/adaptyteam/paywall-expert",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/boosterobotics/status/2136086050728710620",
+      "published_at": "2026-12-24T13:06:15.710Z",
+      "title_zh": "加速进化让 Codex 和 Claude Code 在模拟球场对阵",
+      "summary_zh": "Booster Robotics 演示了两款编程智能体在 Booster Champion 中进行模拟足球赛。团队还贴出机器人足球的开源示例，可查看视觉识别和踢球决策如何配合。",
+      "handle": "boosterobotics",
+      "person": "Booster Robotics",
+      "org": "加速进化",
+      "evidence_url": "https://teapawt.net/boosterobotics",
+      "cross_url": "https://github.com/BoosterRobotics/robocup_demo",
+      "channel": "x",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people",
+        "robotics"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "release",
+      "repo": "volcengine/OpenViking",
+      "company": "火山引擎",
+      "region": "cn",
+      "url": "https://github.com/volcengine/OpenViking/releases/tag/v0.6.0",
+      "published_at": "2026-12-24T11:31:58.000Z",
+      "title_zh": "OpenViking 0.6.0 将 SuperAgent 接入主仓库",
+      "summary_zh": "本地编程智能体可以接入飞书、Slack、Telegram 和微信。会话图片也可写入长期记忆，供后续任务检索。",
+      "evidence_url": "https://github.com/volcengine/OpenViking",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/lmsysorg/status/2135823645364933104",
+      "published_at": "2026-12-23T19:43:33.396Z",
+      "title_zh": "蚂蚁国际在 8 张 H200 上将 DeepSeek 推理延迟降低逾两成",
+      "summary_zh": "LMSYS 分享了蚂蚁国际对 DeepSeek-V4.1-Flash 的实测。团队用 SGLang 分开处理输入和生成，在四组受控负载下，平均端到端延迟比基线降低 21.05% 至 24.12%。",
+      "handle": "lmsysorg",
+      "person": "LMSYS",
+      "org": "LMSYS / 蚂蚁国际",
+      "evidence_url": "https://news21.cz/en/article/2026-12-24-companies-7/",
+      "cross_url": "https://www.lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d",
+      "channel": "x",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people",
+        "chips"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "url": "https://x.com/natolambert/status/2135737447493280132",
+      "published_at": "2026-12-23T14:01:02.222Z",
+      "title_zh": "GLM-5.4 开放权重，循环架构多了一个研究样本",
+      "summary_zh": "Lambert 指出，GLM-5.4 初期反响平淡，但权重发布让研究者可以直接研究这种循环模型。智谱已将模型上传至 Hugging Face。",
+      "handle": "natolambert",
+      "person": "Nathan Lambert",
+      "org": "Interconnects",
+      "evidence_url": "https://followatlas.ai/en/discover/2026-12-23",
+      "cross_url": "https://huggingface.co/zai-org/GLM-5.4",
+      "channel": "x",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "region": "global",
+      "reviewed": true
+    },
+    {
+      "mode": "commit",
+      "repo": "21ar/open-ui",
+      "company": "21ar / Open UI",
+      "region": "global",
+      "url": "https://github.com/21ar/open-ui/commit/e12565d59c7d980fa5bb6c4682a8d550dbc22db5",
+      "published_at": "2026-12-23T12:13:58.000Z",
+      "title_zh": "Open UI 为界面设计案例引入固定引用编号",
+      "summary_zh": "设计指南和索引开始使用统一编号，设计师和编程助手可以用同一编号指向具体的界面案例，方便在设计稿和实现任务之间核对。",
+      "evidence_url": "https://github.com/21ar/open-ui",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "commit",
+      "repo": "ComposioHQ/botstack",
+      "company": "Composio",
+      "region": "global",
+      "url": "https://github.com/ComposioHQ/botstack/commit/6d8b32689d59dcded23a4b9afcaabedd0c492301",
+      "published_at": "2026-12-23T05:59:05.000Z",
+      "title_zh": "Botstack 支持用户授权后自动继续当前任务",
+      "summary_zh": "机器人发送应用连接链接后，会等待用户完成登录，再在同一轮对话中调用该应用，省去用户授权后重复发送请求的步骤。",
+      "evidence_url": "https://github.com/ComposioHQ/botstack",
+      "channel": "github",
+      "topics": [
+        "ai",
+        "open-source",
+        "robotics"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/jakubjurovych/status/2135390336574685308",
+      "published_at": "2026-12-22T15:01:44.530Z",
+      "title_zh": "Deepnote 实测 250 个智能体搭建的数据应用，只有 17 个通过全部检查",
+      "summary_zh": "团队让五款编程智能体各完成 50 个任务。评审逐项核对每个应用应呈现的五个结论，同时检查数据准确性，只有 6.8% 的应用两项都过关。",
+      "handle": "jakubjurovych",
+      "person": "Jakub Jurovych",
+      "org": "Deepnote",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
+      "cross_url": "https://deepnote.com/research/data-apps-benchmark",
+      "channel": "x",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
+      "published_at": "2026-12-22T02:09:18.003Z",
+      "title_zh": "Kimi 发布 K3.2 Flash，支持百万词元上下文和原生视频输入",
+      "summary_zh": "月之暗面开始向 Kimi Work 和 Kimi Code 推送新模型。官方披露的 API 价格为每百万输入词元 0.30 美元、输出 1.20 美元，命中缓存的输入降至 0.006 美元。",
+      "handle": "Kimi_Moonshot",
+      "person": "Kimi.ai",
+      "org": "月之暗面",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
+      "cross_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "channel": "x",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "url": "https://x.com/ylecun/status/2135107275480277207",
+      "published_at": "2026-12-21T20:16:57.506Z",
+      "title_zh": "LeCun 公开支持英伟达拟收购 Hugging Face",
+      "summary_zh": "在回应美国参议员对交易的质疑时，LeCun 主张从 AI 助手的选择权看竞争问题。他认为，开放的基础模型能让更多团队推出不同的助手。",
+      "handle": "ylecun",
+      "person": "Yann LeCun",
+      "org": "NYU",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
+      "cross_url": "https://www.warren.senate.gov/newsroom/press-releases/warren-schumer-cantwell-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-and-block-transaction-if-it-finds-violations-of-antitrust-law/",
+      "channel": "x",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "region": "global",
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/theworldlabs/status/2135080019978551330",
+      "published_at": "2026-12-21T18:28:39.288Z",
+      "title_zh": "World Labs 展示 Martel，用一张图片生成可编辑的三维场景",
+      "summary_zh": "Martel 从单张图片生成有固定空间结构的场景，可导出为三维高斯点或带材质的三角网格。切换视角时，物体仍在原来的位置，设计师还能用常规三维工具继续编辑。",
+      "handle": "theworldlabs",
+      "person": "World Labs",
+      "org": "World Labs",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
+      "cross_url": "https://worldlabs.ai/blog/martel",
+      "channel": "x",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true
+    },
+    {
+      "mode": "index",
+      "url": "https://x.com/sama/status/2135018874408239401",
+      "published_at": "2026-12-21T14:25:41.048Z",
+      "title_zh": "OpenAI 通过 Voyager 向首批合作伙伴开放 GPT-Ada",
+      "summary_zh": "Altman 说，新模型已能协助科学发现和发明。Voyager 先向少量企业和研究机构开放，试用反馈将用于改进面向公众的模型。",
+      "handle": "sama",
+      "person": "Sam Altman",
+      "org": "OpenAI",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
+      "cross_url": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596",
+      "channel": "x",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "region": "global",
+      "reviewed": true
+    }
+  ]
+}
