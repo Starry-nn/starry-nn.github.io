@@ -44,7 +44,7 @@ async function load(w,h,lang,test){
     const timer=setTimeout(()=>reject(Error('page load timed out')),12000);
     frame.onload=()=>{clearTimeout(timer);resolve()};
   });
-  frame.src='./proof.html?r=2&lang='+lang;
+  frame.src='../index.html?lang='+lang;
   stage.replaceChildren(frame);
   await ready;
   const d=frame.contentDocument;

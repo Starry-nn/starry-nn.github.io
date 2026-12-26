@@ -59,7 +59,13 @@ function updateLanguage(chinese,save){
     if(topSection&&topSection.id!=='hero')window.scrollBy({top:topSection.getBoundingClientRect().top-offset,behavior:'instant'});
   }
 }
+let copyTimeout;
+function resetShare(){
+  clearTimeout(copyTimeout);
+  $('#share span').textContent=lang(['Copy link','复制链接']);
+}
 function renderCase(index){
+  resetShare();
   current=(index+projects.length)%projects.length;
   const p=projects[current];
   $('#number').textContent=lang(['Project ','项目 '])+num(current)+' / '+String(projects.length).padStart(2,'0');
@@ -135,3 +141,29 @@ window.addEventListener('scroll',syncScroll,{passive:true});
 window.addEventListener('resize',syncScroll);
 document.addEventListener('visibilitychange',clock);
 updateLanguage(zh,false);syncScroll();clock();setInterval(clock,1000);setupPrint();
+
+// Case links can be shared with the currently selected language.
+$('#share').onclick=async()=>{
+  const url=new URL('./',location.href);
+  url.searchParams.set('project',projects[current].id);
+  if(zh)url.searchParams.set('lang','zh');
+  try{
+    await navigator.clipboard.writeText(url.href);
+    $('#share span').textContent=lang(['Copied','已复制']);
+    clearTimeout(copyTimeout);copyTimeout=setTimeout(resetShare,2100);
+  }catch{
+    window.prompt(lang(['Copy this project link','复制项目链接']),url.href);
+  }
+};
+const initial=projects.findIndex(item=>item.id===query.get('project'));
+if(initial!==-1){
+  const source=all('.project')[initial];
+  source.scrollIntoView({block:'center',behavior:'instant'});
+  source.focus({preventScroll:true});
+  openCase(initial);
+  box.addEventListener('close',()=>{
+    const url=new URL(location.href);
+    url.searchParams.delete('project');url.hash='work';
+    history.replaceState(null,'',url);
+  },{once:true});
+}

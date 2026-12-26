@@ -139,7 +139,7 @@ dialog[open]{animation:reveal .36s var(--ease)}
 #story p{font-size:17px;line-height:1.52;margin:16px 0;letter-spacing:-.02em}
 #story .question{font-size:clamp(21px,2.3vw,28px);line-height:1.26;letter-spacing:-.037em;margin:25px 0 19px}
 #story .actions{flex-wrap:wrap;gap:19px 25px;font-size:15px}
-.case-foot{border-top:1px solid var(--rule);justify-content:end;padding:17px var(--pad)}
+.case-foot{border-top:1px solid var(--rule);justify-content:space-between;gap:8px;flex-wrap:wrap;padding:17px var(--pad)}
 #advance:hover .arrow{transform:translateX(3px)}
 html[lang^=zh] :is(.intro p,.bio p,.role-body,#story p){letter-spacing:0;line-height:1.7;text-wrap:pretty}
 html[lang^=zh] .intro p{width:36vw;font-size:clamp(18px,1.52vw,33px)}
@@ -232,7 +232,7 @@ html[lang^=zh] .actions{font-size:clamp(14px,1.1vw,22px)}
  .case-head{padding:12px var(--pad)}
  #story p{font-size:16px}
  .case-title{font-size:clamp(43px,12.32vw,70px)}
- .case-foot{padding-bottom:max(env(safe-area-inset-bottom),20px)}
+ .case-foot{font-size:14px;padding-bottom:max(env(safe-area-inset-bottom),20px)}
 }
 @media(max-width:360px){
  :root{--gap:5vw;--edge:5vw;--nav:62px}
