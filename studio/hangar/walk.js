@@ -210,9 +210,11 @@ async function launch(){
  let finger=null;
  function joystick(e){
   if(finger!==e.pointerId)return;
+  const wasCentered=joy.x===0&&joy.y===0;
   const r=stick.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
   const radial=max(r.width*.34,hypot(x,y));
   joy.x=x/radial;joy.y=y/radial;
+  if(wasCentered)manual(1/60);
   stick.firstElementChild.style.transform='translate('+joy.x*r.width*.29+'px,'+joy.y*r.height*.29+'px)';
   entered();paint()
  }
@@ -232,7 +234,7 @@ async function launch(){
  step.onpointerdown=e=>{
   if(e.button!==0)return;
   step.setPointerCapture(e.pointerId);cancel();
-  pressed=setTimeout(()=>{entered();pressed=null;forward=true;paint()},200)
+  pressed=setTimeout(()=>{entered();pressed=null;forward=true;manual(1/60);paint()},200)
  };
  step.onpointerup=()=>{if(pressed){clearTimeout(pressed);pressed=null;stepForward()}forward=false};
  step.onpointercancel=step.onlostpointercapture=()=>{clearTimeout(pressed);pressed=null;forward=false};
@@ -254,7 +256,11 @@ async function launch(){
   if(e.code==='KeyE'||e.code==='Space'){
    if(!e.repeat&&near)visit(near);return
   }
-  cancel();entered();keys.add(e.code);paint()
+  const first=!keys.has(e.code);
+  cancel();entered();keys.add(e.code);
+  // A short keypress can begin and end between frames on a slow GPU.
+  if(first&&!e.code.startsWith('Shift'))manual(1/60);
+  paint()
  });
  window.addEventListener('keyup',e=>keys.delete(e.code));
  window.addEventListener('blur',release);
