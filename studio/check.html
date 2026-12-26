@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio layout checks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#171717;font:14px/1.45 system-ui}
+iframe{display:block;border:0}body.testing{padding:16px}
+.testing #stage{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:0;z-index:-1}
+h1{font-size:19px;margin:0 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.pass{color:#006433}.fail{color:#a02100}p{margin:3px 0}
+</style>
+<div id="stage"></div><main id="report"></main>
+<script>
+'use strict';
+const q = new URLSearchParams(location.search);
+const stage = document.getElementById('stage'), report = document.getElementById('report');
+const int = (key,def,min,max) => /^\d+$/.test(q.get(key)) ? Math.max(min,Math.min(max,Number(q.get(key)))) : def;
+const heights = {320:568,375:812,390:844,430:932,768:1024,1024:768,1440:900};
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+const tick = () => Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),wait(100)]);
+async function until(ok,what){
+  for(let t=0;t<24;t++){if(ok())return; await wait(35)}
+  throw Error(what);
+}
+function line(tag,str,cls=''){
+  const el=document.createElement(tag);el.textContent=str;el.className=cls;report.append(el);return el;
+}
+function visible(el){
+  if(!el||!el.getClientRects().length)return false;
+  const rect=el.getBoundingClientRect();
+  if(rect.width<1||rect.height<1)return false;
+  for(let p=el;p;p=p.parentElement){
+    const style=p.ownerDocument.defaultView.getComputedStyle(p);
+    if(style.visibility==='hidden'||Number(style.opacity)===0)return false;
+  }
+  return true;
+}
+async function load(w,h,lang,test){
+  const frame=document.createElement('iframe');
+  frame.width=w;frame.height=h;frame.title='Portfolio '+w+' '+lang;
+  const ready=new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(Error('page load timed out')),12000);
+    frame.onload=()=>{clearTimeout(timer);resolve()};
+  });
+  frame.src='./proof.html?lang='+lang;
+  stage.replaceChildren(frame);
+  await ready;
+  const d=frame.contentDocument;
+  if(test){
+    const style=d.createElement('style');
+    style.textContent='*,*::before,*::after{scroll-behavior:auto!important;animation-delay:0s!important;animation-duration:1ms!important;transition-duration:0s!important;transition-delay:0s!important}';
+    d.head.append(style);
+  }
+  await d.fonts.ready; await tick();
+  return d;
+}
+async function show(item){
+  if(!item)throw Error('target missing');
+  item.scrollIntoView({behavior:'instant',block:'center'});await tick();
+}
+async function openCase(d,i){
+  const item=d.querySelectorAll('#work .project')[i];
+  await show(item);
+  const trigger=item.matches('[data-project]')?item:(item.querySelector('[data-project]')||item);
+  trigger.click();
+  await until(()=>d.querySelector('dialog#case[open]'),'project '+(i+1)+' failed to open');
+  await d.fonts.ready;await tick();
+  return d.querySelector('dialog#case[open]');
+}
+async function preview(){
+  const w=int('w',390,280,2560), h=int('h',heights[w]||900,360,5000);
+  const d=await load(w,h,q.get('lang')==='zh'?'zh':'en',false);
+  const section=q.get('section');
+  if(q.has('project'))await openCase(d,int('project',0,0,5));
+  else if(['work','about','experience'].includes(section)){
+    d.getElementById(section).scrollIntoView({behavior:'instant',block:'start'});
+  }
+}
+async function run(){
+  document.body.className='testing';
+  const summary=line('h1','Starting checks'),start=performance.now();
+  let assertions=0,views=0,dialogs=0,problems=0;
+  for(const [size,h] of Object.entries(heights))for(const lang of ['en','zh']){
+    const w=Number(size), errors=[], label=w+'×'+h+' '+lang;
+    const check=(ok,why)=>{assertions++;if(!ok)errors.push(why)};
+    summary.textContent='Checking '+label+' ('+views+'/14 complete)';
+    let opened=0;
+    try{
+      const d=await load(w,h,lang,true), el=s=>d.querySelector(s);
+      function bounds(node,what){
+        if(!node)return check(false,what+' missing');
+        const rect=node.getBoundingClientRect();
+        check(rect.left>=-1&&rect.right<=w+1,what+' outside viewport '+Math.round(rect.left)+'…'+Math.round(rect.right));
+        if(node.clientWidth)check(node.scrollWidth<=node.clientWidth+1,what+' overflow '+node.scrollWidth+' > '+node.clientWidth);
+      }
+      const content=node=>visible(node)&&!!node.innerText.trim();
+      const locale=value=>d.documentElement.lang.toLowerCase().startsWith(value);
+      check(locale(lang),'wrong initial language');
+      check(d.fonts.status==='loaded'&&![...d.fonts].some(f=>f.status==='error'),'font loading error');
+      check(d.defaultView.innerWidth===w,'incorrect viewport');
+      bounds(d.documentElement,'page');bounds(el('.mast'),'nav');bounds(el('#hero'),'hero');
+      check(content(el('.mast'))&&content(el('h1')),'hidden nav or title');
+      for(const id of ['work','experience','about']){
+        check(!!el('.mast [href$="#'+id+'"]')||!!el('nav [href$="#'+id+'"]'),'missing nav link '+id);
+        bounds(d.getElementById(id),id);
+      }
+      const other=lang==='en'?'zh':'en', before=el('#work').textContent;
+      for(const l of [other,lang]){
+        const switcher=el('button[data-lang="'+l+'"]')||el('.mast [data-lang="'+l+'"]');
+        if(!switcher)throw Error('missing '+l+' button');
+        switcher.click();await tick();await d.fonts.ready;
+        check(locale(l),'failed to switch to '+l);
+        check((el('#work').textContent===before)===(l===lang),'work copy not synchronized for '+l);
+      }
+      const cards=d.querySelectorAll('#work .project');
+      check(cards.length===6,'expected 6 projects, saw '+cards.length);
+      for(let i=0;i<cards.length;i++){
+        const tag='project '+(i+1),card=cards[i];
+        const box=await openCase(d,i);
+        check(content(card),tag+' hidden or empty');bounds(card,tag);
+        const title=box.querySelector('.case-title'),close=box.querySelector('[data-close]');
+        check(content(title),tag+' title hidden or empty');
+        check(visible(close),tag+' close hidden');
+        check(box.innerText.trim().length>(title?.innerText.trim().length||0)+20,tag+' missing details');
+        bounds(box,tag+' dialog');bounds(title,tag+' title');bounds(close,tag+' close');
+        for(const node of box.querySelectorAll('p,h2,h3,li,button,a')){
+          if(node.clientWidth&&visible(node)&&node.scrollWidth>node.clientWidth+1)
+            check(false,tag+' text overflow in '+node.tagName+' '+node.innerText.slice(0,25));
+        }
+        if(!close)throw Error(tag+' missing close');
+        close.click();
+        await until(()=>!d.querySelector('dialog#case[open]'),tag+' failed to close');
+        opened++;dialogs++;
+      }
+      bounds(d.documentElement,'page after dialogs');
+    }catch(e){errors.push(e.message)}
+    views++;problems+=errors.length;
+    line('p',label+' · '+opened+' dialogs · '+(errors.length?'FAIL '+errors.join(' | '):'PASS'),errors.length?'fail':'pass');
+  }
+  stage.replaceChildren();
+  summary.textContent=(problems?'FAIL':'PASS')+' · '+views+' views · '+dialogs+' dialogs · '+assertions+' checks · '+problems+' issues · '+((performance.now()-start)/1000).toFixed(1)+'s';
+  summary.className=problems?'fail':'pass';
+  document.title=summary.textContent;
+}
+(q.get('test')==='1'?run():preview()).catch(e=>line('pre',e.message,'fail'));
+</script>
+</html>
