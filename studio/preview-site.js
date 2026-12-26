@@ -24,7 +24,7 @@ function setMenu(open){
   mast.classList.toggle('expanded',open);menu.setAttribute('aria-expanded',String(open));
 }
 function updateLanguage(chinese,save){
-  const topSection=save&&['#hero','#work','#experience','#about','#contact'].map($).find(el=>el.getBoundingClientRect().bottom>mast.clientHeight+20);
+  const topSection=save&&['#hero','#experience','#work','#cafe','#about','#contact'].map($).find(el=>el.getBoundingClientRect().bottom>mast.clientHeight+20);
   const offset=topSection&&topSection.getBoundingClientRect().top;
   zh=chinese;
   root.lang=zh?'zh-CN':'en';
@@ -32,23 +32,19 @@ function updateLanguage(chinese,save){
   for(const [el,en,cn] of pairs)el.textContent=zh?cn:en;
   for(const [s,en,cn] of [
     ['#primary','Portfolio','导航'],['.menu','Menu','菜单'],['.forward','Next view','下一个场景'],
-    ['.scenes','Terminal views','航站楼场景'],['.views','Layout','布局'],['.photos','Next photo','下一张照片'],
+    ['.scenes','Terminal views','航站楼场景'],['.modes','Flight board','航班大屏'],['.views','Layout','布局'],['.photos','Next photo','下一张照片'],
     ['.copy','Copy email address','复制邮箱地址'],['[data-close]','Close','关闭']
   ]){$(s).setAttribute('aria-label',lang([en,cn]))}
   all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.lang==='zh')===zh)));
   all('.cv').forEach(a=>a.href='../Nan_Yao_Resume_'+(zh?'CN':'EN')+'.pdf');
   if(!gallery.childElementCount){
     gallery.innerHTML=projects.map((p,i)=>`<button class="project" data-project="${p.id}" aria-haspopup="dialog">
-      <span class="cover">${covers[p.id]}</span><span class="meta"><span class="mono">(${num(i)})</span><span class="project-name">${p.name}</span>${arrow}<span class="discipline"></span></span></button>`).join('');
+      <span class="cover">${covers[p.id]}</span><span class="meta"><span class="mono">A${num(i)}</span><span class="project-name">${p.name}</span>${arrow}<span class="discipline"></span></span></button>`).join('');
     all('.project').forEach((b,i)=>b.onclick=()=>openCase(i));
   }
   all('.discipline').forEach((el,i)=>el.textContent=lang(projects[i].scope));
-  const expanded=all('details').map(d=>d.open);
-  $('#roles').innerHTML=roles.map((r,i)=>`
-    <details ${(expanded[i]??(i===0))?'open':''}>
-    <summary><strong>${lang(r.org)}</strong><small>${lang(r.title)}</small><svg class="arrow" aria-hidden="true"><use href="#add"/></svg></summary>
-    <div class="role-body"><span class="mono">${lang(r.time)}</span><p>${lang(r.text)}</p>${r.link?anchor(r.link):''}</div>
-    </details>`).join('');
+  $('#profile-link').href='../profile-studio/?lang='+(zh?'zh':'en');
+  showBoard(board);
   if(box.open)renderCase(current);
   setPhoto();
   setScene(scene);
@@ -59,6 +55,62 @@ function updateLanguage(chinese,save){
     if(topSection&&topSection.id!=='hero')window.scrollBy({top:topSection.getBoundingClientRect().top-offset,behavior:'instant'});
   }
 }
+// Flight identifiers are wayfinding labels. Months reflect the original portfolio.
+const periods={
+  roles:[['2025.12',null],['2026.01',null],['2025.04','2025.09'],['2024.11','2025.04'],['2024.06','2024.10']],
+  projects:{orbit:['2026.09',null],signal:['2026'],autopsy:['2026'],sync:['2026.02','2026.05'],wavo:['2024.10','2024.12'],town:['2026']}
+};
+const titles=[['Beijing','北京'],['New York','纽约'],['Shanghai','上海'],['Shanghai','上海'],['Beijing','北京']];
+const roleIds=['monolith','manus','crossing','linear','waves'];
+let board='roles',kind='projects';
+const flightID=(type,i)=>'NY'+(type==='roles'?'1':'2')+num(i);
+function flight(type,i){
+  const job=type==='roles',item=(job?roles:projects)[i];
+  const [out,end]=job?periods.roles[i]:periods.projects[item.id]||['—'];
+  const status=end===undefined?'archive':end===null?'active':'landed';
+  const label=lang({archive:['Archive','年度归档'],active:['In flight','飞行中'],landed:['Landed','已抵达']}[status]);
+  const landing=end===null?lang(['Present','至今']):end||'—';
+  const name=job?lang(item.org):item.name;
+  const caption=job?lang(titles[i])+' · '+lang(item.title):lang(item.scope);
+  return {out,landing,status,label,caption,name,code:flightID(type,i)};
+}
+const flap=str=>'<span class="reel" aria-hidden="true">'+[...str].map((char,i)=>'<b style="--n:'+i+'">'+char+'</b>').join('')+'</span>';
+function showBoard(type){
+  board=type;
+  all('[data-board]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.board===type)));
+  const schedule=type==='roles'?roles:projects;
+  const rows=schedule.map((item,i)=>{
+    const {out,landing,status,label,caption,name,code}=flight(type,i);
+    const dates=status==='archive'?lang(['Project year ','项目年份 '])+out:lang(['Takeoff ','起飞 '])+out+lang([', landing ','，到达 '])+landing;
+    return '<button aria-haspopup="dialog" class="flight" aria-label="'+[code,name,caption,dates,label].join(', ')+'" style="--row:'+i+'">'+
+      '<span class="code">'+flap(code)+'</span><span class="station"><strong>'+name+'</strong><small>'+caption+'</small></span>'+
+      '<span class="takeoff">'+flap(out)+'</span><span class="landing">'+flap(landing)+'</span>'+
+      '<span class="status '+status+'">'+label+'</span>'+arrow+'</button>';
+  });
+  $('#flights').innerHTML=rows.join('');
+  all('#flights .flight').forEach((b,i)=>b.onclick=()=>openCase(i,type));
+}
+all('[data-board]').forEach(b=>b.onclick=()=>showBoard(b.dataset.board));
+const activateBoard=()=>{
+  const boardNode=$('.panel');
+  if(!('IntersectionObserver' in window)){boardNode.classList.add('arrived');return}
+  const obs=new IntersectionObserver(entries=>{
+    if(entries[0].isIntersecting){boardNode.classList.add('arrived');obs.disconnect()}
+  },{threshold:.12});
+  obs.observe(boardNode);
+};
+function boardingStub(i){
+  const {out,landing,label,code,status}=flight(kind,i);
+  const depart=status==='archive'?lang(['Year','年份']):lang(['Takeoff','起飞']);
+  const to=status==='archive'?lang(['Gate','登机口']):lang(['Landing','到达']);
+  const arrival=status==='archive'?'A'+num(i):landing;
+  $('#number').textContent=code;
+  $('#stub').innerHTML='<div class="pass-date"><span class="mono">'+depart+'</span>'+out+'</div>'+
+   '<div class="trail"><svg class="plane" aria-hidden="true"><use href="#airliner"/></svg></div>'+
+   '<div class="pass-date"><span class="mono">'+to+'</span>'+arrival+'</div>'+
+   '<span class="barcode mono">'+label+'</span>';
+}
+
 let copyTimeout;
 function resetShare(){
   clearTimeout(copyTimeout);
@@ -66,17 +118,24 @@ function resetShare(){
 }
 function renderCase(index){
   resetShare();
-  current=(index+projects.length)%projects.length;
-  const p=projects[current];
-  $('#number').textContent=lang(['Project ','项目 '])+num(current)+' / '+String(projects.length).padStart(2,'0');
-  $('#story').innerHTML=`<h2 id="title" class="case-title">${p.name}</h2>
-   <div class="byline">${lang(p.role)}</div>
+  const job=kind==='roles';
+  const items=job?roles:projects;
+  current=(index+items.length)%items.length;
+  const p=items[current];
+  boardingStub(current);
+  $('#advance span').textContent=lang(['Next flight','下一班']);
+  $('#story').innerHTML=job?`<h2 id="title" class="case-title">${lang(p.org)}</h2>
+   <div class="byline">${lang(titles[current])} · ${lang(p.title)}</div>
+   <p class="job-story">${lang(p.text)}</p>
+   <div class="actions">${p.link?anchor(p.link,'pill'):''}${anchor(['../Nan_Yao_Resume_'+(zh?'CN':'EN')+'.pdf','Full résumé','中文简历'],p.link?'link':'pill')}</div>`:`<h2 id="title" class="case-title">${p.name}</h2>
+   <div class="byline">${lang(['Gate','登机口'])} A${num(current)} · ${lang(p.role)}</div>
    <p class="question">${lang(p.question)}</p>
    ${p.story.map(line=>'<p>'+lang(line)+'</p>').join('')}
    <div class="actions">${p.links.map((l,j)=>anchor(l,j?'link':'pill')).join('')}</div>`;
   box.scrollTop=0;
 }
-function openCase(index){
+function openCase(index,type='projects'){
+  kind=type;
   renderCase(index);box.showModal();
   $('[data-close]').focus({preventScroll:true});
 }
@@ -101,6 +160,15 @@ all('[data-view]').forEach(b=>b.onclick=()=>{
   all('[data-view]').forEach(el=>el.setAttribute('aria-pressed',String(b===el)));
 });
 // Views share a single selection across the three ways of navigating.
+// Keep the three views navigable without a mouse, and link each to its own room.
+const roomLinks=['#experience','#work','#cafe'];
+const roomCtas=[['Flight board','航班大屏'],['See projects','查看项目'],['Café menu','咖啡厅菜单']];
+const roomCopy=[
+  [$('.intro p').textContent,$('.intro p').dataset.zh],
+  ['Six gates, from my first course on AI to the tools I build to track it.','六个登机口，从我参与策划的 AI 公开课，到我用来追踪行业动态的工具。'],
+  ['Time between flights? Try a small project over coffee, or browse my open-source picks.','转机时喝杯咖啡，试试我的小工具，或者翻一翻我挑的开源项目。']
+];
+
 const views=[['The Lounge','候机厅'],['The Concourse','登机廊'],['The Café','咖啡座']];
 const frames=all('.scene'),stops=all('[data-scene]');
 let scene=0;
@@ -112,6 +180,9 @@ function setScene(index){
     frames[i].classList.toggle('current',i===scene);
   });
   $('.scene-label').textContent=lang(views[scene]);
+  $('.intro p').textContent=lang(roomCopy[scene]);
+  $('#board-link').href=roomLinks[scene];
+  $('#board-link span').textContent=lang(roomCtas[scene]);
 }
 stops.forEach((btn,i)=>btn.onclick=()=>setScene(i));
 $('.forward').onclick=()=>setScene(scene+1);
@@ -183,12 +254,13 @@ function syncScroll(){
 window.addEventListener('scroll',syncScroll,{passive:true});
 window.addEventListener('resize',syncScroll);
 document.addEventListener('visibilitychange',clock);
-updateLanguage(zh,false);syncScroll();clock();setInterval(clock,1000);
+updateLanguage(zh,false);activateBoard();syncScroll();clock();setInterval(clock,1000);
 
 // Case links can be shared with the currently selected language.
 $('#share').onclick=async()=>{
   const url=new URL('./',location.href);
-  url.searchParams.set('project',projects[current].id);
+  if(kind==='roles')url.searchParams.set('flight',roleIds[current]);
+  else url.searchParams.set('project',projects[current].id);
   if(zh)url.searchParams.set('lang','zh');
   try{
     await navigator.clipboard.writeText(url.href);
@@ -198,15 +270,17 @@ $('#share').onclick=async()=>{
     window.prompt(lang(['Copy this project link','复制项目链接']),url.href);
   }
 };
-const initial=projects.findIndex(item=>item.id===query.get('project'));
-if(initial!==-1){
-  const source=all('.project')[initial];
+const initialRole=roleIds.indexOf(query.get('flight'));
+const initialProject=projects.findIndex(item=>item.id===query.get('project'));
+if(initialRole!==-1||initialProject!==-1){
+  const job=initialRole!==-1,index=job?initialRole:initialProject;
+  const source=all(job?'#flights .flight':'.project')[index];
   source.scrollIntoView({block:'center',behavior:'instant'});
   source.focus({preventScroll:true});
-  openCase(initial);
+  openCase(index,job?'roles':'projects');
   box.addEventListener('close',()=>{
     const url=new URL(location.href);
-    url.searchParams.delete('project');url.hash='work';
+    url.searchParams.delete('project');url.searchParams.delete('flight');url.hash=job?'experience':'work';
     history.replaceState(null,'',url);
   },{once:true});
 }

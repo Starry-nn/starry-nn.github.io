@@ -135,24 +135,32 @@ async function openCase(d,i){
   await d.fonts.ready;await tick();
   return d.querySelector('dialog#case[open]');
 }
+const boardButton=(d,mode)=>d.querySelector('#experience button[data-board="'+mode+'"]');
+const flightRows=d=>[...d.querySelectorAll('#flights .flight')].filter(visible);
+const normalized=text=>text.toLowerCase().replace(/\s+/g,'');
 async function preview(){
   const w=int('w',390,280,2560), h=int('h',heights[w]||900,360,5000);
   const d=await load(w,h,q.get('lang')==='zh'?'zh':'en',false);
   const section=q.get('section');
   if(q.has('project'))await openCase(d,int('project',0,0,5));
-  else if(['work','about','experience'].includes(section)){
+  else if(['work','about','experience','cafe','contact'].includes(section)){
+    if(section==='experience'&&q.get('board')==='projects'){
+      boardButton(d,'projects').click();
+      await until(()=>flightRows(d).length===6,'projects board unavailable');
+      await d.fonts.ready;
+    }
     d.getElementById(section).scrollIntoView({behavior:'instant',block:'start'});
   }
 }
 async function run(){
   document.body.className='testing';
   const summary=line('h1','Starting checks'),start=performance.now();
-  let assertions=0,views=0,dialogs=0,problems=0;
+  let assertions=0,views=0,dialogs=0,boardDialogs=0,problems=0;
   for(const [size,h] of Object.entries(heights))for(const lang of ['en','zh']){
     const w=Number(size), errors=[], label=w+'×'+h+' '+lang;
     const check=(ok,why)=>{assertions++;if(!ok)errors.push(why)};
     summary.textContent='Checking '+label+' ('+views+'/14 complete)';
-    let opened=0;
+    let opened=0,boardOpened=0;
     try{
       const d=await load(w,h,lang,true), el=s=>d.querySelector(s);
       function bounds(node,what){
@@ -184,17 +192,19 @@ async function run(){
         check(locale(l),'failed to switch to '+l);
         check((el('#work').textContent===before)===(l===lang),'work copy not synchronized for '+l);
       }
-      const cards=d.querySelectorAll('#work .project');
-      check(cards.length===6,'expected 6 projects, saw '+cards.length);
-      for(let i=0;i<cards.length;i++){
-        const tag='project '+(i+1),card=cards[i];
-        const box=await openCase(d,i);
-        check(content(card),tag+' hidden or empty');bounds(card,tag);
+      async function checkCase(box,tag,rowText){
         const title=box.querySelector('.case-title'),close=box.querySelector('[data-close]');
         check(content(title),tag+' title hidden or empty');
         check(visible(close),tag+' close hidden');
         check(box.innerText.trim().length>(title?.innerText.trim().length||0)+20,tag+' missing details');
         bounds(box,tag+' dialog');bounds(title,tag+' title');bounds(close,tag+' close');
+        const name=normalized(title?.innerText||'');
+        if(rowText!==undefined){
+          check(name&&normalized(rowText).includes(name),tag+' opened wrong dialog '+title?.innerText);
+          const prose=[...box.querySelectorAll('p')].map(p=>p.innerText).join(' ');
+          const translated=lang==='zh'?/[\u3400-\u9fff]{2}/.test(prose):/[a-z]{2,}\s+[a-z]{2,}/i.test(prose);
+          check(locale(lang)&&translated,tag+' missing '+lang+' details');
+        }
         for(const node of box.querySelectorAll('p,h2,h3,li,button,a')){
           if(node.clientWidth&&visible(node)&&node.scrollWidth>node.clientWidth+1)
             check(false,tag+' text overflow in '+node.tagName+' '+node.innerText.slice(0,25));
@@ -202,15 +212,78 @@ async function run(){
         if(!close)throw Error(tag+' missing close');
         close.click();
         await until(()=>!d.querySelector('dialog#case[open]'),tag+' failed to close');
+        return name;
+      }
+      const cards=d.querySelectorAll('#work .project'),projectNames=new Set();
+      check(cards.length===6,'expected 6 projects, saw '+cards.length);
+      for(let i=0;i<cards.length;i++){
+        const tag='project '+(i+1),card=cards[i];
+        const box=await openCase(d,i);
+        check(content(card),tag+' hidden or empty');bounds(card,tag);
+        projectNames.add(await checkCase(box,tag));
         opened++;dialogs++;
+      }
+      bounds(el('#cafe'),'cafe');
+      const orders=d.querySelectorAll('#cafe a.order');
+      check(orders.length===3,'expected 3 cafe cards, saw '+orders.length);
+      for(const [i,order] of orders.entries()){
+        const tag='cafe card '+(i+1),href=order.getAttribute('href')?.trim();
+        check(content(order),tag+' hidden or empty');
+        check(href&&href!=='#'&&/^(https?:|mailto:)$/.test(order.protocol),tag+' invalid link');
+        bounds(order,tag);
+        for(const node of order.querySelectorAll('*')){
+          if(node.clientWidth&&visible(node)&&node.scrollWidth>node.clientWidth+1)
+            check(false,tag+' overflow in '+node.tagName+' '+node.textContent.slice(0,25));
+        }
+      }
+      await show(el('#experience'));
+      const initial=flightRows(d).map(row=>normalized(row.innerText));
+      check(initial.length===5,'expected 5 roles by default, saw '+initial.length);
+      try{
+        for(const [mode,count] of [['roles',5],['projects',6]]){
+          const button=boardButton(d,mode);
+          check(content(button),mode+' control hidden or empty');bounds(button,mode+' control');
+          if(!button)continue;
+          if(mode==='projects'){
+            button.click();
+            await until(()=>flightRows(d).length===count,'projects board did not show six rows');
+          }
+          const rows=flightRows(d), names=new Set();
+          check(rows.length===count,mode+' expected '+count+' visible rows, saw '+rows.length);
+          bounds(el('#flights'),mode+' board');
+          for(const [i,row] of rows.entries()){
+            const tag=mode+' row '+(i+1),text=row.innerText;
+            check(row.matches('button:enabled')&&content(row),tag+' invalid or empty button');
+            bounds(row,tag);
+            const start=row.querySelector('.takeoff'),end=row.querySelector('.landing');
+            check(content(start)&&content(end),tag+' missing dates');
+            bounds(start,tag+' takeoff');bounds(end,tag+' landing');
+            if(/^\d{4}年?$/.test(start?.textContent.trim()))
+              check(end?.textContent.trim()==='—',tag+' year only requires an em dash');
+            row.scrollIntoView({behavior:'instant',block:'center'});
+            row.click();
+            await until(()=>el('dialog#case[open]'),tag+' failed to open');
+            await d.fonts.ready;
+            const name=await checkCase(el('dialog#case[open]'),tag,text);
+            check(projectNames.has(name)===(mode==='projects'),tag+' wrong dialog type');
+            names.add(name);
+            boardOpened++;boardDialogs++;
+          }
+          check(names.size===count,mode+' expected '+count+' unique dialog titles, saw '+names.size);
+        }
+      }finally{
+        boardButton(d,'roles')?.click();
+        await until(()=>flightRows(d).length===5,'roles board did not show five rows');
+        const restored=flightRows(d).map(row=>normalized(row.innerText));
+        check(restored.every((text,i)=>text===initial[i]),'roles not restored');
       }
       bounds(d.documentElement,'page after dialogs');
     }catch(e){errors.push(e.message)}
     views++;problems+=errors.length;
-    line('p',label+' · '+opened+' dialogs · '+(errors.length?'FAIL '+errors.join(' | '):'PASS'),errors.length?'fail':'pass');
+    line('p',label+' · '+opened+' grid dialogs · '+boardOpened+' board dialogs · '+(errors.length?'FAIL '+errors.join(' | '):'PASS'),errors.length?'fail':'pass');
   }
   stage.replaceChildren();
-  summary.textContent=(problems?'FAIL':'PASS')+' · '+views+' views · '+dialogs+' dialogs · '+assertions+' checks · '+problems+' issues · '+((performance.now()-start)/1000).toFixed(1)+'s';
+  summary.textContent=(problems?'FAIL':'PASS')+' · '+views+' views · '+dialogs+' grid dialogs · '+boardDialogs+' board dialogs · '+assertions+' checks · '+problems+' issues · '+((performance.now()-start)/1000).toFixed(1)+'s';
   summary.className=problems?'fail':'pass';
   document.title=summary.textContent;
 }

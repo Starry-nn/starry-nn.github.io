@@ -11,21 +11,22 @@
 <meta property="og:image" content="https://starry-nn.github.io/studio/art/lounge.webp">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://starry-nn.github.io/studio/">
-<link rel="icon" href="preview-star.svg?v=jet1" type="image/svg+xml">
+<link rel="icon" href="preview-star.svg?v=airport2" type="image/svg+xml">
 <link rel="preload" as="image" href="art/lounge.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/CormorantGaramond-400Regular.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/CormorantGaramond-400Regular_Italic.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/DMSans-400Regular.woff2" crossorigin>
-<link rel="stylesheet" href="preview-site.css?v=jet1">
+<link rel="stylesheet" href="preview-site.css?v=airport2">
 <script>if(new URLSearchParams(location.search).get('lang')==='zh')document.documentElement.lang='zh-CN';</script>
 <script src="stories.js" defer></script>
-<script src="preview-art.js?v=jet1" defer></script>
-<script src="preview-site.js?v=jet1" defer></script>
+<script src="preview-art.js?v=airport2" defer></script>
+<script src="preview-site.js?v=airport2" defer></script>
 </head>
 <body>
 <svg width="0" height="0" class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <symbol id="star" viewBox="0 0 68 42"><path d="M46 0C48 15 49 17 68 21C49 24 48 26 46 42C43 25 42 24 22 21C42 18 43 16 46 0ZM1 13H37L32 16H5ZM5 19H24L17 21L24 23H10ZM13 26H32L37 29H17Z" fill="currentColor"/></symbol>
+ <symbol id="airliner" viewBox="0 0 32 32"><path fill="currentColor" d="M28 14.1c1.5 0 3.4 1 3.4 1.9s-1.9 1.9-3.4 1.9h-8.8L10 29.3H7.2l5.2-11.5L5 17.5l-3 3H.4L2 16 .4 11.5H2l3 3 7.4-.3L7.2 2.7H10l9.2 11.4Z"/></symbol>
  <symbol id="ne" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16"/></symbol>
  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M3 13l9 9 9-9"/></symbol>
  <symbol id="next" viewBox="0 0 24 24"><path d="M2 12h20M13 3l9 9-9 9"/></symbol>
@@ -38,8 +39,9 @@
 <header class="mast">
  <a href="#hero" class="brand" aria-label="Starry · Nan Yao"><svg aria-hidden="true"><use href="#star"/></svg>Starry</a>
  <nav id="primary" aria-label="Portfolio">
-  <a href="#work"><span data-zh="作品">Work</span><sup>06</sup></a>
-  <a href="#experience" data-zh="经历">Experience</a>
+  <a href="#experience" data-zh="航班大屏">Flights</a>
+  <a href="#work"><span data-zh="项目">Projects</span><sup>06</sup></a>
+  <a href="#cafe" data-zh="咖啡厅">Café</a>
   <a href="#about" data-zh="关于我">About</a>
   <a href="#contact" class="mobile-contact" data-zh="联系我">Contact</a>
  </nav>
@@ -61,7 +63,7 @@
   <h1 id="name">Nan <i>Yao</i></h1>
   <p data-zh="我是姚楠。我研究早期 AI 公司，采访创始人，也把自己遇到的问题做成产品。">I scout early-stage AI companies, interview founders, and build products of my own.</p>
   <div class="actions">
-   <a class="pill" href="#work"><span data-zh="精选作品">Selected work</span><svg class="arrow" aria-hidden="true"><use href="#down"/></svg></a>
+   <a id="board-link" class="pill" href="#experience"><span>Flight board</span><svg class="plane" aria-hidden="true"><use href="#airliner"/></svg></a>
    <a href="../Nan_Yao_Resume_EN.pdf" class="link cv" target="_blank" rel="noopener"><span data-zh="查看简历">Résumé</span><svg class="arrow" aria-hidden="true"><use href="#ne"/></svg></a>
   </div>
  </div>
@@ -78,7 +80,25 @@
   </div>
  </div>
 </section>
+<section id="experience" aria-labelledby="career">
+ <div class="panel">
+  <header class="timetable">
+   <h2 id="career"><svg class="plane" aria-hidden="true"><use href="#airliner"/></svg><span data-zh="航班动态">Departures</span></h2>
+   <div class="modes" role="group" aria-label="Flight board">
+    <button data-board="roles" aria-pressed="true" data-zh="工作经历">Experience</button>
+    <button data-board="projects" aria-pressed="false" data-zh="项目">Projects</button>
+   </div>
+  </header>
+  <div class="flight legend mono"><span data-zh="航班">Flight</span><span data-zh="目的地">Destination</span><span data-zh="起飞">Takeoff</span><span data-zh="到达">Landing</span><span data-zh="状态">Status</span></div>
+  <div id="flights"></div>
+  <div class="board-foot">
+   <span class="hint" data-zh="点选航班，查看登机牌">Select a flight to see its boarding pass</span>
+   <a class="link cv" href="../Nan_Yao_Resume_EN.pdf" target="_blank" rel="noopener"><span data-zh="中文简历">Full résumé</span><svg class="arrow" aria-hidden="true"><use href="#ne"/></svg></a>
+  </div>
+ </div>
+</section>
 <section class="spread" id="work" aria-labelledby="works">
+ <div class="mono sign"><span data-zh="登机口">Gates</span> A01 — A06</div>
  <div class="section-head">
   <h2 id="works"><span data-zh="精选">Selected</span> <i data-zh="作品">work</i></h2>
   <div class="views" role="group" aria-label="Layout">
@@ -89,10 +109,26 @@
  <div id="projects" class="projects"></div>
  <noscript><p>Read the <a href="../">portfolio</a> or open <a href="../starry-town/">Starry Town</a>. Enable JavaScript for interactive studies.</p></noscript>
 </section>
-<section class="spread experience" id="experience" aria-labelledby="career">
- <div><h2 id="career" data-zh="工作经历">Experience</h2>
- <a class="link cv" href="../Nan_Yao_Resume_EN.pdf" target="_blank" rel="noopener"><span data-zh="中文简历">Full résumé</span><svg class="arrow" aria-hidden="true"><use href="#ne"/></svg></a></div>
- <div id="roles"></div>
+<section id="cafe" aria-labelledby="cafe-title">
+ <div class="coffee-photo"><img src="art/espresso.webp" width="1122" height="699" alt="" loading="lazy"></div>
+ <div class="cafe-menu">
+  <div class="mono sign" data-zh="中转休息 · 小项目">Layover · Side projects</div>
+  <h2 id="cafe-title"><i data-zh="星">Café</i> <span data-zh="光咖啡厅">Starry</span></h2>
+  <div class="orders">
+   <a class="order" id="profile-link" href="../profile-studio/?lang=en" target="_blank" rel="noopener">
+    <span class="mono">01</span><span>Profile Studio</span><svg class="arrow" aria-hidden="true"><use href="#ne"/></svg>
+    <small data-zh="选个版式，预览你的 GitHub 个人主页。">Design a GitHub profile and preview it live.</small>
+   </a>
+   <a class="order" href="../skills-hub/#catalog" target="_blank" rel="noopener">
+    <span class="mono">02</span><span>Skills Desk</span><svg class="arrow" aria-hidden="true"><use href="#ne"/></svg>
+    <small data-zh="按任务或来源，找一款用得上的 AI 技能。">Find an AI skill by task or source. In Chinese.</small>
+   </a>
+   <a class="order" href="../openrank/" target="_blank" rel="noopener">
+    <span class="mono">03</span><span>OPENRANK</span><svg class="arrow" aria-hidden="true"><use href="#ne"/></svg>
+    <small data-zh="翻阅 2026 年 7 月创刊号里的十个开源项目。">Ten open-source picks from July 2026. In Chinese.</small>
+   </a>
+  </div>
+ </div>
 </section>
 <section class="spread about" id="about" aria-labelledby="bio">
  <div class="photo-col">
@@ -100,6 +136,7 @@
   <div class="mono caption"><span id="caption" aria-live="polite">Nan Yao</span><span id="count">01 / 03</span></div>
  </div>
  <div class="bio">
+  <div class="mono sign" data-zh="旅客档案 · 姚楠">Passenger file · Nan Yao</div>
   <h2 id="bio"><span data-zh="关于">About</span> <i data-zh="我">me</i></h2>
   <p class="lead" data-zh="朋友们叫我 Starry。在纽约、北京和深圳，我一直好奇，什么样的产品能让人用完一次还想用第二次？">My friends call me Starry. Whether I’m in New York, Beijing, or Shenzhen, I want to know what makes someone use a product twice.</p>
   <p data-zh="在十字路口，我写 AI 公司的故事。在砺思资本，我研究这些公司。两段经历让我好奇，一个惊艳的演示，离真正好用的产品还有多远？我也试着自己做原型，找找答案。">At Crossing, I wrote about AI companies. At Monolith, I research them. Both jobs have made me curious about the gap between a compelling demo and a useful product. Building my own prototypes is how I explore that gap.</p>
@@ -109,15 +146,21 @@
 </section>
 </main>
 <footer id="contact">
+ <div class="desk">
+ <div class="telephone"><img src="art/phone.webp" width="1122" height="699" alt="" loading="lazy"></div>
+ <div class="call">
  <div class="foot-label mono"><svg aria-hidden="true"><use href="#star"/></svg><span data-zh="欢迎交流 AI 产品、创投及生态合作机会">Open to AI product, venture &amp; ecosystem roles</span></div>
+ <h2 id="connect"><span data-zh="联系">Get in</span> <i data-zh="我">touch</i></h2>
  <div class="address"><a href="mailto:yaonan1127@gmail.com">yaonan1127<i>@</i>gmail.com</a><button class="round copy" aria-label="Copy email"><svg class="arrow" aria-hidden="true"><use href="#copy"/></svg></button></div>
  <span id="message" role="status"></span>
+ </div></div>
  <div class="end"><span>© Nan Yao 2026</span>
  <div class="socials"><a href="https://www.linkedin.com/in/yaonanstarry" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Starry-nn" target="_blank" rel="noopener">GitHub</a><a href="../" data-zh="旧版主页">Classic site</a></div>
  <a href="#hero" class="link"><span data-zh="回到顶部">Back to top</span><svg class="arrow up" aria-hidden="true"><use href="#down"/></svg></a></div>
 </footer>
 <dialog id="case" aria-labelledby="title">
- <div class="case-head"><span class="mono" id="number"></span><button data-close class="round" aria-label="Close"><svg class="arrow" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div class="case-head"><span class="mono pass-label"><svg aria-hidden="true"><use href="#star"/></svg><span data-zh="登机牌">Boarding pass</span></span><span class="mono" id="number"></span><button data-close class="round" aria-label="Close"><svg class="arrow" aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div id="stub"></div>
  <article id="story"></article>
  <div class="case-foot">
   <button class="link" id="share"><svg class="arrow" aria-hidden="true"><use href="#copy"/></svg><span data-zh="复制链接" aria-live="polite">Copy link</span></button>
