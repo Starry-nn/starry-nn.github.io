@@ -160,7 +160,7 @@ const isRadarDuplicateOfVerified = item => events.some(event => {
   return sameUrl || sameKey || sameTitle || (sameCompany && (sameProject || sameSignalTitle(item.project || item.kind, event.title)));
 });
 const isGithubSignal = item => item.channel === "github" || /github/i.test([item.source_id,item.source_type,item.source].join(" ")) || /^https?:\/\/(?:www\.)?github\.com\//i.test(item.url || "");
-const isXSignal = item => item.channel === "x" || /^(?:(core|extended)-x|x-discovery)$/i.test(item.source_id || "") || /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/\d+/i.test(item.url || "") || /^x\s*\//i.test(item.source || "");
+const isXSignal = item => item.channel === "x" || /^(?:(core|extended|field)-x|x-discovery)$/i.test(item.source_id || "") || /^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/\w+\/status\/\d+/i.test(item.url || "") || /^x\s*\//i.test(item.source || "");
 const radarItems = (pipeline.items || [])
   .filter(item => item.language !== "en" || item.translation_ready || item.title_zh)
   .filter(item => isXSignal(item) || isGithubSignal(item) || !isRadarDuplicateOfVerified(item))
@@ -298,7 +298,7 @@ function filterLane(items) {
       (activeTopic === "all" || (item.categories || item.topics || []).includes(activeTopic)) &&
       (activeCompany === "all" || [item.company, item.org].includes(activeCompany));
     return matches && [item.company, item.project, item.org, item.repo, item.handle, item.person, item.author,
-      item.title, item.summary, item.kind, item.source, item.url].join(" ").toLowerCase().includes(query);
+      item.title, item.summary, item.kind, item.source, item.beat, item.url].join(" ").toLowerCase().includes(query);
   }).sort(sortNewest);
 }
 
@@ -358,12 +358,13 @@ function renderCompanyProjects(items) {
 
 function coverage(channel) {
   if (channels.unavailable) return "本次读取失败 · 仅显示主站已有记录";
-  const reports = channels.reports.filter(r => r && (channel === "x" ? ["x","core-x","extended-x","x-discovery"].includes(r.id) : r.id === "github"));
+  const reports = channels.reports.filter(r => r && (channel === "x" ? ["x","core-x","extended-x","field-x","x-discovery"].includes(r.id) : r.id === "github"));
   if (!reports.length) return "本轮未检查";
-  const stale = Date.now() - Date.parse(channels.checked_at) > 48 * 3600000;
+  const checked = Math.max(...reports.map(r=> Date.parse(r.checked_at) || Date.parse(channels.checked_at)));
+  const stale = Date.now() - checked > 48 * 3600000;
   const status = reports.every(r=>r.status === "error") ? "采集失败 · 保留历史" :
     reports.some(r=>r.status !== "ok") ? "部分覆盖" : "已检查";
-  return [status, nyTime.format(new Date(channels.checked_at)) + " ET", stale && "超过 48 小时未更新"].filter(Boolean).join(" · ");
+  return [status, nyTime.format(new Date(checked)) + " ET", stale && "超过 48 小时未更新"].filter(Boolean).join(" · ");
 }
 
 function noResults(channel, list) {
@@ -411,14 +412,15 @@ function renderX(all) {
   const items = xScope === "all" ? all : all.filter(item => Boolean(item.discovery) === (xScope === "discovery"));
   const groups = [["all","全部",all.length],["discovery","主题发现",discoveryCount],["watch","重点作者",all.length - discoveryCount]];
   xFeed.innerHTML = `<header class="x-head"><div><span>X / ${items.length} 条</span><h3>X 关键人物动态</h3></div>
-    <p>按产品、技术和团队动向发现名单外作者。公开索引可能漏帖。<small>${escapeHtml(coverage("x"))}</small></p></header>
+    <p>重点作者和名单外发现分开呈现。公开索引可能漏帖。<small>${escapeHtml(coverage("x"))}</small></p></header>
     <div class="x-tabs" role="group" aria-label="按发现方式筛选">
       ${groups.map(([key,label,count])=>`<button type="button" data-x-scope="${key}" aria-pressed="${xScope === key}">${label} <b>${count}</b></button>`).join("")}
+      <a class="x-directory" href="x-authors.html">X 作者名录 ↗</a>
     </div>
     <div class="x-list">${items.map(item=>`<article class="x-item">
       <div class="x-meta"><strong>${escapeHtml(item.person || item.author || item.org || "X 作者")}</strong>
       <span>${escapeHtml(item.handle ? "@" + item.handle.replace(/^@/,"") : item.source)}</span><time>${escapeHtml(item.date)}</time></div>
-      <div class="x-copy"><span class="category">${escapeHtml([item.discovery ? "主题发现" : "重点作者",item.org,item.mode==="index" ? "公开索引" : item.kind || "人物观点"].filter(Boolean).join(" · "))}</span>
+      <div class="x-copy"><span class="category">${escapeHtml([item.discovery ? "主题发现" : "重点作者",item.beat,item.org,item.mode==="index" ? "公开索引" : item.kind || "人物观点"].filter(Boolean).join(" · "))}</span>
         <h4>${escapeHtml(item.title)}</h4><p>${escapeHtml(item.summary)}</p>
         ${item.signal ? `<small>${escapeHtml(item.signal)}</small>` : ""}</div>
       <div class="source-actions">${outbound(item.url,"查看原帖")}

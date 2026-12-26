@@ -1,0 +1,626 @@
+{
+  "as_of": "2026-12-25",
+  "existing_count": 34,
+  "people": [
+    {
+      "handle": "bcherny",
+      "person": "Boris Cherny",
+      "topic": "智能体与编程",
+      "why": "Claude Code 创建者，亲自拆解如何用 Projects 分派子智能体并处理阻塞。",
+      "evidence_url": "https://teapawt.org/bcherny",
+      "post_url": "https://x.com/bcherny/status/2135821781680509089",
+      "org": "Anthropic · Claude Code",
+      "role": "一手发布"
+    },
+    {
+      "handle": "embirico",
+      "person": "Alexander Embiricos",
+      "topic": "智能体与编程",
+      "why": "参与 Codex 产品开发，披露自动审查的默认设置、计费方式及用户切换模型的习惯。",
+      "evidence_url": "https://www.nitter.gq/embirico",
+      "post_url": "https://x.com/embirico/status/2133269926370849019",
+      "org": "OpenAI · Codex",
+      "role": "一手发布"
+    },
+    {
+      "handle": "thsottiaux",
+      "person": "Thibault Sottiaux",
+      "topic": "智能体与编程",
+      "why": "跟进 Codex 与 ChatGPT 上线的生成工具，说明声音生成可用于哪些创作场景。",
+      "evidence_url": "https://teapawt.org/thsottiaux",
+      "post_url": "https://x.com/thsottiaux/status/2135894450614550969",
+      "org": "OpenAI · Codex",
+      "role": "一手发布"
+    },
+    {
+      "handle": "amanrsanger",
+      "person": "Aman Sanger",
+      "topic": "智能体与编程",
+      "why": "Cursor 联合创始人，披露印度用户增幅、人均智能体请求量及当地订阅定价。",
+      "evidence_url": "https://teapawt.org/amanrsanger",
+      "post_url": "https://x.com/amanrsanger/status/2081983995546628548",
+      "org": "Cursor",
+      "role": "一手发布"
+    },
+    {
+      "handle": "steipete",
+      "person": "Peter Steinberger",
+      "topic": "智能体与编程",
+      "why": "OpenClaw 作者，展示团队如何共享智能体，也讨论个人同时使用数十个智能体是否有必要。",
+      "evidence_url": "https://teapawt.org/steipete",
+      "post_url": "https://x.com/steipete/status/2107911769767440832",
+      "org": "OpenClaw",
+      "role": "一手发布"
+    },
+    {
+      "handle": "badlogicgames",
+      "person": "Mario Zechner",
+      "topic": "智能体与编程",
+      "why": "展示自己使用 Roam 的工作方式，包括子智能体如何更新临时进度表，以及跨设备接续任务。",
+      "evidence_url": "https://www.nitter.gq/badlogicgames",
+      "post_url": "https://x.com/badlogicgames/status/2136637899164565838",
+      "org": "Pi · Roam",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "mitsuhiko",
+      "person": "Armin Ronacher",
+      "topic": "智能体与编程",
+      "why": "Flask 作者，演示 Pi Roam 工作流程，还公开自己为多智能体搭建任务看板的代码。",
+      "evidence_url": "https://teapawt.org/mitsuhiko",
+      "post_url": "https://x.com/mitsuhiko/status/2135085997801304153",
+      "org": "Flask · Pi",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "gregpr07",
+      "person": "Gregor Zunic",
+      "topic": "智能体与编程",
+      "why": "参与 Browser Use，实测浏览器智能体的限制，并分享用 Orca 替换终端组合的体验。",
+      "evidence_url": "https://teapawt.org/gregpr07",
+      "post_url": "https://x.com/gregpr07/status/2135349549426430125",
+      "org": "Browser Use",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "jerryjliu0",
+      "person": "Jerry Liu",
+      "topic": "智能体与编程",
+      "role": "一手发布",
+      "org": "LlamaIndex",
+      "why": "发布文档解析工具，披露复杂 PDF 的处理速度、硬件配置和 CPU 与 GPU 方案的取舍。",
+      "post_url": "https://x.com/jerryjliu0/status/2131115393674784831",
+      "evidence_url": "https://teapawt.org/jerryjliu0"
+    },
+    {
+      "handle": "simonw",
+      "person": "Simon Willison",
+      "topic": "产品与商业化",
+      "why": "Datasette 作者，从浏览器版数据清洗到插件发布，都提供可复现的操作演示。",
+      "evidence_url": "https://teapawt.org/simonw",
+      "post_url": "https://x.com/simonw/status/2136237433247453364",
+      "org": "Datasette",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "rileybrown",
+      "person": "Riley Brown",
+      "topic": "产品与商业化",
+      "why": "亲自演示视频编辑工具 V2 如何配合编程智能体，披露团队协作与版本分支的更新。",
+      "evidence_url": "https://teapawt.org/rileybrown",
+      "post_url": "https://x.com/rileybrown/status/2135099983250559094",
+      "org": "V2",
+      "role": "一手发布"
+    },
+    {
+      "handle": "dannypostma",
+      "person": "Danny Postma",
+      "topic": "产品与商业化",
+      "why": "HeadshotPro 创始人，公开广告点击成本和转化率，解释竞价如何侵蚀获客利润。",
+      "evidence_url": "https://teapawt.org/dannypostma",
+      "post_url": "https://x.com/dannypostma/status/2135701068701217104",
+      "org": "HeadshotPro",
+      "role": "一手发布"
+    },
+    {
+      "handle": "marc_louvion",
+      "person": "Marc Lou",
+      "topic": "产品与商业化",
+      "why": "公开 TrustMRR 的经常性收入来源、广告客户续投金额，以及是否保留广告业务的取舍。",
+      "evidence_url": "https://arrfounder.com/tweets/2130651433628524742",
+      "post_url": "https://x.com/marc_louvion/status/2130651433628524742",
+      "org": "TrustMRR",
+      "role": "一手发布"
+    },
+    {
+      "handle": "pbteja1998",
+      "person": "Bhanu Teja P",
+      "topic": "产品与商业化",
+      "why": "SiteGPT 与 Squad 创始人，披露产品出售金额，演示智能体如何接入团队现有工具。",
+      "evidence_url": "https://teapawt.org/pbteja1998",
+      "post_url": "https://x.com/pbteja1998/status/2095469546597695667",
+      "org": "SiteGPT · Squad",
+      "role": "一手发布"
+    },
+    {
+      "handle": "nico_jeannen",
+      "person": "Nico Jeannen",
+      "topic": "产品与商业化",
+      "why": "曾售出语音笔记产品 Talknotes，现用 AdKit 让智能体接入广告数据并管理投放。",
+      "evidence_url": "https://indiemakerlist.com/p/nico-jeannen/",
+      "post_url": "https://x.com/nico_jeannen/status/2093667094974095729",
+      "org": "Talknotes · AdKit",
+      "role": "一手发布"
+    },
+    {
+      "handle": "JustinLin610",
+      "person": "Junyang Lin",
+      "topic": "模型与研究",
+      "why": "林俊旸亲自披露语用科技的研究方向，关注智能体怎样把数字任务延伸到物理世界。",
+      "evidence_url": "https://teapaw.org/JustinLin610",
+      "post_url": "https://x.com/JustinLin610/status/2087214239643730227",
+      "org": "Pragmatik Labs · 林俊旸",
+      "role": "一手发布"
+    },
+    {
+      "handle": "ZixuanLi_",
+      "person": "Zixuan Li",
+      "topic": "模型与研究",
+      "why": "智谱模型团队成员，直接发布 GLM 权重地址，解释循环架构与模型上线时的取舍。",
+      "evidence_url": "https://teapawt.org/ZixuanLi_",
+      "post_url": "https://x.com/ZixuanLi_/status/2135739729090117838",
+      "org": "GLM · 智谱",
+      "role": "一手发布"
+    },
+    {
+      "handle": "ShayneRedford",
+      "person": "Shayne Longpre",
+      "topic": "模型与研究",
+      "why": "与数学家合作把已有定理写成 Lean 可检查的证明，记录人类如何审核多智能体产出。",
+      "evidence_url": "https://www.teapawt.org/ShayneRedford",
+      "post_url": "https://x.com/ShayneRedford/status/2135846294375780474",
+      "org": "Lean · 形式化数学",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "reach_vb",
+      "person": "Vaibhav Srivastav",
+      "topic": "模型与研究",
+      "why": "从 OpenAI 团队发布多模态功能与实作演示，展示声音模型怎样在开发工具里分层合成。",
+      "evidence_url": "https://teapawt.net/reach_vb/",
+      "post_url": "https://x.com/reach_vb/status/2135896353087857055",
+      "org": "OpenAI · 音频",
+      "role": "一手发布"
+    },
+    {
+      "handle": "karinanguyen",
+      "person": "Karina Nguyen",
+      "topic": "模型与研究",
+      "role": "一手发布",
+      "org": "Thoughtful",
+      "why": "从 OpenAI 和 Anthropic 走向创业，发布 PostTrainBench，测试智能体能否独立完成模型后训练。",
+      "post_url": "https://x.com/karinanguyen/status/2031789998811595154",
+      "evidence_url": "https://teapawt.org/karinanguyen"
+    },
+    {
+      "handle": "markchen90",
+      "person": "Mark Chen",
+      "topic": "模型与研究",
+      "role": "一手发布",
+      "org": "OpenAI",
+      "why": "分享 OpenAI 的科学研究进展，可从团队自述回查证明、论文、独立复核和参与人员。",
+      "post_url": "https://x.com/markchen90/status/2097377602638053616",
+      "evidence_url": "https://teapawt.org/markchen90"
+    },
+    {
+      "handle": "hardmaru",
+      "person": "David Ha",
+      "topic": "模型与研究",
+      "role": "一手发布",
+      "org": "Sakana AI",
+      "why": "直接披露 AI Scientist 的研究与发表过程，关注自动化研究从构思、实验到同行评审的边界。",
+      "post_url": "https://x.com/hardmaru/status/2036841736702767135",
+      "evidence_url": "https://teapawt.org/hardmaru"
+    },
+    {
+      "handle": "lm_zheng",
+      "person": "Lianmin Zheng",
+      "topic": "开源与推理",
+      "why": "参与创建 LMSYS，分享 SGLang 生产部署经验和算子融合中的指令缓存瓶颈。",
+      "evidence_url": "https://www.teapawt.net/lm_zheng",
+      "post_url": "https://x.com/lm_zheng/status/2120623203618058404",
+      "org": "LMSYS · SGLang",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "jiayq",
+      "person": "Yangqing Jia",
+      "topic": "开源与推理",
+      "why": "贾扬清记录智能体自动优化 DeepSeek 的实验过程，拆解每轮提速和收益递减。",
+      "evidence_url": "https://teapaw.org/jiayq",
+      "post_url": "https://x.com/jiayq/status/2116201483196887199",
+      "org": "模型推理 · 贾扬清",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "Tim_Dettmers",
+      "person": "Tim Dettmers",
+      "topic": "开源与推理",
+      "why": "量化库 bitsandbytes 作者，关注开源视觉模型操作电脑时的显存占用与延迟。",
+      "evidence_url": "https://teapawt.net/Tim_Dettmers",
+      "post_url": "https://x.com/Tim_Dettmers/status/2135448100978201016",
+      "org": "bitsandbytes · FlashCUA",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "rasbt",
+      "person": "Sebastian Raschka",
+      "topic": "开源与推理",
+      "why": "在同一台机器上复测开放权重模型，给出不同输入长度下推测解码的速度和内存成本。",
+      "evidence_url": "https://teapaw.org/rasbt/",
+      "post_url": "https://x.com/rasbt/status/2135017659691344368",
+      "org": "本地模型评测",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "Thom_Wolf",
+      "person": "Thomas Wolf",
+      "topic": "开源与推理",
+      "why": "分享开源小模型的多智能体协作训练实验，在相同词元预算下比较并行解题与串行推理。",
+      "evidence_url": "https://www.teapaw.org/thom_wolf",
+      "post_url": "https://x.com/Thom_Wolf/status/2133692066966466878",
+      "org": "Hugging Face",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "bernhardsson",
+      "person": "Erik Bernhardsson",
+      "topic": "开源与推理",
+      "role": "一手发布",
+      "org": "Modal",
+      "why": "从推理云创业者视角解释 GPU 调度、客户需求和竞争格局，区分经营事实与创始人预测。",
+      "post_url": "https://x.com/bernhardsson/status/2135770549402173755",
+      "evidence_url": "https://teapawt.org/bernhardsson"
+    },
+    {
+      "handle": "woosuk_k",
+      "person": "Woosuk Kwon",
+      "topic": "芯片与算力",
+      "why": "追踪 vLLM 在 TPU 上部署 Kimi 的实测，对比单用户生成速度与多芯片吞吐。",
+      "evidence_url": "https://www.teapawt.net/woosuk_k",
+      "post_url": "https://x.com/woosuk_k/status/2134080031072895283",
+      "org": "vLLM",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "Yuchenj_UW",
+      "person": "Yuchen Jin",
+      "topic": "芯片与算力",
+      "why": "在 Databricks 分享 DeepSeek 不同版本推理速度，附第三方评测对照。",
+      "evidence_url": "https://teapawt.org/Yuchenj_UW",
+      "post_url": "https://x.com/Yuchenj_UW/status/2135211010801947036",
+      "org": "Databricks",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "jimkxa",
+      "person": "Jim Keller",
+      "topic": "芯片与算力",
+      "why": "从芯片团队视角披露 Tenstorrent 算力系统出货和 RISC-V 处理器进展。",
+      "evidence_url": "https://www.nitter.cf/jimkxa",
+      "post_url": "https://x.com/jimkxa/status/2112263971399229949",
+      "org": "Tenstorrent",
+      "role": "一手发布"
+    },
+    {
+      "handle": "nathanbenaich",
+      "person": "Nathan Benaich",
+      "topic": "芯片与算力",
+      "role": "投资与访谈",
+      "org": "Air Street Capital",
+      "why": "发布 State of AI 算力指数，列出各地集群的芯片数量与统计方法，适合核查大额算力投资。",
+      "post_url": "https://x.com/nathanbenaich/status/2136114677109207515",
+      "evidence_url": "https://teapawt.org/nathanbenaich"
+    },
+    {
+      "handle": "dylan522p",
+      "person": "Dylan Patel",
+      "topic": "芯片与算力",
+      "role": "研究与实测",
+      "org": "SemiAnalysis",
+      "why": "研究 AI 基础设施与半导体供应链，跟踪芯片供给、集群部署和出口限制，政策结论回查原文。",
+      "post_url": "https://x.com/dylan522p/status/2135745473017168172",
+      "evidence_url": "https://teapawt.org/dylan522p"
+    },
+    {
+      "handle": "huybery",
+      "person": "Binyuan Hui",
+      "topic": "评测与安全",
+      "why": "曾参与通义千问。关注让模型从零开发游戏，如何同时测试推理、规划、编程和工具调用。",
+      "evidence_url": "https://www.teapawt.org/huybery",
+      "post_url": "https://x.com/huybery/status/2084093037479956832",
+      "org": "Qwen · 编程评测",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "polynoamial",
+      "person": "Noam Brown",
+      "topic": "评测与安全",
+      "why": "用自研扑克程序作为长期评测任务，逐代检验模型能否独立实现求解器并改进已有算法。",
+      "evidence_url": "https://www.teapawt.org/polynoamial",
+      "post_url": "https://x.com/polynoamial/status/2135017304492564807",
+      "org": "扑克与推理评测",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "hendrycks",
+      "person": "Dan Hendrycks",
+      "topic": "评测与安全",
+      "role": "研究与实测",
+      "org": "Center for AI Safety",
+      "why": "参与设计 MMLU 等评测，跟踪模型能否独立交付真实外包项目，区分通过率与成本节省。",
+      "post_url": "https://x.com/hendrycks/status/2135527841467121957",
+      "evidence_url": "https://teapawt.org/hendrycks"
+    },
+    {
+      "handle": "RyanGreenblatt",
+      "person": "Ryan Greenblatt",
+      "topic": "评测与安全",
+      "role": "研究与实测",
+      "org": "METR",
+      "why": "参与前沿模型独立评估，公布长任务测试与具体失败案例，适合核对厂商披露的能力边界。",
+      "post_url": "https://x.com/RyanGreenblatt/status/2135506013218627865",
+      "evidence_url": "https://teapawt.org/RyanGreenblatt"
+    },
+    {
+      "handle": "ajeya_cotra",
+      "person": "Ajeya Cotra",
+      "topic": "评测与安全",
+      "role": "研究与实测",
+      "org": "METR",
+      "why": "从第三方评估负责人视角说明研究权限、报告范围及模型迭代速度对评测结论的影响。",
+      "post_url": "https://x.com/ajeya_cotra/status/2135506377087070252",
+      "evidence_url": "https://teapawt.org/ajeya_cotra"
+    },
+    {
+      "handle": "Miles_Brundage",
+      "person": "Miles Brundage",
+      "topic": "评测与安全",
+      "role": "研究与实测",
+      "org": "AVERI",
+      "why": "讨论前沿模型审计的标准与证据要求，可跟进独立评估如何进入企业采购和治理流程。",
+      "post_url": "https://x.com/Miles_Brundage/status/2128689721408966940",
+      "evidence_url": "https://teapawt.org/Miles_Brundage"
+    },
+    {
+      "handle": "wangyenjen",
+      "person": "Yen-Jen Wang",
+      "topic": "具身与机器人",
+      "why": "发布 MimicNow 代码，说明怎样先用世界模型筛出人形机器人最容易跟丢的动作。",
+      "evidence_url": "https://teapawt.net/wangyenjen",
+      "post_url": "https://x.com/wangyenjen/status/2135813449661956421",
+      "org": "MimicNow",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "DavidSunok47",
+      "person": "Junhan Sun",
+      "topic": "具身与机器人",
+      "why": "公开机械臂只用仿真数据训练后的真机录像，可逐次核对双臂转魔方、摆放积木的表现。",
+      "evidence_url": "https://teapawt.net/DavidSunok47/status/2135715950850867289",
+      "post_url": "https://x.com/DavidSunok47/status/2135715950850867289",
+      "org": "INTACT-zero",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "teee0w0",
+      "person": "Fan Yang",
+      "topic": "具身与机器人",
+      "why": "发布 Roll-JEPA，比较压缩视觉信息后，机器人在不同操作任务中还能保留多少控制能力。",
+      "evidence_url": "https://teapawt.net/teee0w0/status/2135735476380381533",
+      "post_url": "https://x.com/teee0w0/status/2135735476380381533",
+      "org": "Roll-JEPA",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "tonyzzhao",
+      "person": "Tony Zhao",
+      "topic": "具身与机器人",
+      "why": "披露家用机器人 Memo 进入陌生家庭的测试结果，展示如何按住户偏好给二十多类衣物分堆。",
+      "evidence_url": "https://teapawt.net/tonyzzhao/status/2128554320526537122",
+      "post_url": "https://x.com/tonyzzhao/status/2128554320526537122",
+      "org": "Memo",
+      "role": "一手发布"
+    },
+    {
+      "handle": "zhou_xian_",
+      "person": "Zhou Xian",
+      "topic": "具身与机器人",
+      "why": "亲自披露 Genesis 的融资和研发安排，可追踪通用机器人如何从单个动作转向完整工序。",
+      "evidence_url": "https://www.teapawt.net/zhou_xian_/status/2122752003197833357",
+      "post_url": "https://x.com/zhou_xian_/status/2122752003197833357",
+      "org": "Genesis",
+      "role": "一手发布"
+    },
+    {
+      "handle": "anjjei",
+      "person": "An-Chieh Cheng",
+      "topic": "具身与机器人",
+      "why": "展示 ASENA 怎样让宇树 G1 自己编写、修正并复用代码，在陌生环境里找物和取物。",
+      "evidence_url": "https://teapawt.net/anjjei/status/2110411022817534293",
+      "post_url": "https://x.com/anjjei/status/2110411022817534293",
+      "org": "ASENA · Unitree G1",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "pduan",
+      "person": "Phil Duan",
+      "org": "Tesla · Robotaxi",
+      "topic": "具身与机器人",
+      "role": "一手发布",
+      "why": "参与 Tesla 自动驾驶工程与 Robotaxi 上线，跟踪车队规模、实际部署和版本变化。",
+      "post_url": "https://x.com/pduan/status/2135553129265733729",
+      "evidence_url": "https://www.teapawt.org/pduan"
+    },
+    {
+      "handle": "matth_lapeyre",
+      "person": "Matthieu Lapeyre",
+      "topic": "硬件与空间智能",
+      "why": "走访矽递的机器人组装线，记录桌面机器人怎样扩大产量，以及成批整机出货前的备货情况。",
+      "evidence_url": "https://teapawt.net/matth_lapeyre/status/2095831515569483831",
+      "post_url": "https://x.com/matth_lapeyre/status/2095831515569483831",
+      "org": "Reachy · 机器人制造",
+      "role": "一手发布"
+    },
+    {
+      "handle": "ericmigi",
+      "person": "Eric Migicovsky",
+      "topic": "硬件与空间智能",
+      "why": "跟进 Pebble 语音戒指从预购、选码到发货的细节，核对随身录音和手机转写的实际交付。",
+      "evidence_url": "https://www.teapawt.net/ericmigi/status/2116234795609137395",
+      "post_url": "https://x.com/ericmigi/status/2116234795609137395",
+      "org": "Pebble",
+      "role": "一手发布"
+    },
+    {
+      "handle": "openmys",
+      "person": "Joseph Zhou",
+      "topic": "硬件与空间智能",
+      "why": "从深圳硬件创业者的视角整理智能设备目录，逐项附上产品官网与开源仓库，便于核实原型。",
+      "evidence_url": "https://teapawt.net/openmys/status/2112965771412521039",
+      "post_url": "https://x.com/openmys/status/2112965771412521039",
+      "org": "深圳硬件生态",
+      "role": "报道与追踪"
+    },
+    {
+      "handle": "BenMildenhall",
+      "person": "Ben Mildenhall",
+      "topic": "硬件与空间智能",
+      "why": "拆解 Atlas 如何把单张图像生成能力迁移到多视角场景，展示用户怎样精确控制三维视角。",
+      "evidence_url": "https://teapawt.net/BenMildenhall/status/2094859820100952575",
+      "post_url": "https://x.com/BenMildenhall/status/2094859820100952575",
+      "org": "Atlas · 三维生成",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "du_yilun",
+      "person": "Yilun Du",
+      "topic": "硬件与空间智能",
+      "why": "分享持续更新世界模型、空间推理和决策的研究，能从本人报告追到相关论文与方法。",
+      "evidence_url": "https://teapawt.net/du_yilun/status/2129287347351236893",
+      "post_url": "https://x.com/du_yilun/status/2129287347351236893",
+      "org": "世界模型与决策",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "agermanidis",
+      "person": "Anastasis Germanidis",
+      "topic": "多模态与视频",
+      "why": "披露 Runway 如何把视频预训练迁移到机器人，给出九种机型上的测试和微调方法。",
+      "evidence_url": "https://teapawt.net/agermanidis/status/2120536953506419069",
+      "post_url": "https://x.com/agermanidis/status/2120536953506419069",
+      "org": "Runway",
+      "role": "一手发布"
+    },
+    {
+      "handle": "kunicaro",
+      "person": "Yukun Huang",
+      "topic": "多模态与视频",
+      "why": "介绍如何让自回归视频模型提前预测未来一段画面，检验模型能否把握场景的长期变化。",
+      "evidence_url": "https://teapawt.net/kunicaro/status/2113113913273528525",
+      "post_url": "https://x.com/kunicaro/status/2113113913273528525",
+      "org": "视频预测",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "vveicao",
+      "person": "Wei Cao",
+      "topic": "多模态与视频",
+      "why": "公开 4Director 项目和代码，展示怎样在三维空间中分别画出摄影机与物体的运动轨迹。",
+      "evidence_url": "https://www.teapawt.net/vveicao/status/2105855505520570473",
+      "post_url": "https://x.com/vveicao/status/2105855505520570473",
+      "org": "4Director",
+      "role": "研究与实测"
+    },
+    {
+      "handle": "yukangchen_",
+      "person": "Yukang Chen",
+      "org": "NVIDIA · nano-code2video",
+      "topic": "多模态与视频",
+      "role": "一手发布",
+      "why": "公布智能体用代码搭建可编辑三维场景的过程，列出参与数量、运行时间与项目花费。",
+      "post_url": "https://x.com/yukangchen_/status/2136144236978610311",
+      "evidence_url": "https://nitter.cf/yukangchen_"
+    },
+    {
+      "handle": "saranormous",
+      "person": "Sarah Guo",
+      "topic": "早期投资",
+      "role": "投资与访谈",
+      "org": "Conviction · No Priors",
+      "why": "结合早期投资与创始人访谈，追踪新公司首轮融资、团队起点和基础设施商业模式变化。",
+      "post_url": "https://x.com/saranormous/status/2135388336135315630",
+      "evidence_url": "https://teapawt.org/saranormous"
+    },
+    {
+      "handle": "deedydas",
+      "person": "Deedy Das",
+      "topic": "早期投资",
+      "role": "投资与访谈",
+      "org": "Menlo Ventures",
+      "why": "参与 Anthology Fund，跟踪开发工具和企业智能体的早期投资，关注出资方和团队关联。",
+      "post_url": "https://x.com/deedydas/status/1813598830182707261",
+      "evidence_url": "https://teapawt.org/deedydas"
+    },
+    {
+      "handle": "omooretweets",
+      "person": "Olivia Moore",
+      "topic": "早期投资",
+      "role": "投资与访谈",
+      "org": "a16z",
+      "why": "亲自披露对应用公司的投资、轮次和董事会角色，适合回查交易金额和新产品的分发方式。",
+      "post_url": "https://x.com/omooretweets/status/2128519352639242367",
+      "evidence_url": "https://teapawt.org/omooretweets"
+    },
+    {
+      "handle": "andrewchen",
+      "person": "Andrew Chen",
+      "topic": "早期投资",
+      "role": "投资与访谈",
+      "org": "a16z speedrun",
+      "why": "分享加速器项目申请量、行业结构及客户对接情况，可沿着新一批团队寻找早期产品。",
+      "post_url": "https://x.com/andrewchen/status/2133617413262602371",
+      "evidence_url": "https://teapawt.org/andrewchen"
+    },
+    {
+      "handle": "steph_palazzolo",
+      "person": "Stephanie Palazzolo",
+      "topic": "公司与人才",
+      "role": "报道与追踪",
+      "org": "The Information",
+      "why": "追踪模型团队离职创业与跨公司调动，优先回查当事人、团队页面和后续公告。",
+      "post_url": "https://x.com/steph_palazzolo/status/2135113496509526112",
+      "evidence_url": "https://teapawt.org/steph_palazzolo"
+    },
+    {
+      "handle": "alexrkonrad",
+      "person": "Alex Konrad",
+      "topic": "公司与人才",
+      "role": "报道与追踪",
+      "org": "Upstarts Media",
+      "why": "采访早期公司和高速增长的创始团队，追问算力获取、首批客户与新业务如何形成。",
+      "post_url": "https://x.com/alexrkonrad/status/2135724857027449091",
+      "evidence_url": "https://teapawt.org/alexrkonrad"
+    },
+    {
+      "handle": "tonypengcomms",
+      "person": "Tony Peng",
+      "topic": "公司与人才",
+      "role": "报道与追踪",
+      "org": "Recode China AI",
+      "why": "维护 China AI Index，整理国内模型厂商、新产品与商业数据，适合反查一手中文材料。",
+      "post_url": "https://x.com/tonypengcomms/status/2087832112212983943",
+      "evidence_url": "https://nitter.cf/tonypengcomms"
+    }
+  ]
+}

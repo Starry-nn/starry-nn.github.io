@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 import unittest
 from datetime import datetime, timedelta
@@ -160,6 +161,58 @@ class CollectXTest(unittest.TestCase):
         api.return_value["includes"]["users"][0]["username"] = "other"
         items, reports = collect_x([EXT], SINCE, NOW, api, Mock(return_value=PAGE))
         self.assertEqual(items[0]["mode"], "index")
+        self.assertEqual(reports[0]["status"], "partial")
+
+
+    def test_directory_matches_enabled_registry_and_all_batches(self):
+        import json
+        root = Path(__file__).resolve().parents[1]
+        sources = json.loads((root / "config/sources.json").read_text())["sources"]
+        watch = [s for s in sources if s["id"] in {"core-x", "extended-x", "field-x"}]
+        handles = [h.lower() for s in watch for h in s["handles"]]
+        self.assertEqual(len(handles), len(set(handles)))
+        self.assertIn("songhan_mit", handles)
+        self.assertNotIn("songhanmit", handles)
+        directory = root.parent / "data/x-authors.json"
+        if directory.is_file():
+            people = json.loads(directory.read_text())["people"]
+            tracked = next(s for s in watch if s["id"] == "field-x")
+            self.assertCountEqual(tracked["handles"], [item["handle"] for item in people])
+            for person in people:
+                self.assertTrue(person["post_url"].lower().startswith(
+                    "https://x.com/" + person["handle"].lower() + "/status/"))
+        os.environ["X_BEARER_TOKEN"] = "dummy-test-secret"
+        api = Mock(return_value={"meta": {"result_count": 0}})
+        collect_x(watch, SINCE, NOW, api, Mock())
+        terms = []
+        for call in api.call_args_list:
+            query = parse_qs(urlsplit(call.args[0]).query)["query"][0]
+            self.assertLessEqual(len(query), 512)
+            terms.extend(re.findall(r"from:(\w+)", query))
+        self.assertCountEqual(terms, handles)
+
+    def test_field_author_and_discovery_coexist_without_duplicates(self):
+        new = {"id": "field-x", "handles": ["yukangchen_"]}
+        page = '''<h2><a href="https://x.com/yukangchen_/status/2136144236978610311">
+          Team releases open source AI video agent</a></h2>
+          <h2><a href="https://x.com/Outside/status/2136144985380864079">
+          New company ships robot model</a></h2>'''
+        now = datetime.fromisoformat("2026-12-25T01:00:00Z")
+        items, results = collect_x([DISCOVER, new], now-timedelta(days=1), now, Mock(), Mock(return_value=page))
+        self.assertCountEqual([i["handle"].lower() for i in items], ["yukangchen_", "outside"])
+        self.assertEqual([r["count"] for r in results], [1,1])
+
+    def test_one_bad_batch_does_not_mask_other_researchers(self):
+        os.environ["X_BEARER_TOKEN"] = "dummy-test-secret"
+        source = {"id": "field-x", "handles": [f"user{i}" for i in range(20)] + ["sama"]}
+        api = Mock(side_effect=[TimeoutError(), {
+            "data": [{"id": ID, "author_id": "2", "created_at": TIME, "text": "New AI release today"}],
+            "meta": {"result_count": 1},
+            "includes": {"users": [{"id": "2", "username": "sama", "name": "Sam Altman"}]},
+        }])
+        items, reports = collect_x([source], SINCE, NOW, api, Mock(return_value=""))
+        self.assertEqual(api.call_count, 2)
+        self.assertEqual([x["handle"] for x in items], ["sama"])
         self.assertEqual(reports[0]["status"], "partial")
 
     def test_official_batches_pagination_and_query_safety(self):

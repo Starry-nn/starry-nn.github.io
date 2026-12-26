@@ -1,29 +1,40 @@
 {
   "version": 1,
-  "checked_at": "2026-12-26T04:11:09.013Z",
+  "checked_at": "2026-12-26T04:23:05.775Z",
   "reports": [
     {
       "id": "github",
       "mode": "api",
       "status": "partial",
       "count": 8,
-      "organizations": 13
+      "organizations": 13,
+      "checked_at": "2026-12-26T04:11:09.013Z"
     },
     {
       "id": "x",
       "mode": "index",
       "status": "partial",
-      "count": 5
+      "count": 5,
+      "checked_at": "2026-12-26T04:11:09.013Z"
     },
     {
       "id": "x-discovery",
       "mode": "index",
       "status": "partial",
-      "count": 6
+      "count": 6,
+      "checked_at": "2026-12-26T04:11:09.013Z"
+    },
+    {
+      "id": "field-x",
+      "status": "partial",
+      "checked_at": "2026-12-26T04:23:05.775Z",
+      "mode": "index",
+      "count": 19
     }
   ],
   "items": [
     {
+      "channel": "github",
       "mode": "commit",
       "repo": "yetone/alma",
       "company": "yetone / Alma",
@@ -33,7 +44,6 @@
       "title_zh": "Alma 在桌面、iOS 和 Android 端加入树状工作区",
       "summary_zh": "用户可以按真实文件夹展开或收起工作区，查找正在不同目录里运行的 Claude Code、Codex 等编程助手会话。",
       "evidence_url": "https://github.com/yetone/alma",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -41,6 +51,7 @@
       "reviewed": true
     },
     {
+      "channel": "github",
       "mode": "release",
       "repo": "opendatalab/MinerU",
       "company": "OpenDataLab",
@@ -50,7 +61,6 @@
       "title_zh": "MinerU 4.5.3 修复盖章表格的文字识别",
       "summary_zh": "印章和表格分别输出，降低红色印文对单元格的干扰。跨页表格也能在印章重叠时继续合并。",
       "evidence_url": "https://github.com/opendatalab/MinerU",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -58,6 +68,7 @@
       "reviewed": true
     },
     {
+      "channel": "github",
       "mode": "commit",
       "repo": "inclusionAI/Agent-Venus",
       "company": "蚂蚁集团",
@@ -67,7 +78,6 @@
       "title_zh": "Agent-Venus 新增桌面操作技能和 macOS 点击演示",
       "summary_zh": "仓库补充了让智能体操作桌面的工具、macOS 点击示例及推荐推理参数，开发者可以据此测试模型从屏幕识别到执行点击的过程。",
       "evidence_url": "https://github.com/inclusionAI/Agent-Venus",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -75,6 +85,7 @@
       "reviewed": true
     },
     {
+      "channel": "github",
       "mode": "release",
       "repo": "Tencent/WeKnora",
       "company": "腾讯",
@@ -84,7 +95,6 @@
       "title_zh": "WeKnora 0.9.3 增加模型成本跟踪和工具循环检测",
       "summary_zh": "团队可按模型、智能体、知识库和定时任务查看用量并设置预算提醒。智能体重复遇到同一错误时，会停止调用工具并尝试用已有信息作答。",
       "evidence_url": "https://github.com/Tencent/WeKnora",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -92,7 +102,9 @@
       "reviewed": true
     },
     {
+      "channel": "x",
       "mode": "index",
+      "region": "global",
       "url": "https://x.com/rauchg/status/2136240031555858900",
       "published_at": "2026-12-24T23:18:07.600Z",
       "title_zh": "Vercel 本周部署量达去年同期 7 倍，上线等待时间缩短 61%",
@@ -101,17 +113,38 @@
       "person": "Guillermo Rauch",
       "org": "Vercel",
       "evidence_url": "https://followatlas.ai/en/discover/2026-12-25",
-      "channel": "x",
       "discovery": false,
       "topics": [
         "ai",
         "people"
       ],
-      "region": "global",
       "reviewed": true
     },
     {
+      "channel": "x",
       "mode": "index",
+      "region": "global",
+      "url": "https://x.com/simonw/status/2136237433247453364",
+      "published_at": "2026-12-24T23:07:48.115Z",
+      "title_zh": "Datasette Edit 让用户在浏览器里清洗 SQLite 数据",
+      "summary_zh": "Simon Willison 演示了从导入、修改到导出数据库的完整流程。常规编辑在本地浏览器内完成，用户也可选择连接自己的 OpenRouter 账户，调用 Datasette Agent 辅助清洗。",
+      "handle": "simonw",
+      "person": "Simon Willison",
+      "org": "Datasette",
+      "evidence_url": "https://teapawt.org/simonw",
+      "cross_url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "产品与商业化"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
       "url": "https://x.com/fchollet/status/2136153852248485997",
       "published_at": "2026-12-24T17:35:40.852Z",
       "title_zh": "Chollet 认为，智能体的发明能力卡在统筹全局",
@@ -121,16 +154,15 @@
       "org": "Ndea",
       "evidence_url": "https://news21.cz/en/article/2026-12-25-people-4/",
       "cross_url": "https://followatlas.ai/en/discover/2026-12-25",
-      "channel": "x",
       "discovery": false,
       "topics": [
         "ai",
         "people"
       ],
-      "region": "global",
       "reviewed": true
     },
     {
+      "channel": "x",
       "mode": "index",
       "region": "global",
       "url": "https://x.com/GoogleDeepMind/status/2136144985380864079",
@@ -142,7 +174,6 @@
       "org": "Google DeepMind",
       "evidence_url": "https://www.advanceintelligence.ai/2026-12-24/all",
       "cross_url": "https://followatlas.ai/en/discover/2026-12-25",
-      "channel": "x",
       "discovery": true,
       "topics": [
         "ai",
@@ -152,6 +183,28 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/yukangchen_/status/2136144236978610311",
+      "published_at": "2026-12-24T16:57:28.393Z",
+      "title_zh": "NVlabs 开源 nano-code2video，披露赛车短片制作花费",
+      "summary_zh": "智能体通过代码搭建可编辑的 Blender 场景。Yukang Chen 披露，这次演示动用了 515 个智能体，耗时 33 小时，花费 4,518.60 美元。这笔费用只对应本次演示。",
+      "handle": "yukangchen_",
+      "person": "Yukang Chen",
+      "org": "NVIDIA · nano-code2video",
+      "evidence_url": "https://nitter.cf/yukangchen_",
+      "cross_url": "https://github.com/NVlabs/nanolize/tree/main/nano-code2video",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "多模态与视频"
+    },
+    {
+      "channel": "github",
       "mode": "commit",
       "repo": "adaptyteam/paywall-expert",
       "company": "Adapty",
@@ -161,7 +214,6 @@
       "title_zh": "Adapty 开源订阅应用付费墙与定价分析工具",
       "summary_zh": "Paywall Expert 可在 Claude Code 中分析订阅应用的 A/B 测试，结合转化率、每用户收入和统计不确定性，建议上线、继续观察或回滚。",
       "evidence_url": "https://github.com/adaptyteam/paywall-expert",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -169,6 +221,29 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/nathanbenaich/status/2136114677109207515",
+      "published_at": "2026-12-24T15:00:00.771Z",
+      "title_zh": "德国 JUPITER 的 GH200 数量超过瑞士和英国两座集群的合计",
+      "summary_zh": "Benaich 分享的 12 月算力指数统计了 JUPITER、Alps 与 Isambard-AI 三座集群，分别有 23,536、10,752 和 5,448 枚 GH200。芯片数量能反映装机规模，实际可用算力还取决于集群利用率。",
+      "handle": "nathanbenaich",
+      "person": "Nathan Benaich",
+      "org": "Air Street Capital",
+      "evidence_url": "https://teapawt.org/nathanbenaich",
+      "cross_url": "https://www.stateof.ai/compute",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "chips"
+      ],
+      "reviewed": true,
+      "beat": "芯片与算力"
+    },
+    {
+      "channel": "x",
       "mode": "index",
       "region": "cn",
       "url": "https://x.com/boosterobotics/status/2136086050728710620",
@@ -180,7 +255,6 @@
       "org": "加速进化",
       "evidence_url": "https://teapawt.net/boosterobotics",
       "cross_url": "https://github.com/BoosterRobotics/robocup_demo",
-      "channel": "x",
       "discovery": true,
       "topics": [
         "ai",
@@ -190,6 +264,7 @@
       "reviewed": true
     },
     {
+      "channel": "github",
       "mode": "release",
       "repo": "volcengine/OpenViking",
       "company": "火山引擎",
@@ -199,7 +274,6 @@
       "title_zh": "OpenViking 0.6.0 将 SuperAgent 接入主仓库",
       "summary_zh": "本地编程智能体可以接入飞书、Slack、Telegram 和微信。会话图片也可写入长期记忆，供后续任务检索。",
       "evidence_url": "https://github.com/volcengine/OpenViking",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -207,6 +281,49 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/reach_vb/status/2135896353087857055",
+      "published_at": "2026-12-24T00:32:28.268Z",
+      "title_zh": "ChatGPT 和 Codex 支持分层生成立体声音效",
+      "summary_zh": "Srivastav 介绍了团队新上线的声音模型。创作者可以分别生成环境声、音效和语音，再把多个声层叠加到同一段游戏或视频素材上。",
+      "handle": "reach_vb",
+      "person": "Vaibhav Srivastav",
+      "org": "OpenAI",
+      "evidence_url": "https://teapawt.net/reach_vb/",
+      "cross_url": "https://community.openai.com/t/sound-generation-in-chatgpt-and-codex/1447015",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "模型与研究"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/ShayneRedford/status/2135846294375780474",
+      "published_at": "2026-12-23T21:13:33.341Z",
+      "title_zh": "Anthropic 与数学家公开可由 Lean 检查的量子拓扑资料库",
+      "summary_zh": "Longpre 和数学家 David Jordan 合作，让多个智能体整理既有数学成果。按项目报告，核心条目包括 385 条定理和 36 条猜想陈述，读者可区分已经证明与仍待证明的部分。",
+      "handle": "ShayneRedford",
+      "person": "Shayne Longpre",
+      "org": "Anthropic",
+      "evidence_url": "https://www.teapawt.org/ShayneRedford",
+      "cross_url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "模型与研究"
+    },
+    {
+      "channel": "x",
       "mode": "index",
       "region": "cn",
       "url": "https://x.com/lmsysorg/status/2135823645364933104",
@@ -218,7 +335,6 @@
       "org": "LMSYS / 蚂蚁国际",
       "evidence_url": "https://news21.cz/en/article/2026-12-24-companies-7/",
       "cross_url": "https://www.lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d",
-      "channel": "x",
       "discovery": true,
       "topics": [
         "ai",
@@ -228,7 +344,74 @@
       "reviewed": true
     },
     {
+      "channel": "x",
       "mode": "index",
+      "region": "global",
+      "url": "https://x.com/bcherny/status/2135821781680509089",
+      "published_at": "2026-12-23T19:36:09.059Z",
+      "title_zh": "Claude Code 创建者把 95% 的工作转到 Projects",
+      "summary_zh": "Boris Cherny 说，他不再频繁切换终端标签页。他把大任务交给几个并行项目，由 Claude 分派给子智能体，遇到需要人判断的问题再请他介入。其余约 5% 的工作在 Slack 中用 Tag 完成。",
+      "handle": "bcherny",
+      "person": "Boris Cherny",
+      "org": "Anthropic",
+      "evidence_url": "https://teapawt.org/bcherny",
+      "cross_url": "https://news.nabulines.com/2026/12/23/claude-code-creator-boris-cherny-shares-his-updated-2026-workflow",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "智能体与编程"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/wangyenjen/status/2135813449661956421",
+      "published_at": "2026-12-23T19:03:02.551Z",
+      "title_zh": "MimicNow 用一张显卡训练人形机器人动作追踪策略",
+      "summary_zh": "Yen-Jen Wang 团队开源训练代码，用世界模型筛出容易失败的动作，再交给物理仿真器训练。团队报告，在宇树 G1 仿真模型上，单张 RTX 5090 用 15 分钟训练出覆盖 129,514 段动作的策略。",
+      "handle": "wangyenjen",
+      "person": "Yen-Jen Wang",
+      "org": "MimicNow / 伯克利",
+      "evidence_url": "https://teapawt.net/wangyenjen",
+      "cross_url": "https://github.com/wangyenjen/MimicNow",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "robotics"
+      ],
+      "reviewed": true,
+      "beat": "具身与机器人"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/bernhardsson/status/2135770549402173755",
+      "published_at": "2026-12-23T16:12:34.332Z",
+      "title_zh": "Modal 联合创始人预计，推理云市场将集中于两三家主要供应商",
+      "summary_zh": "Erik Bernhardsson 在 Upstarts 访谈中谈到团队如何跨地区寻找 GPU，并从推理服务扩展到智能体运行环境。他预计头部份额会逐步集中，仍有小型供应商服务细分需求。",
+      "handle": "bernhardsson",
+      "person": "Erik Bernhardsson",
+      "org": "Modal",
+      "evidence_url": "https://teapawt.org/bernhardsson",
+      "cross_url": "https://www.upstartsmedia.com/p/podcast-modal-erik-bernhardsson",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "chips"
+      ],
+      "reviewed": true,
+      "beat": "开源与推理"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
       "url": "https://x.com/natolambert/status/2135737447493280132",
       "published_at": "2026-12-23T14:01:02.222Z",
       "title_zh": "GLM-5.4 开放权重，循环架构多了一个研究样本",
@@ -238,16 +421,59 @@
       "org": "Interconnects",
       "evidence_url": "https://followatlas.ai/en/discover/2026-12-23",
       "cross_url": "https://huggingface.co/zai-org/GLM-5.4",
-      "channel": "x",
       "discovery": false,
       "topics": [
         "ai",
         "people"
       ],
-      "region": "global",
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/teee0w0/status/2135735476380381533",
+      "published_at": "2026-12-23T13:53:12.272Z",
+      "title_zh": "Roll-JEPA 用单卡训练两小时，在 40 项机器人仿真任务中取得 96.7% 成功率",
+      "summary_zh": "Fan Yang 团队让模型一边预测后续画面中的关键特征，一边学习机械臂动作。论文报告，在一张 RTX 5090 上训练两小时后，模型在 LIBERO 的 40 项仿真任务中平均成功率达 96.7%。",
+      "handle": "teee0w0",
+      "person": "Fan Yang",
+      "org": "天津大学 / Roll-JEPA",
+      "evidence_url": "https://teapawt.net/teee0w0/status/2135735476380381533",
+      "cross_url": "https://arxiv.org/abs/2612.37438",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "robotics"
+      ],
+      "reviewed": true,
+      "beat": "具身与机器人"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/DavidSunok47/status/2135715950850867289",
+      "published_at": "2026-12-23T12:35:37.023Z",
+      "title_zh": "INTACT-zero 公开纯仿真训练后操控真机的未剪辑录像",
+      "summary_zh": "Junhan Sun 展示了约 1800 万参数的机器人控制模型。团队称，每项任务只用 500 至 1000 条仿真轨迹训练，未用真机数据微调。项目页提供双臂转魔方、摆放积木等任务的连续录像。",
+      "handle": "DavidSunok47",
+      "person": "Junhan Sun",
+      "org": "INTACT-zero",
+      "evidence_url": "https://teapawt.net/DavidSunok47/status/2135715950850867289",
+      "cross_url": "https://roboparty.github.io/INTACT-Zero/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "robotics"
+      ],
+      "reviewed": true,
+      "beat": "具身与机器人"
+    },
+    {
+      "channel": "github",
       "mode": "commit",
       "repo": "21ar/open-ui",
       "company": "21ar / Open UI",
@@ -257,7 +483,6 @@
       "title_zh": "Open UI 为界面设计案例引入固定引用编号",
       "summary_zh": "设计指南和索引开始使用统一编号，设计师和编程助手可以用同一编号指向具体的界面案例，方便在设计稿和实现任务之间核对。",
       "evidence_url": "https://github.com/21ar/open-ui",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source"
@@ -265,6 +490,28 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/dannypostma/status/2135701068701217104",
+      "published_at": "2026-12-23T11:36:28.842Z",
+      "title_zh": "HeadshotPro 创始人复盘广告竞价，单次点击从 0.30 美元涨到 4 美元",
+      "summary_zh": "Danny Postma 回忆，AI 头像产品刚上线时，谷歌广告的点击转化率约为 5% 至 10%。竞品陆续入场后，点击成本涨到起初的约 13 倍，广告投放的利润随之消失。这是他对早期投放的回顾。",
+      "handle": "dannypostma",
+      "person": "Danny Postma",
+      "org": "HeadshotPro",
+      "evidence_url": "https://teapawt.org/dannypostma",
+      "cross_url": "https://www.headshotpro.com/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "产品与商业化"
+    },
+    {
+      "channel": "github",
       "mode": "commit",
       "repo": "ComposioHQ/botstack",
       "company": "Composio",
@@ -274,7 +521,6 @@
       "title_zh": "Botstack 支持用户授权后自动继续当前任务",
       "summary_zh": "机器人发送应用连接链接后，会等待用户完成登录，再在同一轮对话中调用该应用，省去用户授权后重复发送请求的步骤。",
       "evidence_url": "https://github.com/ComposioHQ/botstack",
-      "channel": "github",
       "topics": [
         "ai",
         "open-source",
@@ -283,6 +529,93 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/pduan/status/2135553129265733729",
+      "published_at": "2026-12-23T01:48:37.332Z",
+      "title_zh": "Tesla 工程负责人回顾 Robotaxi 一年间的车队规模变化",
+      "summary_zh": "Phil Duan 称，最初参与道路测试的只有 10 辆 Model Y。按他的说法，目前数千辆 Model Y 和 Cybercab 每周合计行驶数百万英里。他没有在这条帖中披露付费订单量或逐城运营数据。",
+      "handle": "pduan",
+      "person": "Phil Duan",
+      "org": "Tesla · Robotaxi",
+      "evidence_url": "https://www.teapawt.org/pduan",
+      "cross_url": "https://www.philduan.com/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "robotics"
+      ],
+      "reviewed": true,
+      "beat": "具身与机器人"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/hendrycks/status/2135527841467121957",
+      "published_at": "2026-12-23T00:08:08.251Z",
+      "title_zh": "Claude Opus 5.6 在远程外包项目评测中的自动化率达 52.92%",
+      "summary_zh": "Hendrycks 分享了 Remote Labor Index 的结果。Scale 榜单显示，Opus 5.6 在该测试集上的端到端交付通过率超过一半。该数字只适用于评测中的项目，不能直接推算岗位替代比例。",
+      "handle": "hendrycks",
+      "person": "Dan Hendrycks",
+      "org": "Center for AI Safety",
+      "evidence_url": "https://teapawt.org/hendrycks",
+      "cross_url": "https://labs.scale.com/leaderboard/rli",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "评测与安全"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/RyanGreenblatt/status/2135506013218627865",
+      "published_at": "2026-12-22T22:41:23.991Z",
+      "title_zh": "METR 发现，模型在不输出推理过程时仍可完成数小时级任务",
+      "summary_zh": "在 METR 测试的任务中，Anthropic 内部代号 Model 7 的模型无需写出中间推理步骤，也能处理通常要花数小时的工作。团队提醒，单靠查看模型写出的推理过程，可能看不到部分关键行为。",
+      "handle": "RyanGreenblatt",
+      "person": "Ryan Greenblatt",
+      "org": "METR",
+      "evidence_url": "https://teapawt.org/RyanGreenblatt",
+      "cross_url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "评测与安全"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/Tim_Dettmers/status/2135448100978201016",
+      "published_at": "2026-12-22T18:51:16.637Z",
+      "title_zh": "FlashCUA 在单张 B300 上把电脑操作延迟降至约 100 毫秒",
+      "summary_zh": "Dettmers 分享了卡尼基梅隆大学团队的开源实现。研究者用现成的 Qwen4-35B-A3B 处理屏幕截图并发出操作，无需额外训练，在实验配置下每轮约需 100 毫秒。",
+      "handle": "Tim_Dettmers",
+      "person": "Tim Dettmers",
+      "org": "Carnegie Mellon University",
+      "evidence_url": "https://teapawt.net/Tim_Dettmers",
+      "cross_url": "https://cmu-l3.github.io/blog/2026/flashcua/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "chips"
+      ],
+      "reviewed": true,
+      "beat": "开源与推理"
+    },
+    {
+      "channel": "x",
       "mode": "index",
       "region": "global",
       "url": "https://x.com/jakubjurovych/status/2135390336574685308",
@@ -294,7 +627,6 @@
       "org": "Deepnote",
       "evidence_url": "https://www.advanceintelligence.ai/2026-12-22/all",
       "cross_url": "https://deepnote.com/research/data-apps-benchmark",
-      "channel": "x",
       "discovery": true,
       "topics": [
         "ai",
@@ -303,6 +635,29 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/saranormous/status/2135388336135315630",
+      "published_at": "2026-12-22T14:53:47.588Z",
+      "title_zh": "黄仁勋谈英伟达保留算力基础设施所有权的设想",
+      "summary_zh": "在 Sarah Guo 与 Gavin Baker 的访谈中，黄仁勋讨论了由英伟达持续持有部分算力基础设施、获得经常性收入的思路。这是他对商业模式的展望，具体收入仍待披露。",
+      "handle": "saranormous",
+      "person": "Sarah Guo",
+      "org": "Conviction · No Priors",
+      "evidence_url": "https://teapawt.org/saranormous",
+      "cross_url": "https://www.youtube.com/watch?v=RW2ExRs1U3o",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people",
+        "chips"
+      ],
+      "reviewed": true,
+      "beat": "早期投资"
+    },
+    {
+      "channel": "x",
       "mode": "index",
       "region": "cn",
       "url": "https://x.com/Kimi_Moonshot/status/2135195945151471724",
@@ -314,7 +669,6 @@
       "org": "月之暗面",
       "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
       "cross_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
-      "channel": "x",
       "discovery": true,
       "topics": [
         "ai",
@@ -323,7 +677,30 @@
       "reviewed": true
     },
     {
+      "channel": "x",
       "mode": "index",
+      "region": "global",
+      "url": "https://x.com/steph_palazzolo/status/2135113496509526112",
+      "published_at": "2026-12-21T20:41:40.715Z",
+      "title_zh": "The Information 报道，Uber 两名资深公关人员转向 OpenAI",
+      "summary_zh": "据该媒体报道，继 Jill Hazelbaker 加入 OpenAI 后，至少两名 Uber 资深公关人员也将转入 OpenAI。报道确认其中一人已经到岗，其他人员的任职进度仍需跟踪。",
+      "handle": "steph_palazzolo",
+      "person": "Stephanie Palazzolo",
+      "org": "The Information",
+      "evidence_url": "https://teapawt.org/steph_palazzolo",
+      "cross_url": "https://www.theinformation.com/briefings/openai-hires-top-communications-staff-uber",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "公司与人才"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
       "url": "https://x.com/ylecun/status/2135107275480277207",
       "published_at": "2026-12-21T20:16:57.506Z",
       "title_zh": "LeCun 公开支持英伟达拟收购 Hugging Face",
@@ -333,16 +710,36 @@
       "org": "NYU",
       "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
       "cross_url": "https://www.warren.senate.gov/newsroom/press-releases/warren-schumer-cantwell-schiff-call-on-doj-to-scrutinize-nvidias-acquisition-of-hugging-face-and-block-transaction-if-it-finds-violations-of-antitrust-law/",
-      "channel": "x",
       "discovery": false,
       "topics": [
         "ai",
         "people"
       ],
-      "region": "global",
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/rileybrown/status/2135099983250559094",
+      "published_at": "2026-12-21T19:47:58.903Z",
+      "title_zh": "视频协作工具 V2 增加组织和版本分支",
+      "summary_zh": "Riley Brown 介绍，视频编辑项目现在可以按组织协作，并用分支管理不同版本。他列出的兼容工具包括 Claude Code 和 Codex，用户可继续使用已有的编程智能体。",
+      "handle": "rileybrown",
+      "person": "Riley Brown",
+      "org": "V2",
+      "evidence_url": "https://teapawt.org/rileybrown",
+      "cross_url": "https://v2.video/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "产品与商业化"
+    },
+    {
+      "channel": "x",
       "mode": "index",
       "region": "global",
       "url": "https://x.com/theworldlabs/status/2135080019978551330",
@@ -354,7 +751,6 @@
       "org": "World Labs",
       "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
       "cross_url": "https://worldlabs.ai/blog/martel",
-      "channel": "x",
       "discovery": true,
       "topics": [
         "ai",
@@ -363,7 +759,9 @@
       "reviewed": true
     },
     {
+      "channel": "x",
       "mode": "index",
+      "region": "global",
       "url": "https://x.com/sama/status/2135018874408239401",
       "published_at": "2026-12-21T14:25:41.048Z",
       "title_zh": "OpenAI 通过 Voyager 向首批合作伙伴开放 GPT-Ada",
@@ -373,14 +771,33 @@
       "org": "OpenAI",
       "evidence_url": "https://www.advanceintelligence.ai/2026-12-21/all",
       "cross_url": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596",
-      "channel": "x",
       "discovery": false,
       "topics": [
         "ai",
         "people"
       ],
-      "region": "global",
       "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/rasbt/status/2135017659691344368",
+      "published_at": "2026-12-21T14:20:51.437Z",
+      "title_zh": "本地实测显示，DFlash-2 让 Glimmer 1.5 的生成速度达到原来的 2.4 至 3.7 倍",
+      "summary_zh": "Raschka 在同一台 DGX Spark 上开关推测解码。输入 512 个词元时，生成速度从每秒 11.7 个提升至 43.4 个，峰值内存多用 2.6 GiB。输入增至 4096 个词元时，提速幅度收窄。",
+      "handle": "rasbt",
+      "person": "Sebastian Raschka",
+      "org": "Sebastian Raschka",
+      "evidence_url": "https://teapaw.org/rasbt/",
+      "cross_url": "https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "people"
+      ],
+      "reviewed": true,
+      "beat": "开源与推理"
     }
   ]
 }

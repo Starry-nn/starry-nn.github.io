@@ -15,7 +15,7 @@ from x_public import collect_x, _posted
 
 ROOT = Path(__file__).resolve().parents[1]
 EAST = ZoneInfo("America/New_York")
-WATCH = {"core-x", "extended-x", "x-discovery"}
+WATCH = {"core-x", "extended-x", "field-x", "x-discovery"}
 REPO = re.compile(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9_.-]{1,100}")
 FEATURE = re.compile(r"^(?:feat(?:ure)?|perf|add|support|introduc|implement|enable|新增|支持|发布)", re.I)
 HOUSEKEEPING = re.compile(r"\b(?:docs?|readme|documentation|changelog|typo|badges?|ci|tests?|licen[cs]e|translations?)\b|文档|错别字", re.I)
@@ -205,6 +205,11 @@ def normalized(item, handles, now):
 
 def merge(previous, incoming, reports, sources, now):
     handles = {h.lstrip("@").lower() for src in sources if src["id"] in WATCH for h in src.get("handles", [])}
+    directory = ROOT.parent / "data/x-authors.json"
+    # The admin service may be deployed from the backend subdirectory alone.
+    authors = {}
+    if directory.is_file():
+        authors = {p["handle"].lower(): p for p in json.loads(directory.read_text())["people"]}
     rows = {}
     for item in previous.get("items", []) + incoming:
         try:
@@ -217,6 +222,13 @@ def merge(previous, incoming, reports, sources, now):
                 continue
             if item.get("reviewed") is True:
                 row["reviewed"] = True
+            author = authors.get(row.get("handle", "").lower())
+            if author:
+                row["beat"] = author["topic"]
+                if not row.get("org"):
+                    row["org"] = author["org"]
+                if not row.get("person") or row["person"].startswith("@"):
+                    row["person"] = author["person"]
             rows[key] = row
     return dict(version=1, checked_at=stamp(now), reports=reports,
                 items=sorted(rows.values(), key=lambda x: x["published_at"], reverse=True))

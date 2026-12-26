@@ -243,7 +243,13 @@ def _official(handles, since, now, token, fetch_json, hits, scores=None):
             "tweet.fields": "created_at,author_id,referenced_tweets",
         }
         for _ in range(3):
-            result = fetch_json(f"{API}?{urlencode(params)}", headers={"Authorization": f"Bearer {token}"})
+            try:
+                result = fetch_json(f"{API}?{urlencode(params)}", headers={"Authorization": f"Bearer {token}"})
+            except Exception as exc:
+                issues.append(f"X API {_reason(exc)}")
+                if getattr(exc, "code", None) in (401, 402, 403, 429):
+                    return issues
+                break  # a bad batch must not suppress later authors
             meta = result.get("meta", {})
             records = result.get("data", [])
             if result.get("errors") or meta.get("result_count") != len(records):
