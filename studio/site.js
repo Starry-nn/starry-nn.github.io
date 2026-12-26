@@ -32,6 +32,10 @@ function updateLanguage(chinese,save){
   for(const [el,en,cn] of pairs)el.textContent=zh?cn:en;
   for(const [s,en,cn] of [
     ['#primary','Portfolio','导航'],['.menu','Menu','菜单'],['.forward','Next view','下一个场景'],
+    ['#work','Selected work','精选作品'],['#exhibit','Terminal gallery','航站楼画廊'],
+    ['#prev-print','Previous print','上一幅'],['#next-print','Next print','下一幅'],
+    ['#print','Magnify the poppy','放大查看花瓣网点'],['.inks','Ink color','墨色'],
+    ['[data-color="vermilion"]','Vermilion','朱红'],['[data-color="cobalt"]','Cobalt','钴蓝'],['[data-color="carbon"]','Carbon','炭黑'],
     ['.scenes','Terminal views','航站楼场景'],['.modes','Flight board','航班大屏'],['.views','Layout','布局'],['.photos','Next photo','下一张照片'],
     ['.telephone','Email Nan Yao','给姚楠发邮件'],['.copy','Copy email address','复制邮箱地址'],['[data-close]','Close','关闭']
   ]){$(s).setAttribute('aria-label',lang([en,cn]))}
@@ -48,6 +52,7 @@ function updateLanguage(chinese,save){
   if(box.open)renderCase(current);
   setPhoto();
   setScene(scene);
+  setPlate(plate);
   if(save){
     const url=new URL(location.href);
     url.searchParams.set('lang',zh?'zh':'en');
@@ -99,6 +104,49 @@ const activateBoard=()=>{
   },{threshold:.12});
   obs.observe(boardNode);
 };
+// The gallery and the boarding pass share the exact same six project prints.
+const exhibit=$('#exhibit'),poster=$('#poster');
+let plate=0;
+function edition(project,prefix){
+  return covers[project.id].replace(/id="([^"]+)"/g,'id="'+prefix+'-$1"').replace(/url\(#([^)]+)\)/g,'url(#'+prefix+'-$1)');
+}
+function setPlate(value){
+  const count=projects.length+1;
+  plate=(value+count)%count;
+  const p=projects[plate-1];
+  const cover=plate===0;
+  if(!cover&&$('#print').getAttribute('aria-pressed')==='true')$('#print').click();
+  exhibit.classList.toggle('is-project',!cover);
+  $('#plate-count').textContent=num(plate)+' / '+String(count).padStart(2,'0');
+  $('#works').hidden=$('#first-print').hidden=$('#print').hidden=!cover;
+  poster.hidden=$('#print-info').hidden=cover;
+  $('.plate-label').textContent=cover?lang(['Poppy · Cover study','虞美人 · 封面习作']):flightID('projects',plate-1)+'  /  '+lang(['Gate ','登机口 '])+'A'+num(plate-1)+'  ·  '+p.name;
+  if(cover){
+    poster.replaceChildren();
+  }else{
+    poster.innerHTML=edition(p,'gallery');
+    poster.setAttribute('aria-label',lang(['Open boarding pass for '+p.name,'查看 '+p.name+' 的登机牌']));
+    $('#print-info h3').textContent=p.name;
+    $('#print-info p').textContent=lang(p.question);
+  }
+}
+$('#prev-print').onclick=()=>setPlate(plate-1);
+$('#next-print').onclick=()=>setPlate(plate+1);
+$('#open-print').onclick=poster.onclick=()=>{if(plate)openCase(plate-1)};
+exhibit.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  const dir=e.key==='ArrowLeft'?-1:1;
+  setPlate(plate+dir);
+  if(e.target.closest('[hidden]'))$(dir>0?'#next-print':'#prev-print').focus({preventScroll:true});
+};
+swipe($('.display-art'),dir=>setPlate(plate+dir));
+all('[data-color]').forEach(b=>b.onclick=()=>{
+  exhibit.dataset.colorway=b.dataset.color;
+  all('[data-color]').forEach(el=>el.setAttribute('aria-pressed',String(b===el)));
+});
+setupPrint();
+
 function boardingStub(i){
   const {out,landing,label,code,status}=flight(kind,i);
   const depart=status==='archive'?lang(['Year','年份']):lang(['Takeoff','起飞']);
@@ -108,7 +156,7 @@ function boardingStub(i){
   $('#stub').innerHTML='<div class="pass-date"><span class="mono">'+depart+'</span>'+out+'</div>'+
    '<div class="trail"><svg class="plane" aria-hidden="true"><use href="#airliner"/></svg></div>'+
    '<div class="pass-date"><span class="mono">'+to+'</span>'+arrival+'</div>'+
-   '<span class="barcode mono">'+label+'</span>';
+   (kind==='projects'?'<span class="postage">'+edition(projects[i],'ticket')+'</span>':'<span class="barcode mono">'+label+'</span>');
 }
 
 let copyTimeout;

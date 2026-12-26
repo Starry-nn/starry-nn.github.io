@@ -44,7 +44,7 @@ async function load(w,h,lang,test){
     const timer=setTimeout(()=>reject(Error('page load timed out')),12000);
     frame.onload=()=>{clearTimeout(timer);resolve()};
   });
-  frame.src='../index.html?lang='+lang+'&v=terminal3';
+  frame.src='../index.html?lang='+lang+'&v=editions4';
   stage.replaceChildren(frame);
   await ready;
   const d=frame.contentDocument;
@@ -138,12 +138,68 @@ async function openCase(d,i){
 const boardButton=(d,mode)=>d.querySelector('#experience button[data-board="'+mode+'"]');
 const flightRows=d=>[...d.querySelectorAll('#flights .flight')].filter(visible);
 const normalized=text=>text.toLowerCase().replace(/\s+/g,'');
+const plateAt=(d,index)=>normalized(d.querySelector('#plate-count')?.textContent||'')==='0'+(index+1)+'/07';
+async function movePlate(d,index,direction='next'){
+  const button=d.querySelector('#'+direction+'-print');
+  if(!button)throw Error(direction+' print control missing');
+  button.click();
+  await until(()=>plateAt(d,index),direction+' did not reach plate '+(index+1));
+}
+async function checkPrints(d,check,projectNames,checkCase,record){
+  const el=s=>d.querySelector(s),print=el('#work #print'),poppy=el('#print #poppy'),lens=el('#print canvas#lens');
+  await show(print);
+  check(!!el('#exhibit'),'exhibit missing');
+  check(plateAt(d,0)&&visible(el('#plate-count')),'expected 01 / 07 initially');
+  check(visible(print)&&visible(poppy),'poppy print hidden');
+  await decoded(poppy,'poppy');
+  check(!!lens&&lens.width>0&&lens.height>0,'loupe canvas missing or empty');
+  check(print.getAttribute('aria-pressed')==='false','loupe active initially');
+  for(const state of ['true','false']){
+    print.click();
+    await until(()=>print.getAttribute('aria-pressed')===state,'loupe did not toggle to '+state);
+    if(state==='true')await until(()=>visible(lens),'loupe hidden when pressed');
+  }
+  const colors=[...d.querySelectorAll('button[data-color]')];
+  const selected=button=>button.getAttribute('aria-pressed')==='true';
+  const first=colors.findIndex(selected);
+  check(colors.length===3&&new Set(colors.map(b=>b.dataset.color)).size===3,'expected three ink colors');
+  check(colors.filter(selected).length===1,'expected one initial ink selection');
+  for(let i=1;i<=colors.length;i++){
+    const button=colors[(first+i)%colors.length];
+    check(visible(button)&&!button.disabled,button.dataset.color+' unavailable');
+    button.click();
+    await until(()=>selected(button),button.dataset.color+' did not activate');
+    check(colors.every(b=>b.getAttribute('aria-pressed')===String(button===b)),'ink selection not exclusive');
+  }
+  for(const id of ['#prev-print','#next-print'])check(visible(el('button'+id)),id+' unavailable');
+  await movePlate(d,1);
+  await movePlate(d,0,'prev');
+  for(let i=1;i<=6;i++){
+    const tag='plate '+(i+1);
+    await movePlate(d,i);
+    const open=el('#open-print');
+    if(!visible(open)||open.disabled)throw Error(tag+' open control unavailable');
+    open.click();
+    await until(()=>el('dialog#case[open]'),tag+' failed to open');
+    await d.fonts.ready;
+    const name=await checkCase(el('dialog#case[open]'),tag);
+    check(name===projectNames[i-1],tag+' opened '+name+' instead of '+projectNames[i-1]);
+    record();
+  }
+  await movePlate(d,0);
+  check(visible(poppy)&&visible(print),'poppy did not return after plate 7');
+}
 async function preview(){
   const w=int('w',390,280,2560), h=int('h',heights[w]||900,360,5000);
   const d=await load(w,h,q.get('lang')==='zh'?'zh':'en',false);
   const section=q.get('section');
   if(q.has('project'))await openCase(d,int('project',0,0,5));
-  else if(['work','about','experience','cafe','contact'].includes(section)){
+  else if(['work','gate-index','about','experience','cafe','contact'].includes(section)){
+    if(section==='work'&&q.has('plate')){
+      const target=int('plate',0,0,6);
+      for(let index=1;index<=target;index++)await movePlate(d,index);
+      await d.fonts.ready;
+    }
     if(section==='experience'&&q.get('board')==='projects'){
       boardButton(d,'projects').click();
       await until(()=>flightRows(d).length===6,'projects board unavailable');
@@ -155,12 +211,12 @@ async function preview(){
 async function run(){
   document.body.className='testing';
   const summary=line('h1','Starting checks'),start=performance.now();
-  let assertions=0,views=0,dialogs=0,boardDialogs=0,problems=0;
+  let assertions=0,views=0,dialogs=0,boardDialogs=0,printDialogs=0,problems=0;
   for(const [size,h] of Object.entries(heights))for(const lang of ['en','zh']){
     const w=Number(size), errors=[], label=w+'×'+h+' '+lang;
     const check=(ok,why)=>{assertions++;if(!ok)errors.push(why)};
     summary.textContent='Checking '+label+' ('+views+'/14 complete)';
-    let opened=0,boardOpened=0;
+    let opened=0,boardOpened=0,printOpened=0;
     try{
       const d=await load(w,h,lang,true), el=s=>d.querySelector(s);
       function bounds(node,what){
@@ -278,12 +334,13 @@ async function run(){
         check(restored.every((text,i)=>text===initial[i]),'roles not restored');
       }
       bounds(d.documentElement,'page after dialogs');
+      await checkPrints(d,check,[...projectNames],checkCase,()=>{printOpened++;printDialogs++});
     }catch(e){errors.push(e.message)}
     views++;problems+=errors.length;
-    line('p',label+' · '+opened+' grid dialogs · '+boardOpened+' board dialogs · '+(errors.length?'FAIL '+errors.join(' | '):'PASS'),errors.length?'fail':'pass');
+    line('p',label+' · '+opened+' grid dialogs · '+boardOpened+' board dialogs · '+printOpened+' print dialogs · '+(errors.length?'FAIL '+errors.join(' | '):'PASS'),errors.length?'fail':'pass');
   }
   stage.replaceChildren();
-  summary.textContent=(problems?'FAIL':'PASS')+' · '+views+' views · '+dialogs+' grid dialogs · '+boardDialogs+' board dialogs · '+assertions+' checks · '+problems+' issues · '+((performance.now()-start)/1000).toFixed(1)+'s';
+  summary.textContent=(problems?'FAIL':'PASS')+' · '+views+' views · '+dialogs+' grid dialogs · '+boardDialogs+' board dialogs · '+printDialogs+' print dialogs · '+assertions+' checks · '+problems+' issues · '+((performance.now()-start)/1000).toFixed(1)+'s';
   summary.className=problems?'fail':'pass';
   document.title=summary.textContent;
 }
