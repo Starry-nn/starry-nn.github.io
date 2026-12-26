@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#548cb1">
+<meta name="description" content="成为荒原上的邮差，驾驶飞艇、唤醒机房，找出第七封信的收信人。">
+<title>第七封信 · 晴光版 | 哈尔的移动城堡</title>
+<link rel="preload" as="image" href="alpine.webp">
+<link rel="preload" as="fetch" href="island.dat" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffc64e' stroke='%23ae5822' d='M16 1 20 12 31 16 20 20 16 31 12 20 1 16 12 12Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<main id="game" class="opening">
+<div id="sky"></div>
+<canvas id="land" aria-hidden="true"></canvas>
+<canvas id="world" tabindex="0" aria-label="移动城堡，拖动旋转，滚轮或双指缩放。也可以使用方向键。"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="glaze"></div>
+<div id="hot"></div>
+<header class="hud">
+<div class="wordmark"><h1>哈尔的移动城堡</h1><div class="english"><i></i>Howl’s Moving Castle<i></i></div></div>
+<nav id="tray" aria-label="场景工具"></nav>
+</header>
+<div id="tools" class="hud"></div>
+<div id="corner" class="hud">
+<button id="book" aria-label="打开探索手记">
+<svg viewBox="0 0 80 72"><g transform="rotate(-12,38,35)" stroke-linejoin="round" stroke-width="1.7" stroke="#562f1b">
+<path fill="#593627" d="M12 13q18-10 29-3l27 7v48l-31-6q-15-3-24 2Z"/>
+<path fill="#ceb284" d="M13 15 37 8l29 8v44l-30-5-22 3Z"/><path fill="#f9dead" d="M16 12q10-5 22-4l26 8v41L39 53q-14-2-23 3Z"/>
+<path fill="#92452d" d="M10 12q3-4 8-4l43 8v45l-43-6q-7-1-8 4Z"/><path fill="#773622" d="M10 59q1-6 9-4V8q-7-1-9 4Z"/>
+<path fill="none" stroke="#edbd79" d="m23 13 34 6v37l-34-5Z"/><path fill="#f5c97e" stroke-width=".7" d="M54 14v8l7 2v-8zM54 59v-8l7 1v9ZM13 16h5v4h-5ZM13 43h5v4h-5Z"/>
+<path fill="#bb3631" d="m26 56 1 13 5-4 5 4V57Z"/><circle cx="40" cy="35" r="11" fill="#793221" stroke="#f1bc69" stroke-width="1.1"/><path d="m40 20 3 12 9 5-9 1-3 12-3-12-9-5 9-1Z" fill="#ffe6a1" stroke-width=".6"/>
+</g></svg>
+<span class="reading"><b>探索手记</b><span id="progress"></span></span>
+</button></div>
+<button class="hud" aria-label="走进城堡" id="enter"></button>
+<section id="inside" hidden>
+<div id="markers"></div>
+<div id="roomHud">
+<div id="roomTop"><button id="houseMap" aria-label="城堡地图"><b id="roomName"></b></button><button id="task" aria-label="前往下一任务"></button>
+<div class="rTools"><button id="collect" aria-label="旅行背包"></button><button class="round" id="roomSound" aria-label="播放或暂停音乐"></button><button class="round" id="takePic" aria-label="拍明信片"></button><button class="round" id="inHelp" aria-label="室内指南"></button><button id="exit" aria-label="走出城堡"><span>走出城堡</span></button></div></div>
+<div id="joy" aria-label="行走摇杆"><i></i></div>
+<div id="walkHelp">拖动环顾　·　点地面行走　·　点物件互动</div>
+<button id="roomHome" class="round" aria-label="回到房间入口"></button>
+</div><div id="activity" hidden></div>
+<div id="notice" role="status"></div>
+</section>
+<div id="veil"></div>
+<div id="guide" class="hud"></div>
+<div id="travel" class="hud">
+<button id="portal" aria-label="打开四色门"><span class="dial"><span></span></span><b id="where">荒地花原</b></button>
+<button id="walk" title="启程" aria-label="让城堡行走"></button>
+</div>
+<button id="quest" class="hud" hidden></button>
+<button id="journal" hidden aria-label="邮差手记"></button>
+<section id="start" aria-label="第七封信" hidden></section>
+<section id="chapter" role="dialog" aria-modal="true" aria-labelledby="chapterTitle" hidden></section>
+<div id="play" hidden></div>
+<div id="notify" role="status"></div>
+<div id="splash"><span id="loadingIcon">✦</span><span>城堡正在醒来</span></div>
+<div id="modal" hidden><article role="dialog" aria-modal="true" aria-labelledby="heading"><button aria-label="关闭" id="close"></button><div id="paper"></div></article></div>
+</main>
+<audio id="tune" loop preload="none" src="wind.mp3"></audio>
+<script type="module" src="game.js"></script></body></html>
