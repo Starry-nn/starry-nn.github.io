@@ -1,36 +1,43 @@
 {
   "version": 1,
-  "checked_at": "2026-12-29T17:15:16.000Z",
+  "checked_at": "2026-12-30T17:30:17.000Z",
   "reports": [
     {
       "id": "github",
       "mode": "api",
       "status": "partial",
-      "count": 76,
+      "count": 99,
       "organizations": 13,
-      "checked_at": "2026-12-29T17:15:16.000Z",
-      "error": "13 个组织均已检索，12 个查询成功。mindspore-lab 重试仍返回 422，另查了 mindspore-ai。上轮 56 条中 55 条复核通过，Orca v1.4.325 的发布接口返回 404，标签仍在，保留原记录。"
+      "checked_at": "2026-12-30T17:30:17.000Z",
+      "error": "已分批查询 13 个组织，其中 12 个成功。mindspore-lab 重试仍返回 422，另检索了 mindspore-ai。上轮 76 条中 74 条已核对链接和时间。Orca 1.4.325 与 Agent WeChat 4.18.0 的发布接口返回 404，标签仍在，保留原记录。"
     },
     {
       "id": "x",
       "mode": "index",
       "status": "partial",
-      "count": 7,
-      "checked_at": "2026-12-29T17:15:16.000Z",
+      "count": 8,
+      "checked_at": "2026-12-30T17:30:17.000Z",
       "handles_searched": 96,
-      "error": "按配置分组检索 96 个账号。上轮 78 个链接均核对作者路径和状态 ID 时间，X 直连返回 403，部分原帖缺少可读索引副本。"
+      "error": "按配置分组检索 96 个账号。上轮 93 条链接均已核对作者路径和状态 ID 时间，X 直连返回 403，部分旧帖的公开索引副本不可用。"
     },
     {
       "id": "field-x",
       "mode": "index",
       "status": "partial",
-      "count": 27,
-      "checked_at": "2026-12-29T17:15:16.000Z",
-      "deep_group": 3,
+      "count": 31,
+      "checked_at": "2026-12-30T17:30:17.000Z",
+      "deep_group": 4,
       "deep_attempted": 16,
-      "deep_checked": 12,
-      "deep_failed": 4,
+      "deep_checked": 9,
+      "deep_failed": 7,
       "failed_handles": [
+        "DrJimFan",
+        "DarioAmodei",
+        "NoamShazeer",
+        "marc_louvion",
+        "Tim_Dettmers",
+        "jimkxa",
+        "tonyzzhao",
         "lilianweng",
         "danielaamodei",
         "OriolVinyalsML",
@@ -48,18 +55,488 @@
         "justinlin610",
         "agermanidis"
       ],
-      "error": "轮值组 16 人均逐人检索，12 人查到近七日原帖、团队资料或署名论文，4 人缺少可核实的近期材料。另补查上轮 14 个缺口，核实 2 人，仍有 12 个待复核。未将旧账号字符串与 pduan 合并。"
+      "error": "轮值组 16 人均逐人检索，9 人查到近七日公开原帖，7 人未取得足以核实的近期材料。另补查上轮 16 个缺口，仍待复核。未将旧字符串与 pduan 合并。"
     },
     {
       "id": "x-discovery",
       "mode": "index",
       "status": "partial",
-      "count": 59,
-      "checked_at": "2026-12-29T17:15:16.000Z",
-      "error": "已用中英文主题搜索、FollowAtlas、NEWS21、Launch Archive 和项目原文反查，回看上轮 42 名名单外作者。Advance Intelligence 的 12 月 26、27、29 日归档返回 404。"
+      "count": 71,
+      "checked_at": "2026-12-30T17:30:17.000Z",
+      "error": "通过中英文主题检索、项目原文、FollowAtlas、NEWS21 和 Launch Archive 反查，回看上轮 50 名名单外作者。Advance Intelligence 的 12 月 26、27、30 日归档返回 404。"
     }
   ],
   "items": [
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "InternLM/lmdeploy",
+      "company": "InternLM",
+      "region": "cn",
+      "url": "https://github.com/InternLM/lmdeploy/commit/39ae1e1e3d7a8e14a7722dc1776d64fadc8b4f42",
+      "published_at": "2026-12-30T15:50:54.000Z",
+      "title_zh": "LMDeploy 可按来源统计提示词复用和重复计算",
+      "summary_zh": "新增推理指标区分已复用的提示词元和需要重复处理的预填充工作量，便于定位额外计算开销。",
+      "evidence_url": "https://github.com/InternLM/lmdeploy",
+      "topics": [
+        "ai",
+        "chips",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "stablyai/orca",
+      "company": "Orca",
+      "region": "global",
+      "url": "https://github.com/stablyai/orca/releases/tag/v1.4.328",
+      "published_at": "2026-12-30T14:57:26.000Z",
+      "title_zh": "Orca 1.4.328 支持安装自定义编程智能体",
+      "summary_zh": "用户可在设置中接入支持 ACP 或命令行的智能体。移动版首页也增加了独立的工作区标签。",
+      "evidence_url": "https://github.com/stablyai/orca",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "Tencent/ncnn",
+      "company": "腾讯",
+      "region": "cn",
+      "url": "https://github.com/Tencent/ncnn/commit/32c953ce3f7b9c7afba4e223d4982eead955a3eb",
+      "published_at": "2026-12-30T14:56:23.000Z",
+      "title_zh": "腾讯 ncnn 为 ARM 加入 Flash Attention 和持久化 KV 缓存",
+      "summary_zh": "这次提交更新了缩放点积注意力算子，加入 ARM 优化路径，并允许 CPU 在多次计算间保留键值缓存。",
+      "evidence_url": "https://github.com/Tencent/ncnn",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "sgl-project/sglang",
+      "company": "SGLang",
+      "region": "global",
+      "url": "https://github.com/sgl-project/sglang/commit/576445ce042534992051691e10e42d5f41e78838",
+      "published_at": "2026-12-30T14:36:59.000Z",
+      "title_zh": "SGLang 缩小 DeepSeek V4.1 Flash 解码时的评分范围",
+      "summary_zh": "在英伟达 Hopper 上，解码阶段只给候选分块打分，减少对其他分块的计算。",
+      "evidence_url": "https://github.com/sgl-project/sglang",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "vllm-project/vllm",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm/commit/4d0abd8808c5996d65fcbf9a57de77a47af1b82c",
+      "published_at": "2026-12-30T14:26:58.000Z",
+      "title_zh": "vLLM 接入 LLaVA-OneVision 2.5",
+      "summary_zh": "新增该多模态模型的推理实现，并将其加入框架的模型注册表。",
+      "evidence_url": "https://github.com/vllm-project/vllm",
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "vllm-project/vllm",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm/commit/5b435fc4b0d7556a23fe173e9631482a2af13152",
+      "published_at": "2026-12-30T14:05:11.000Z",
+      "title_zh": "vLLM 为 Ergo 模型加入流水线并行",
+      "summary_zh": "推理时可以把模型的不同阶段分配给不同设备。项目同时加入并行结果一致性测试。",
+      "evidence_url": "https://github.com/vllm-project/vllm",
+      "topics": [
+        "ai",
+        "chips",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "sgl-project/sglang",
+      "company": "SGLang",
+      "region": "global",
+      "url": "https://github.com/sgl-project/sglang/commit/bab3ddd0d0a280e9370d0101e43f0f0c8c3f459e",
+      "published_at": "2026-12-30T13:55:29.000Z",
+      "title_zh": "SGLang 为 GLM LoopLM 加入稀疏注意力算子",
+      "summary_zh": "此次合并包括双缓存区稀疏 MLA、DSA 索引、MXFP8 矩阵乘法和混合专家算子。",
+      "evidence_url": "https://github.com/sgl-project/sglang",
+      "topics": [
+        "ai",
+        "chips",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "ggml-org/llama.cpp",
+      "company": "llama.cpp",
+      "region": "global",
+      "url": "https://github.com/ggml-org/llama.cpp/commit/ec7af13de12a373754a5e3116bd18fa3d115d39d",
+      "published_at": "2026-12-30T13:42:59.000Z",
+      "title_zh": "llama.cpp 为英特尔 Xe2 优化 Vulkan 注意力计算",
+      "summary_zh": "Vulkan 后端增加可复用数据分块的 Flash Attention 着色器，并更新对应的后端测试。",
+      "evidence_url": "https://github.com/ggml-org/llama.cpp",
+      "topics": [
+        "ai",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "AgentlyLabs/OpenFactory",
+      "company": "OpenFactory",
+      "region": "global",
+      "url": "https://github.com/AgentlyLabs/OpenFactory/releases/tag/v1.30.0",
+      "published_at": "2026-12-30T13:24:27.000Z",
+      "title_zh": "OpenFactory 1.30.0 支持定时启动工作流",
+      "summary_zh": "用户可在工作流页面指定重复执行时间，并限制最晚启动时间和智能体可用的工作时长。",
+      "evidence_url": "https://github.com/AgentlyLabs/OpenFactory",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "opendatalab/MinerU",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/MinerU/releases/tag/mineru-4.5.8-released",
+      "published_at": "2026-12-30T12:35:21.000Z",
+      "title_zh": "MinerU 4.5.8 改进混合方向扫描件和跨行表格识别",
+      "summary_zh": "横向表格转正后，系统会回看原图核对页码。解析 PDF 时还会利用表格线、行底色与文字位置找回漏识别的表格。",
+      "evidence_url": "https://github.com/opendatalab/MinerU",
+      "topics": [
+        "ai",
+        "product",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "modelscope/ms-swift",
+      "company": "ModelScope",
+      "region": "cn",
+      "url": "https://github.com/modelscope/ms-swift/commit/3e34a17f18b84ed87152bb7f01430e8b723c1e38",
+      "published_at": "2026-12-30T11:18:38.000Z",
+      "title_zh": "MS-SWIFT 部署 LFM3-VL 时支持视频输入",
+      "summary_zh": "v4 和 v5 两条版本线都为通过 vLLM 部署的 LFM3-VL 加入了视频输入处理。",
+      "evidence_url": "https://github.com/modelscope/ms-swift",
+      "topics": [
+        "ai",
+        "model",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/Alibaba_Qwen/status/2138184689110405281",
+      "published_at": "2026-12-30T08:05:30.091Z",
+      "title_zh": "阿里发布 Qwen-Image-3.5，支持多轮图像编辑",
+      "summary_zh": "新版支持文生图和图生图。团队称，多次编辑同一张图片时，模型能更好地保留用户没要求改动的部分。",
+      "handle": "Alibaba_Qwen",
+      "person": "Qwen",
+      "org": "阿里通义 / Qwen",
+      "evidence_url": "https://nitter.gq/Alibaba_Qwen/status/2138184689110405281",
+      "cross_url": "https://qwen.ai/blog?id=qwen-image-3.5",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "company": "Ombori",
+      "region": "global",
+      "url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "published_at": "2026-12-30T07:15:03.000Z",
+      "title_zh": "Ombori 发布面向 Blackwell 显卡的 DeepSeek V4.1 Flash 推理引擎",
+      "summary_zh": "项目使用 Rust 和 CUDA 实现多卡推理，针对 1214 版模型，并给出四张 RTX PRO 6000 Blackwell Max-Q 上的测试记录。",
+      "evidence_url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "topics": [
+        "ai",
+        "chips",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "PaddlePaddle/PaddleFormers",
+      "company": "飞桨",
+      "region": "cn",
+      "url": "https://github.com/PaddlePaddle/PaddleFormers/commit/39bb612b1c970c6f5d4ea523cf42a2b733d6cac7",
+      "published_at": "2026-12-30T07:02:04.000Z",
+      "title_zh": "PaddleFormers 接入 LLaVA-OneVision 1.5",
+      "summary_zh": "项目合入该多模态模型的适配代码，并补充模型配置和运行测试。",
+      "evidence_url": "https://github.com/PaddlePaddle/PaddleFormers",
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/boosterobotics/status/2138143376545636701",
+      "published_at": "2026-12-30T05:21:20.408Z",
+      "title_zh": "加速进化展示 T2 在仿真中将八把椅子推回桌下",
+      "summary_zh": "团队称，T2 在 MuJoCo 中依靠头部双目相机和本体感知完成任务。团队在预训练全身控制器上编写了任务代码，没有针对收椅子另行训练。",
+      "handle": "boosterobotics",
+      "person": "Booster Robotics",
+      "org": "加速进化",
+      "evidence_url": "https://teapawt.net/boosterobotics/status/2138143376545636701",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "robotics",
+        "research"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "QwenLM/qwen-code",
+      "company": "Qwen",
+      "region": "cn",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0",
+      "published_at": "2026-12-30T05:02:05.000Z",
+      "title_zh": "Qwen Code 0.35.0 允许把排队消息立即送入当前任务",
+      "summary_zh": "用户可以打断正在生成的回复，立即发送一条或全部待发消息。新版也支持按工作区查找并释放空闲运行环境。",
+      "evidence_url": "https://github.com/QwenLM/qwen-code",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/MOSS_Global/status/2138114091411722628",
+      "published_at": "2026-12-30T03:24:58.288Z",
+      "title_zh": "模思智能在 Mac 版 MosMos 测试语音操控电脑",
+      "summary_zh": "Mossdive 基于 MOSS-Live，可在查看屏幕和与用户交谈的同时点击、输入文字和切换应用。目前功能处于 macOS 测试阶段。",
+      "handle": "MOSS_Global",
+      "person": "MOSS",
+      "org": "模思智能",
+      "evidence_url": "https://launcharchive.ai/launches/mossdive--x_2138114091411722628",
+      "cross_url": "https://mosmos.io/",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "product",
+        "developer"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/pduan/status/2138100394152894872",
+      "published_at": "2026-12-30T02:30:32.607Z",
+      "title_zh": "特斯拉工程负责人称 Robotaxi 自动驾驶里程达到两千万英里",
+      "summary_zh": "Phil Duan 公布了车队的累计里程，未单列其中有多少里程是在没有安全员的情况下完成的。",
+      "handle": "pduan",
+      "person": "Phil Duan",
+      "org": "Tesla · Robotaxi",
+      "evidence_url": "https://teapawt.org/pduan/status/2138100394152894872",
+      "cross_url": "https://gettesla.com/articles/tesla-says-robotaxi-fleet-passed-20-million-autonomous-miles",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "robotics",
+        "company"
+      ],
+      "reviewed": true,
+      "beat": "具身与机器人"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/mitsuhiko/status/2138074780699951161",
+      "published_at": "2026-12-30T00:48:45.884Z",
+      "title_zh": "Armin Ronacher 为 Pi Roam 开源拓竹 3D 打印插件",
+      "summary_zh": "用户可与智能体共同调整 OpenSCAD 参数并实时预览，再通过 Bambu Studio 切片。作者表示只在自己的设备上测试过。",
+      "handle": "mitsuhiko",
+      "person": "Armin Ronacher",
+      "org": "Pi Roam",
+      "evidence_url": "https://teapawt.org/mitsuhiko/status/2138074780699951161",
+      "cross_url": "https://github.com/mitsuhiko/pi-3d-printing",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "developer",
+        "product",
+        "open-source"
+      ],
+      "reviewed": true,
+      "beat": "智能体与编程"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/durov/status/2138023826835623977",
+      "published_at": "2026-12-29T21:26:17.536Z",
+      "title_zh": "Telegram 以 Apache 2.0 许可开放端侧语音识别模型 TinyASR",
+      "summary_zh": "TinyASR 覆盖 75 种语言及书写变体。每个 INT4 量化模型约需下载 30 至 38 MiB，可用于手机、桌面和浏览器。",
+      "handle": "durov",
+      "person": "Pavel Durov",
+      "org": "Telegram",
+      "evidence_url": "https://www.teapawt.org/durov/status/2138023826835623977",
+      "cross_url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/antigravity/status/2138005673271075090",
+      "published_at": "2026-12-29T20:14:09.389Z",
+      "title_zh": "Google Antigravity 支持从远程对话分支并行试验",
+      "summary_zh": "网页端可从已有对话分出新会话并使用交互式 MCP 应用。桌面端加入远程文件预览，插件可在两端同步。",
+      "handle": "antigravity",
+      "person": "Google Antigravity",
+      "org": "Google",
+      "evidence_url": "https://www.teapawt.org/antigravity/status/2138005673271075090",
+      "cross_url": "https://www.advanceintelligence.ai/2026-12-29/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/1x_tech/status/2137967623778582989",
+      "published_at": "2026-12-29T17:42:57.683Z",
+      "title_zh": "1X 开始向员工亲友中的预订用户交付 NEO",
+      "summary_zh": "1X 称，首批家庭机器人交给已预订的团队成员亲友。这批用户可体验早期版本并使用开发工具包，交付范围仍有限。",
+      "handle": "1x_tech",
+      "person": "1X",
+      "org": "1X",
+      "evidence_url": "https://www.teapawt.org/1x_tech/status/2137967623778582989",
+      "cross_url": "https://www.1x.tech/discover/1x-delivery-update",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "robotics",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/magiai_hq/status/2137963548823478397",
+      "published_at": "2026-12-29T17:26:46.138Z",
+      "title_zh": "Sand.ai 在 Higgsfield 推出 MAGI-2.5 视频模型",
+      "summary_zh": "团队称，新版改善了动作连贯性、人物表情和音效，并加强了在智能体工作流中遵循指令的能力。",
+      "handle": "magiai_hq",
+      "person": "MAGI",
+      "org": "Sand.ai",
+      "evidence_url": "https://www.teapawt.org/magiai_hq/status/2137963548823478397",
+      "cross_url": "https://higgsfield.ai/blog/magi-2-5-on-higgsfield",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/speridlabs/status/2137957621554364627",
+      "published_at": "2026-12-29T17:03:12.967Z",
+      "title_zh": "Speridlabs 发布可在单张消费级显卡运行的三维世界模型 Mundus",
+      "summary_zh": "团队称，用户可以从文字、照片或全景图生成可探索的三维场景，再继续编辑。项目页提供代码和模型下载入口。",
+      "handle": "speridlabs",
+      "person": "Speridlabs",
+      "org": "Speridlabs",
+      "evidence_url": "https://www.teapawt.org/speridlabs/status/2137957621554364627",
+      "cross_url": "https://speridlabs.com/research/mundus",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
     {
       "channel": "github",
       "mode": "commit",
@@ -75,6 +552,25 @@
         "ai",
         "developer",
         "product",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "InfRec-Cardinal/NanoSkyDive",
+      "company": "Cardinal AI Lab",
+      "region": "global",
+      "url": "https://github.com/InfRec-Cardinal/NanoSkyDive",
+      "published_at": "2026-12-29T16:52:28.000Z",
+      "title_zh": "NanoSkyDive 将桌面操作和机器人控制接入同一套接口",
+      "summary_zh": "智能体能从浏览器、桌面或机器人获取观测和动作反馈，既可直接调用机器人驱动，也可操作控制面板。",
+      "evidence_url": "https://github.com/InfRec-Cardinal/NanoSkyDive",
+      "topics": [
+        "ai",
+        "robotics",
+        "developer",
         "open-source"
       ],
       "reviewed": true
@@ -99,6 +595,67 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/hindsightdotai/status/2137949266425389059",
+      "published_at": "2026-12-29T16:30:00.949Z",
+      "title_zh": "Hindsight 推出能长期协作的智能体团队 Flywheel",
+      "summary_zh": "团队可围绕同一目标持续开展实验，把结果和后续建议保存在共享记忆中，供其他智能体接着处理。",
+      "handle": "hindsightdotai",
+      "person": "Hindsight",
+      "org": "Hindsight",
+      "evidence_url": "https://launcharchive.ai/launches/flywheel--x_2137949266425389059",
+      "cross_url": "https://hindsight.ai/blog/introducing-flywheel",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/tschellenbach/status/2137940388937937140",
+      "published_at": "2026-12-29T15:54:44.391Z",
+      "title_zh": "Stream 开源用 Go 构建语音和视频智能体的框架",
+      "summary_zh": "Stream Agents 支持文本、语音和视频交互。Thierry Schellenbach 称，团队已经用它运行内部的智能体应用。",
+      "handle": "tschellenbach",
+      "person": "Thierry Schellenbach",
+      "org": "Stream",
+      "evidence_url": "https://launcharchive.ai/launches/stream-agents--x_2137940388937937140",
+      "cross_url": "https://getstream.io/agents/docs/go/",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "luo0207/PreciseGen",
+      "company": "PreciseGen",
+      "region": "cn",
+      "url": "https://github.com/luo0207/PreciseGen",
+      "published_at": "2026-12-29T15:32:26.000Z",
+      "title_zh": "PreciseGen 发布图像生成与编辑的独立复现代码",
+      "summary_zh": "仓库提供训练、推理和示例。作者说明，这份复现的实现细节和结果可能与原研究有差异。",
+      "evidence_url": "https://github.com/luo0207/PreciseGen",
+      "topics": [
+        "ai",
+        "model",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
       "channel": "github",
       "mode": "commit",
       "repo": "vllm-project/vllm",
@@ -113,6 +670,27 @@
         "ai",
         "chips",
         "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/OpenBMB/status/2137930266375340216",
+      "published_at": "2026-12-29T15:14:30.984Z",
+      "title_zh": "OpenBMB 开放 MiniCPM-o 5.5 全双工模型权重",
+      "summary_zh": "这款混合专家模型共有 350 亿参数，每个词元约激活 30 亿参数。模型可边听、边看、边说，并在对话过程中调用工具。",
+      "handle": "OpenBMB",
+      "person": "OpenBMB",
+      "org": "OpenBMB / 面壁智能",
+      "evidence_url": "https://www.teapawt.org/OpenBMB/status/2137930266375340216",
+      "cross_url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
         "open-source"
       ],
       "reviewed": true
@@ -195,6 +773,29 @@
       "reviewed": true
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/openmys/status/2137852280418468260",
+      "published_at": "2026-12-29T10:04:37.683Z",
+      "title_zh": "开发者将 DJI Mic 3 发射器改作 Codex 语音遥控器",
+      "summary_zh": "Joseph Zhou 在开源项目 dji-vibe-mic 的基础上适配了 Mic 3 的两个实体按键，分别控制听写和发送，也能双击撤销。",
+      "handle": "openmys",
+      "person": "Joseph Zhou",
+      "org": "Vibe Mic 3",
+      "evidence_url": "https://teapawt.org/openmys/status/2137852280418468260",
+      "cross_url": "https://github.com/JosssphZhou/dji-vibe-mic",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "product",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true,
+      "beat": "硬件与空间智能"
+    },
+    {
       "channel": "github",
       "mode": "release",
       "repo": "OpenBMB/MiniCPM-o-Demo",
@@ -208,6 +809,25 @@
       "topics": [
         "ai",
         "model",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "chingswy/code2policy",
+      "company": "Code2Policy",
+      "region": "global",
+      "url": "https://github.com/chingswy/code2policy",
+      "published_at": "2026-12-29T09:52:38.000Z",
+      "title_zh": "Code2Policy 公开双臂摆放字母的视觉控制示例",
+      "summary_zh": "程序从彩色图像拟合四个字母的轮廓，再利用腕部视角判断高度，逐次选择抓取与放置动作。",
+      "evidence_url": "https://github.com/chingswy/code2policy",
+      "topics": [
+        "ai",
+        "robotics",
         "developer",
         "open-source"
       ],
@@ -292,6 +912,62 @@
     },
     {
       "channel": "github",
+      "mode": "new",
+      "repo": "Gamma-Robot/Gamma-Zero",
+      "company": "Gamma Robotics",
+      "region": "cn",
+      "url": "https://github.com/Gamma-Robot/Gamma-Zero",
+      "published_at": "2026-12-29T06:40:35.000Z",
+      "title_zh": "Gamma-Zero 公开人形机器人全身操作模型的推理代码与权重",
+      "summary_zh": "模型先预测手与物体如何交互，再生成全身动作，底层控制器以 50 赫兹跟踪动作。仓库还提供评测示例。",
+      "evidence_url": "https://github.com/Gamma-Robot/Gamma-Zero",
+      "topics": [
+        "ai",
+        "robotics",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "modelscope/ms-agent",
+      "company": "ModelScope",
+      "region": "cn",
+      "url": "https://github.com/modelscope/ms-agent/releases/tag/v1.7.1",
+      "published_at": "2026-12-29T06:30:02.000Z",
+      "title_zh": "MS-Agent 1.7.1 支持调整排队任务和插入新指令",
+      "summary_zh": "用户可以拖动消息调整顺序，也可以把排队中的消息交给正在执行任务的智能体。网页端会标出等待批准或答复的会话。",
+      "evidence_url": "https://github.com/modelscope/ms-agent",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "Everloom-129/mujoco-robot-lab",
+      "company": "MuJoCo Robot Lab",
+      "region": "global",
+      "url": "https://github.com/Everloom-129/mujoco-robot-lab",
+      "published_at": "2026-12-29T06:28:39.000Z",
+      "title_zh": "MuJoCo Robot Lab 公开机器人装配电脑硬件的仿真环境",
+      "summary_zh": "仿真任务包括插入显卡、安装内存条和连接 USB-C 线。零部件通过物理接触移动。",
+      "evidence_url": "https://github.com/Everloom-129/mujoco-robot-lab",
+      "topics": [
+        "ai",
+        "robotics",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
       "mode": "release",
       "repo": "openclaw/openclaw",
       "company": "OpenClaw",
@@ -310,6 +986,25 @@
     },
     {
       "channel": "github",
+      "mode": "new",
+      "repo": "Lazycat1119/ShareDraft",
+      "company": "ShareDraft",
+      "region": "global",
+      "url": "https://github.com/Lazycat1119/ShareDraft",
+      "published_at": "2026-12-29T03:59:59.000Z",
+      "title_zh": "ShareDraft 让不同语言模型共用推测解码的草稿模型",
+      "summary_zh": "方案冻结已训练的草稿生成核心，用三个线性接口适配不同目标模型的隐藏表示。",
+      "evidence_url": "https://github.com/Lazycat1119/ShareDraft",
+      "topics": [
+        "ai",
+        "chips",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
       "mode": "commit",
       "repo": "PaddlePaddle/PaddleFormers",
       "company": "飞桨",
@@ -322,6 +1017,25 @@
       "topics": [
         "ai",
         "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "VGDXHan/XR-RUA",
+      "company": "XR-RUA",
+      "region": "global",
+      "url": "https://github.com/VGDXHan/XR-RUA",
+      "published_at": "2026-12-29T03:21:50.000Z",
+      "title_zh": "XR-RUA 让双臂机器人执行动作时也能接收新指令",
+      "summary_zh": "系统持续更新三维场景，可分别调整两只机械臂的动作。演示中，机器人听到用户改口后放回手中的饮料，换拿另一罐。",
+      "evidence_url": "https://github.com/VGDXHan/XR-RUA",
+      "topics": [
+        "ai",
+        "robotics",
+        "developer",
         "open-source"
       ],
       "reviewed": true
@@ -615,6 +1329,28 @@
       "topics": [
         "ai",
         "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/misakagogogo/status/2137479005444210735",
+      "published_at": "2026-12-28T09:21:21.994Z",
+      "title_zh": "dji-vibe-mic 用麦克风单键控制听写、发送和撤销",
+      "summary_zh": "开发者为 DJI Mic Mini 编写了开源工具，把单击、双击和三击分别映射到三个动作，用于在 Codex 等应用中语音输入。",
+      "handle": "misakagogogo",
+      "person": "misakagogogo",
+      "org": "dji-vibe-mic",
+      "evidence_url": "https://teapawt.org/misakagogogo/status/2137479005444210735",
+      "cross_url": "https://github.com/Misakago/dji-vibe-mic",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "product",
         "open-source"
       ],
       "reviewed": true
@@ -1141,6 +1877,28 @@
       "beat": "智能体与编程"
     },
     {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/yukangchen_/status/2136895197141401695",
+      "published_at": "2026-12-26T18:41:31.248Z",
+      "title_zh": "NVlabs 团队披露用代码扩展阿波罗 11 号短片的成本",
+      "summary_zh": "Yukang Chen 称，团队复用原有场景，把 3 分 52 秒的影片扩到 7 分 02 秒。新增部分花费 925 美元，原片制作费用为 14,660 美元。",
+      "handle": "yukangchen_",
+      "person": "Yukang Chen",
+      "org": "NVIDIA · nano-code2video",
+      "evidence_url": "https://www.nitter.gq/yukangchen_/status/2136895197141401695",
+      "cross_url": "https://github.com/NVlabs/nanolize/tree/code2video-apollo-11",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "developer",
+        "research"
+      ],
+      "reviewed": true,
+      "beat": "多模态与视频"
+    },
+    {
       "channel": "github",
       "mode": "release",
       "repo": "Leonxlnx/cinetic",
@@ -1304,6 +2062,27 @@
         "ai",
         "chips",
         "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/levelsio/status/2136749025026326593",
+      "published_at": "2026-12-26T09:00:41.100Z",
+      "title_zh": "Pieter Levels 分享用 Astra 6.3 改造飞行游戏的实测",
+      "summary_zh": "他称，自己用约 12 小时反复调整画面和飞行物理效果。新版仍然可以和旧版玩家联机。",
+      "handle": "levelsio",
+      "person": "Pieter Levels",
+      "org": "Fly Pieter",
+      "evidence_url": "https://teapawt.org/levelsio/status/2136749025026326593",
+      "cross_url": "https://fly.pieter.com/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
       ],
       "reviewed": true
     },
@@ -1684,6 +2463,25 @@
       ],
       "reviewed": true,
       "beat": "多模态与视频"
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "langgenius/dify",
+      "company": "Dify",
+      "region": "global",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+      "published_at": "2026-12-25T04:20:58.000Z",
+      "title_zh": "Dify 1.21.1 支持从 Claude Code 或 Codex 构建和测试应用",
+      "summary_zh": "用户可为每个通过 MCP 接入的智能体单独设置访问范围，还可用语音或文字要求修改工作流画布。",
+      "evidence_url": "https://github.com/langgenius/dify",
+      "topics": [
+        "ai",
+        "developer",
+        "product",
+        "open-source"
+      ],
+      "reviewed": true
     },
     {
       "channel": "x",
