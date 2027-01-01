@@ -1,35 +1,35 @@
 {
   "version": 1,
-  "checked_at": "2026-12-31T16:44:06.000Z",
+  "checked_at": "2027-01-01T17:18:13.000Z",
   "reports": [
     {
       "id": "github",
       "mode": "api",
       "status": "partial",
-      "count": 126,
+      "count": 160,
+      "checked_at": "2027-01-01T17:18:13.000Z",
       "organizations": 13,
-      "checked_at": "2026-12-31T16:44:06.000Z",
-      "error": "13 个组织均已检索，12 个查询成功。mindspore-lab 重试仍返回 422，另检索了 mindspore-ai。上轮 99 条中 97 条的链接与时间核对通过。Orca 1.4.325 与 Agent WeChat 4.18.0 的发布接口返回 404，标签仍在，保留原记录。"
+      "error": "13 个组织均已检索，12 个查询成功。mindspore-lab 重试仍返回 422，另检索了 mindspore-ai。上轮 126 条中 124 条链接和时间核对通过。Orca 1.4.325 和 Agent WeChat 4.18.0 的发布接口返回 404，标签仍在，保留原记录。"
     },
     {
       "id": "x",
       "mode": "index",
       "status": "partial",
-      "count": 9,
-      "checked_at": "2026-12-31T16:44:06.000Z",
+      "count": 10,
+      "checked_at": "2027-01-01T17:18:13.000Z",
       "handles_searched": 96,
-      "error": "已按配置分组检索 96 个账号，并复核上轮 110 条链接的作者路径和状态 ID 时间。X 直连返回 403，部分旧帖无法从公开索引重新取得，保留原记录。"
+      "error": "已分组检索 96 个账号。上轮 126 条原帖直连均返回 403，已校验作者路径和状态 ID 时间。部分旧帖未能从公开索引重新取得，保留原记录。"
     },
     {
       "id": "field-x",
       "mode": "index",
       "status": "partial",
-      "count": 33,
-      "checked_at": "2026-12-31T16:44:06.000Z",
-      "deep_group": 5,
+      "count": 36,
+      "checked_at": "2027-01-01T17:18:13.000Z",
+      "deep_group": 0,
       "deep_attempted": 16,
-      "deep_checked": 12,
-      "deep_failed": 4,
+      "deep_checked": 5,
+      "deep_failed": 11,
       "failed_handles": [
         "demishassabis",
         "realSharonZhou",
@@ -45,7 +45,7 @@
         "danielaamodei",
         "OriolVinyalsML",
         "jiayq",
-        "andrewyng",
+        "AndrewYNg",
         "lm_zheng",
         "woosuk_k",
         "matth_lapeyre",
@@ -55,21 +55,614 @@
         "jiajunwu_cs",
         "tri_dao",
         "amanrsanger",
-        "justinlin610",
-        "agermanidis"
+        "JustinLin610",
+        "agermanidis",
+        "karpathy",
+        "JensenHuang",
+        "chelseabfinn",
+        "arankomatsuzaki",
+        "jerryjliu0",
+        "nico_jeannen",
+        "markchen90",
+        "Thom_Wolf",
+        "dylan522p",
+        "anjjei",
+        "du_yilun"
       ],
-      "error": "轮值组 16 人逐个检索，12 人查到近七日公开帖子，4 人缺少足够的近期证据。另补查上轮 23 个缺口，核实 1 人，22 个仍待复核。未将旧字符串与 pduan 合并。"
+      "error": "轮值第 0 组逐人检索 16 人，5 人查到近七日公开帖子，11 人缺少足够的近期证据。另补查上轮 26 人，均待复核。未将旧字符串与 pduan 合并。"
     },
     {
       "id": "x-discovery",
       "mode": "index",
       "status": "partial",
-      "count": 84,
-      "checked_at": "2026-12-31T16:44:06.000Z",
-      "error": "使用中英文主题检索、FollowAtlas、NEWS21、Launch Archive 及项目原文反查，回查上轮 60 名名单外作者。Advance Intelligence 的 12 月 24 至 31 日归档均返回 402。"
+      "count": 95,
+      "checked_at": "2027-01-01T17:18:13.000Z",
+      "error": "已用中英文主题、项目原文、FollowAtlas、NEWS21、Launch Archive 和 Advance Intelligence 反查，并回查上轮 68 名名单外作者。Advance Intelligence 的 12 月 26、27 日及 1 月 1 日归档返回 404。"
     }
   ],
   "items": [
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "sgl-project/sglang",
+      "company": "SGLang",
+      "region": "global",
+      "url": "https://github.com/sgl-project/sglang/commit/76baff3ad4ced427d946199f1e9eda4fc69051a1",
+      "published_at": "2027-01-01T16:42:23.000Z",
+      "title_zh": "SGLang 在 B300 上优化 MAGI-2 的视频细化计算",
+      "summary_zh": "项目将分页版 FlashAttention 4 接入 MAGI-2 细化模型的注意力计算。",
+      "evidence_url": "https://github.com/sgl-project/sglang",
+      "topics": [
+        "ai",
+        "chips",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "ggml-org/llama.cpp",
+      "company": "llama.cpp",
+      "region": "global",
+      "url": "https://github.com/ggml-org/llama.cpp/commit/afa3a90647ee245c255bbe3df90f24abf67a9c5d",
+      "published_at": "2027-01-01T16:05:27.000Z",
+      "title_zh": "llama.cpp 为两种量化专家权重加入 CUDA 矩阵乘法内核",
+      "summary_zh": "新增实现处理混合专家模型中的 Q4_K 和 Q5_K 格式权重。",
+      "evidence_url": "https://github.com/ggml-org/llama.cpp",
+      "topics": [
+        "ai",
+        "developer",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "openclaw/openclaw",
+      "company": "OpenClaw",
+      "region": "global",
+      "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.27",
+      "published_at": "2027-01-01T15:43:47.000Z",
+      "title_zh": "OpenClaw 2026.12.27 改进网关重载和首次配置",
+      "summary_zh": "网关在反复加载配置时仍可响应请求。初次设置还可通过 OpenRouter 选择免费模型。",
+      "evidence_url": "https://github.com/openclaw/openclaw",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "modelscope/ms-swift",
+      "company": "ModelScope",
+      "region": "cn",
+      "url": "https://github.com/modelscope/ms-swift/commit/7c180633819fa2a1d818d6b3d959f637b4d31892",
+      "published_at": "2027-01-01T15:37:43.000Z",
+      "title_zh": "MS-SWIFT 合并蒸馏训练中的跨卡通信",
+      "summary_zh": "Megatron 训练器会批量执行全词表生成式知识蒸馏所需的张量并行归约操作。",
+      "evidence_url": "https://github.com/modelscope/ms-swift",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "vllm-project/vllm",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm/commit/025f09c99445b966ece85537938199e56268f4b4",
+      "published_at": "2027-01-01T14:46:17.000Z",
+      "title_zh": "vLLM 为 AMD 显卡加入混合专家低精度计算路径",
+      "summary_zh": "在 ROCm 环境下，分组对齐的专家层可使用专门的四位权重、十六位激活计算路径。",
+      "evidence_url": "https://github.com/vllm-project/vllm",
+      "topics": [
+        "ai",
+        "developer",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "opendatalab/labelU",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/labelU/releases/tag/v1.6.0",
+      "published_at": "2027-01-01T14:40:55.000Z",
+      "title_zh": "LabelU 1.6.0 支持跨页按文件名查找标注样本",
+      "summary_zh": "系统在分页前筛选任务样本，并批量读取附件和预标注信息。",
+      "evidence_url": "https://github.com/opendatalab/labelU",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "SSS-Sunshine/QwenDive",
+      "company": "QwenDive",
+      "region": "global",
+      "url": "https://github.com/SSS-Sunshine/QwenDive/releases/tag/v0.8.2",
+      "published_at": "2027-01-01T14:32:34.000Z",
+      "title_zh": "QwenDive 0.8.2 加入桌面操作循环检测",
+      "summary_zh": "工具会检查目标窗口是否出现在截屏范围内，并比对最近的画面，识别反复点击却没有进展的操作。",
+      "evidence_url": "https://github.com/SSS-Sunshine/QwenDive",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "opendatalab/labelU-Kit",
+      "company": "OpenDataLab",
+      "region": "cn",
+      "url": "https://github.com/opendatalab/labelU-Kit/releases/tag/v5.13.0",
+      "published_at": "2027-01-01T13:18:15.000Z",
+      "title_zh": "LabelU Kit 5.13.0 支持同步缩放波形和标注轨道",
+      "summary_zh": "音频标注组件可同时调整两条轨道的时间尺度，方便对齐声音片段与标签。",
+      "evidence_url": "https://github.com/opendatalab/labelU-Kit",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "sgl-project/sglang",
+      "company": "SGLang",
+      "region": "global",
+      "url": "https://github.com/sgl-project/sglang/commit/972a1b357ef1bdbc249a86551bbf1c505c447f42",
+      "published_at": "2027-01-01T11:44:54.000Z",
+      "title_zh": "SGLang 支持自动查找 MAGI-2 权重和配套编解码器",
+      "summary_zh": "加载 Hugging Face 上的 MAGI-2 检查点时，推理框架可自动定位所需的配套文件。",
+      "evidence_url": "https://github.com/sgl-project/sglang",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "company": "Ombori",
+      "region": "global",
+      "url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell/releases/tag/v0.4.0",
+      "published_at": "2027-01-01T09:38:58.000Z",
+      "title_zh": "Ombori 0.4.0 为 DeepSeek V4.1 Flash 引入混合精度专家计算",
+      "summary_zh": "面向 Blackwell 显卡的推理引擎默认使用四位权重和激活值，并以 BF16 单独处理部分离群值。",
+      "evidence_url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+      "topics": [
+        "ai",
+        "chips",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "vllm-project/vllm",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm/commit/2bd4b40edc0d99aff90c8cb5eb1e98f8824eab68",
+      "published_at": "2027-01-01T08:11:45.000Z",
+      "title_zh": "vLLM 将英伟达 Thor 纳入编译和运行时检查",
+      "summary_zh": "项目把计算能力为 SM110 的 Thor 加入 SM100 系列的适配范围，更新了多项算子的构建条件。",
+      "evidence_url": "https://github.com/vllm-project/vllm",
+      "topics": [
+        "ai",
+        "developer",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "vllm-project/vllm-omni",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm-omni/commit/4d1c76e68ed73b578feb1c0239ff59d7b9054679",
+      "published_at": "2027-01-01T07:26:39.000Z",
+      "title_zh": "vLLM-Omni 接入 Step-Audio R1.1 单轮语音流",
+      "summary_zh": "在单轮交互中，模型可分段输出语音，客户端可以边接收边播放。",
+      "evidence_url": "https://github.com/vllm-project/vllm-omni",
+      "topics": [
+        "ai",
+        "developer",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "QwenLM/qwen-code",
+      "company": "Qwen",
+      "region": "cn",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+      "published_at": "2027-01-01T07:03:35.000Z",
+      "title_zh": "Qwen Code 0.36.0 支持在托管会话中调整推理强度",
+      "summary_zh": "用户可在输入区切换推理强度或开关思考模式。网页终端重载运行环境后，已有会话也会应用新的工作区设置。",
+      "evidence_url": "https://github.com/QwenLM/qwen-code",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "alesha-pro/Tundra",
+      "company": "Tundra",
+      "region": "global",
+      "url": "https://github.com/alesha-pro/Tundra/releases/tag/v0.3.1",
+      "published_at": "2027-01-01T06:12:14.000Z",
+      "title_zh": "Tundra 0.3.1 修复 Qwen4 部分专家驻留显存时的解码问题",
+      "summary_zh": "在部分专家权重存放于系统内存的情况下，项目修正了 DFlash-2 可能变慢并改变贪心解码结果的问题。",
+      "evidence_url": "https://github.com/alesha-pro/Tundra",
+      "topics": [
+        "ai",
+        "developer",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/thsottiaux/status/2138880492208574536",
+      "published_at": "2027-01-01T06:10:22.477Z",
+      "title_zh": "Codex 团队开始批量删除误传的本地代码差异",
+      "summary_zh": "Sottiaux 称，应用曾在分析选项关闭时发送本地代码差异。团队已停用相关功能，按当前速度预计约五天完成删除。",
+      "handle": "thsottiaux",
+      "person": "Thibault Sottiaux",
+      "org": "OpenAI · Codex",
+      "evidence_url": "https://github.com/PengZoneLab/thsottiaux-Tibo-x-monitor/blob/7f2535be93c429dfb452936d5f61e2a76221da4f/latest.md",
+      "cross_url": "https://nitter.cf/thsottiaux/status/2138705110570336332",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true,
+      "beat": "智能体与编程"
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "vllm-project/vllm-omni",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm-omni/commit/477bcce8d40c11525fd063209dd80a3820aedf9b",
+      "published_at": "2027-01-01T05:39:12.000Z",
+      "title_zh": "vLLM-Omni 支持 Matrix-Game 4.0 分块渲染",
+      "summary_zh": "框架加入该模型的原生分块渲染流程，并提供对应的性能测试脚本。",
+      "evidence_url": "https://github.com/vllm-project/vllm-omni",
+      "topics": [
+        "ai",
+        "developer",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/AnthropicAI/status/2138823724597948788",
+      "published_at": "2027-01-01T02:24:48.024Z",
+      "title_zh": "Anthropic 宣布审查供应商的数据处理方式",
+      "summary_zh": "工程负责人 Rahul Patil 就两起隐私事件致歉，称公司正审查所有供应商关系，将公布审查结果和用户隐私原则。",
+      "handle": "AnthropicAI",
+      "person": "Anthropic",
+      "org": "Anthropic",
+      "evidence_url": "https://followatlas.ai/en/discover/2027-01-01",
+      "cross_url": "https://www.reuters.com/business/anthropic-audit-data-practices-vendor-ties-after-privacy-incidents-2027-01-01/",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "company",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "Tencent/AngelSlim",
+      "company": "腾讯",
+      "region": "cn",
+      "url": "https://github.com/Tencent/AngelSlim/commit/73c213ca9139612bbc1a4b311404111b84450b9b",
+      "published_at": "2027-01-01T02:21:51.000Z",
+      "title_zh": "腾讯 AngelSlim 加入流式量化诊断",
+      "summary_zh": "开发者可在训练后量化过程中逐步查看诊断指标，新实现也改进了 BF16 数据的指标计算。",
+      "evidence_url": "https://github.com/Tencent/AngelSlim",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "wenfengwang/paddock",
+      "company": "Paddock",
+      "region": "global",
+      "url": "https://github.com/wenfengwang/paddock",
+      "published_at": "2027-01-01T01:43:15.000Z",
+      "title_zh": "Paddock 让编程智能体按事件恢复工作",
+      "summary_zh": "Claude Code、Codex 或 Pi 可在独立沙箱中保留记忆和 Git 历史，收到定时任务或外部消息后继续执行。",
+      "evidence_url": "https://github.com/wenfengwang/paddock",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/AravSrinivas/status/2138791701322080523",
+      "published_at": "2027-01-01T00:17:33.080Z",
+      "title_zh": "Perplexity 称工程工具上线两周用量超过 7.5 万亿词元",
+      "summary_zh": "Srinivas 表示，该数字合计了 Perplexity for Engineering 上线后 14 天内 Mac、Windows 客户端和命令行工具的用量。",
+      "handle": "AravSrinivas",
+      "person": "Aravind Srinivas",
+      "org": "Perplexity",
+      "evidence_url": "https://followatlas.ai/en/discover/2027-01-01",
+      "cross_url": "https://www.perplexity.ai/en-GB/hub/blog/introducing-perplexity-for-engineering",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "company",
+        "developer"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/MicrosoftAI/status/2138784562813579617",
+      "published_at": "2026-12-31T23:49:11.127Z",
+      "title_zh": "微软公布 MAI Cyber 2 Flash 的防御任务推理成本",
+      "summary_zh": "微软称，在其 MDASH 漏洞发现评测中，模型效果接近 GPT-6 Cyber，模型推理成本约为后者的 11%。",
+      "handle": "MicrosoftAI",
+      "person": "Microsoft AI",
+      "org": "Microsoft AI",
+      "evidence_url": "https://www.advanceintelligence.ai/2026-12-31/all",
+      "cross_url": "https://microsoft.ai/models/mai-cyber-2-flash/",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "research"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/rauchg/status/2138758428969615707",
+      "published_at": "2026-12-31T22:05:20.333Z",
+      "title_zh": "Vercel CEO 用 Grok 5 将词元分布做成实时沙粒图",
+      "summary_zh": "Rauch 展示了基于 Vercel AI Gateway 数据的 WebGL 可视化。程序在显卡上判断鼠标指向的区域，并按落下的沙粒数合成声音。",
+      "handle": "rauchg",
+      "person": "Guillermo Rauch",
+      "org": "Vercel",
+      "evidence_url": "https://followatlas.ai/en/discover/2027-01-01",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "Enntity/sparkomni",
+      "company": "SparkOmni",
+      "region": "global",
+      "url": "https://github.com/Enntity/sparkomni/releases/tag/v0.4.1",
+      "published_at": "2026-12-31T21:45:40.000Z",
+      "title_zh": "SparkOmni 0.4.1 修正 DSpark-15 解码偏移",
+      "summary_zh": "项目修复预测头错位，并将覆盖全部 262144 个词元的稠密 FP8 注意力设为默认实现。",
+      "evidence_url": "https://github.com/Enntity/sparkomni",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/ArtificialAnlys/status/2138740972381184323",
+      "published_at": "2026-12-31T20:55:58.358Z",
+      "title_zh": "Grok 5 在 Artificial Analysis 智能指数上得到 60 分",
+      "summary_zh": "评测方称，Grok 5 比 Grok 4.7 高 25 分，与使用 xhigh 推理设置的 Gemini 4 Neon 得分相同。",
+      "handle": "ArtificialAnlys",
+      "person": "Artificial Analysis",
+      "org": "Artificial Analysis",
+      "evidence_url": "https://followatlas.ai/en/discover/2027-01-01",
+      "cross_url": "https://artificialanalysis.ai/articles/grok-5",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "research",
+        "model"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/SpaceXSI/status/2138737898082226601",
+      "published_at": "2026-12-31T20:43:45.388Z",
+      "title_zh": "Grok 5 开放测试申请",
+      "summary_zh": "SpaceXSI 公布了申请入口。官方文档说明，只有获准参加测试的账号才能在模型选择器中选用 Grok 5。",
+      "handle": "SpaceXSI",
+      "person": "SpaceX Super Intelligence",
+      "org": "SpaceXSI",
+      "evidence_url": "https://launcharchive.ai/launches/grok-5--x_2138737898082226601",
+      "cross_url": "https://docs.grok.com/build/agents-window/models/grok-5-beta",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "GESS32/verso",
+      "company": "Verso",
+      "region": "global",
+      "url": "https://github.com/GESS32/verso/releases/tag/station-v0.1.1",
+      "published_at": "2026-12-31T19:19:54.000Z",
+      "title_zh": "Verso 更新设备授权的撤销方式",
+      "summary_zh": "在 Station 0.1.1 中，撤销一台设备的访问权会一并撤销由它新增的设备权限。升级前的配对关系需要另行核对。",
+      "evidence_url": "https://github.com/GESS32/verso",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/river_ai_inc/status/2138699333369495631",
+      "published_at": "2026-12-31T18:10:30.844Z",
+      "title_zh": "River AI 开放 2.66 万亿参数的 River-1-Base 权重",
+      "summary_zh": "这是预训练基础模型，每个词元激活 528 亿参数，原生上下文窗口为 100 万词元。",
+      "handle": "river_ai_inc",
+      "person": "River AI",
+      "org": "River AI",
+      "evidence_url": "https://launcharchive.ai/launches/river-1-base--x_2138699333369495631",
+      "cross_url": "https://huggingface.co/riverai-org/River-1-Base",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/arcee_ai/status/2138692430514008386",
+      "published_at": "2026-12-31T17:43:05.075Z",
+      "title_zh": "Arcee AI 推出可并行运行编程智能体的 Taskling",
+      "summary_zh": "macOS 和 Linux 测试版可在同一会话中组合多个模型，让智能体在独立的 Git 工作树中分头处理任务。",
+      "handle": "arcee_ai",
+      "person": "Arcee AI",
+      "org": "Arcee AI",
+      "evidence_url": "https://launcharchive.ai/launches/taskling--x_2138692430514008386",
+      "cross_url": "https://www.arcee.ai/taskling",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/superalesha/status/2138691143361790267",
+      "published_at": "2026-12-31T17:37:58.194Z",
+      "title_zh": "Tundra 0.3.0 为 Ampere 显卡引入 FROST 量化格式",
+      "summary_zh": "开发者称，新格式可直接使用 RTX 3090 等显卡的 INT8 张量核心，省去先将权重解包为 FP16 的步骤。",
+      "handle": "superalesha",
+      "person": "Alexey Fateev",
+      "org": "Tundra",
+      "evidence_url": "https://followatlas.ai/en/discover/2027-01-01",
+      "cross_url": "https://github.com/alesha-pro/Tundra",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "developer",
+        "open-source",
+        "chips"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/Tesla/status/2138675713834365309",
+      "published_at": "2026-12-31T16:36:39.508Z",
+      "title_zh": "特斯拉展示第三代 Optimus 人形机器人",
+      "summary_zh": "特斯拉称，演示中的动作由机器人依靠自身摄像头和机载计算完成，全程未使用远程操控。",
+      "handle": "Tesla",
+      "person": "Tesla",
+      "org": "Tesla",
+      "evidence_url": "https://launcharchive.ai/launches/optimus-gen-3--x_2138675713834365309",
+      "cross_url": "https://www.advanceintelligence.ai/2026-12-31/all",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "robotics",
+        "product"
+      ],
+      "reviewed": true
+    },
     {
       "channel": "github",
       "mode": "commit",
@@ -203,6 +796,44 @@
     },
     {
       "channel": "github",
+      "mode": "new",
+      "repo": "Meta-Stone-AI/Meta-Infer",
+      "company": "Meta-Stone-AI",
+      "region": "global",
+      "url": "https://github.com/Meta-Stone-AI/Meta-Infer",
+      "published_at": "2026-12-31T12:30:36.000Z",
+      "title_zh": "Meta-Infer 面向通过 PCIe 连接的显卡优化长上下文推理",
+      "summary_zh": "引擎结合低比特通信和 KV 缓存压缩，支持在不同主机上分别执行预填充和解码。",
+      "evidence_url": "https://github.com/Meta-Stone-AI/Meta-Infer",
+      "topics": [
+        "ai",
+        "chips",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "qio3/SceneAnything",
+      "company": "qio3",
+      "region": "global",
+      "url": "https://github.com/qio3/SceneAnything",
+      "published_at": "2026-12-31T11:09:33.000Z",
+      "title_zh": "独立开发者复现从视频重建 Blender 场景的方法",
+      "summary_zh": "该项目参考 SceneAnything 论文，让智能体估计相机位置和物体尺寸，再生成可编辑的三维场景。",
+      "evidence_url": "https://github.com/qio3/SceneAnything",
+      "topics": [
+        "ai",
+        "developer",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
       "mode": "commit",
       "repo": "InternLM/lmdeploy",
       "company": "InternLM",
@@ -233,6 +864,25 @@
       "evidence_url": "https://github.com/stablyai/orca",
       "topics": [
         "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "release",
+      "repo": "vllm-project/vllm-omni",
+      "company": "vLLM",
+      "region": "global",
+      "url": "https://github.com/vllm-project/vllm-omni/releases/tag/v0.36.0",
+      "published_at": "2026-12-31T09:51:10.000Z",
+      "title_zh": "vLLM-Omni 0.36.0 为实时接口加入转写和同声传译",
+      "summary_zh": "该版实验性支持 MiniCPM-o 5.5，并接入 Vidu S3 的交互式视频生成和编辑。",
+      "evidence_url": "https://github.com/vllm-project/vllm-omni",
+      "topics": [
+        "ai",
+        "model",
         "developer",
         "open-source"
       ],
@@ -272,6 +922,46 @@
         "ai",
         "developer",
         "product",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "cn",
+      "url": "https://x.com/ArtificialAnlys/status/2138558499407749511",
+      "published_at": "2026-12-31T08:50:53.411Z",
+      "title_zh": "Qwen Audio 4 Live 测试版在语音对话评测中得到 88.9 分",
+      "summary_zh": "Artificial Analysis 将其排在语音到语音指数第五，测得首段音频延迟为 1.76 秒，每小时音频输入价格为 2.34 美元。",
+      "handle": "ArtificialAnlys",
+      "person": "Artificial Analysis",
+      "org": "Artificial Analysis",
+      "evidence_url": "https://followatlas.ai/en/discover/2026-12-31",
+      "cross_url": "https://artificialanalysis.ai/speech-to-speech",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "model",
+        "research"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "omnimind-ai/plica",
+      "company": "Plica",
+      "region": "global",
+      "url": "https://github.com/omnimind-ai/plica",
+      "published_at": "2026-12-31T08:11:28.000Z",
+      "title_zh": "Plica 将 MAGI-2 推理带到 DGX Spark 和 Jetson AGX Thor",
+      "summary_zh": "显卡计算当前层时，程序从固态硬盘预读下一层权重，减少需要同时驻留内存的模型数据。",
+      "evidence_url": "https://github.com/omnimind-ai/plica",
+      "topics": [
+        "ai",
+        "chips",
+        "developer",
         "open-source"
       ],
       "reviewed": true
@@ -335,6 +1025,25 @@
     {
       "channel": "github",
       "mode": "new",
+      "repo": "VistaSim/VistaSim",
+      "company": "VistaSim",
+      "region": "global",
+      "url": "https://github.com/VistaSim/VistaSim",
+      "published_at": "2026-12-31T07:00:17.000Z",
+      "title_zh": "VistaSim 发布面向宇树 G1 的仿真场景编辑工具",
+      "summary_zh": "首版包含 Studio 和浏览器界面，研究者可以改变物体布局和光照，比较机器人在不同环境中的任务表现。",
+      "evidence_url": "https://github.com/VistaSim/VistaSim",
+      "topics": [
+        "ai",
+        "robotics",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
       "repo": "SenseTime-FVG/Code2Omni",
       "company": "商汤",
       "region": "cn",
@@ -387,6 +1096,44 @@
         "ai",
         "chips",
         "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "KinGao294/voicedive",
+      "company": "VoiceDive",
+      "region": "global",
+      "url": "https://github.com/KinGao294/voicedive",
+      "published_at": "2026-12-31T04:28:19.000Z",
+      "title_zh": "VoiceDive 开源 Mac 语音操控工具",
+      "summary_zh": "这款 Swift 工具通过 OpenRouter 接入模型，用户可以用语音操作桌面应用并添加自定义词汇。",
+      "evidence_url": "https://github.com/KinGao294/voicedive",
+      "topics": [
+        "ai",
+        "product",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "LagrangeX-AI/lagrange-agentic-os",
+      "company": "LagrangeX-AI",
+      "region": "global",
+      "url": "https://github.com/LagrangeX-AI/lagrange-agentic-os",
+      "published_at": "2026-12-31T04:26:27.000Z",
+      "title_zh": "Lagrange Agentic OS 分步跟踪机器人指令执行",
+      "summary_zh": "运行时分别记录指令下发、设备执行和任务完成状态，支持在回执延迟或中断后核验进度并恢复任务。",
+      "evidence_url": "https://github.com/LagrangeX-AI/lagrange-agentic-os",
+      "topics": [
+        "ai",
+        "developer",
+        "robotics",
         "open-source"
       ],
       "reviewed": true
@@ -614,6 +1361,25 @@
     },
     {
       "channel": "github",
+      "mode": "commit",
+      "repo": "microsoft/TRELLIS.3",
+      "company": "微软",
+      "region": "global",
+      "url": "https://github.com/microsoft/TRELLIS.3/commit/a278c108497bd09451c2e6357ac18c81d29e7a83",
+      "published_at": "2026-12-30T18:56:37.000Z",
+      "title_zh": "微软发布 TRELLIS.3 三维形状生成推理代码",
+      "summary_zh": "仓库提供形状生成实现和网络结构配置。项目说明称，预训练权重仍待批准发布。",
+      "evidence_url": "https://github.com/microsoft/TRELLIS.3",
+      "topics": [
+        "ai",
+        "model",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
       "mode": "new",
       "repo": "DeadInternetStudios/wet-pixels",
       "company": "Dead Internet Studios",
@@ -722,6 +1488,25 @@
       "topics": [
         "ai",
         "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "primorLee/Game2Sim",
+      "company": "Game2Sim",
+      "region": "global",
+      "url": "https://github.com/primorLee/Game2Sim",
+      "published_at": "2026-12-30T14:42:54.000Z",
+      "title_zh": "Game2Sim 用游戏构建机器人长任务测试环境",
+      "summary_zh": "项目按能力整理了 53 款候选游戏，并以其中一款改编的十个关卡演示如何构建评测。",
+      "evidence_url": "https://github.com/primorLee/Game2Sim",
+      "topics": [
+        "ai",
+        "robotics",
+        "research",
         "open-source"
       ],
       "reviewed": true
@@ -931,6 +1716,25 @@
       "reviewed": true
     },
     {
+      "channel": "github",
+      "mode": "new",
+      "repo": "lyf0801/RGBT-ZeroShot-Bench",
+      "company": "RGBT-ZeroShot-Bench",
+      "region": "cn",
+      "url": "https://github.com/lyf0801/RGBT-ZeroShot-Bench",
+      "published_at": "2026-12-30T08:35:27.000Z",
+      "title_zh": "研究团队开放可见光与热成像联合定位评测工具",
+      "summary_zh": "项目提供模型适配器和评测脚本，测试多模态大模型能否在无需针对任务训练的情况下按文字描述定位目标。",
+      "evidence_url": "https://github.com/lyf0801/RGBT-ZeroShot-Bench",
+      "topics": [
+        "ai",
+        "research",
+        "model",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
       "channel": "x",
       "mode": "index",
       "region": "cn",
@@ -1048,6 +1852,24 @@
       "reviewed": true
     },
     {
+      "channel": "github",
+      "mode": "release",
+      "repo": "volcengine/ark-cli",
+      "company": "火山引擎",
+      "region": "cn",
+      "url": "https://github.com/volcengine/ark-cli/releases/tag/v1.0.114",
+      "published_at": "2026-12-30T03:16:41.000Z",
+      "title_zh": "火山方舟命令行工具加入账单汇总",
+      "summary_zh": "Ark CLI 1.0.114 可按账期、产品和币种统计应付金额，并按推理接入点或项目筛选。",
+      "evidence_url": "https://github.com/volcengine/ark-cli",
+      "topics": [
+        "ai",
+        "developer",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
       "channel": "x",
       "mode": "index",
       "region": "global",
@@ -1068,6 +1890,28 @@
       ],
       "reviewed": true,
       "beat": "具身与机器人"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/simonw/status/2138085313545457866",
+      "published_at": "2026-12-30T01:30:37.110Z",
+      "title_zh": "Simon Willison 用语音控制 Bambu Studio 完成建模和打印",
+      "summary_zh": "他在 Mac 上用 OpenAI Skydive 口述简单物体的形状，让软件建模并把任务发送给 3D 打印机。",
+      "handle": "simonw",
+      "person": "Simon Willison",
+      "org": "Datasette",
+      "evidence_url": "https://followatlas.ai/en/discover/2026-12-30",
+      "cross_url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "product",
+        "developer"
+      ],
+      "reviewed": true,
+      "beat": "产品与商业化"
     },
     {
       "channel": "github",
@@ -1150,6 +1994,26 @@
         "ai",
         "developer",
         "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
+      "url": "https://x.com/leveragecpu/status/2137969962518245562",
+      "published_at": "2026-12-29T17:52:15.282Z",
+      "title_zh": "Leverage 推出可与智能体共用的团队频道",
+      "summary_zh": "频道可以共享项目上下文、文件和技能，多名成员可共同使用在云端计算机上运行的智能体。",
+      "handle": "leveragecpu",
+      "person": "Leverage Computer",
+      "org": "Leverage Computer",
+      "evidence_url": "https://launcharchive.ai/launches/leverage--x_2137969962518245562",
+      "discovery": true,
+      "topics": [
+        "ai",
+        "product",
+        "developer"
       ],
       "reviewed": true
     },
@@ -1863,6 +2727,25 @@
     },
     {
       "channel": "github",
+      "mode": "new",
+      "repo": "DAGroup-PKU/RBA-MAGI-2",
+      "company": "DAGroup-PKU",
+      "region": "cn",
+      "url": "https://github.com/DAGroup-PKU/RBA-MAGI-2",
+      "published_at": "2026-12-28T16:49:54.000Z",
+      "title_zh": "RBA-MAGI-2 为多种显卡提供音视频生成推理实现",
+      "summary_zh": "项目提供适用于 RTX PRO 6000 的 NVFP4 权重加载路径，并支持在 B300 和 Hopper 显卡上使用原版 BF16 权重。",
+      "evidence_url": "https://github.com/DAGroup-PKU/RBA-MAGI-2",
+      "topics": [
+        "ai",
+        "developer",
+        "chips",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
       "mode": "commit",
       "repo": "vllm-project/vllm",
       "company": "vLLM",
@@ -1982,6 +2865,25 @@
     },
     {
       "channel": "github",
+      "mode": "new",
+      "repo": "Alexios-M/SoloKV",
+      "company": "SoloKV",
+      "region": "global",
+      "url": "https://github.com/Alexios-M/SoloKV",
+      "published_at": "2026-12-28T15:32:30.000Z",
+      "title_zh": "SoloKV 开源跨层共享 KV 缓存的推理工具",
+      "summary_zh": "项目实现 DELOS 方法，从冻结的预训练模型中提取共享缓存，无需更新原模型权重。",
+      "evidence_url": "https://github.com/Alexios-M/SoloKV",
+      "topics": [
+        "ai",
+        "developer",
+        "research",
+        "open-source"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
       "mode": "release",
       "repo": "stablyai/orca",
       "company": "Orca",
@@ -2034,6 +2936,25 @@
         "ai",
         "developer",
         "product"
+      ],
+      "reviewed": true
+    },
+    {
+      "channel": "github",
+      "mode": "commit",
+      "repo": "Tencent/Joi-C1-Avatar",
+      "company": "腾讯",
+      "region": "cn",
+      "url": "https://github.com/Tencent/Joi-C1-Avatar/commit/98d9fcc48d7f24d5abda3df9624d126a559adef1",
+      "published_at": "2026-12-28T13:58:12.000Z",
+      "title_zh": "腾讯开放 Joi C1-Avatar Turbo 数字人推理代码",
+      "summary_zh": "项目从单张人像和实时音频生成口型同步的视频，支持在生成过程中更新语音和动作提示。",
+      "evidence_url": "https://github.com/Tencent/Joi-C1-Avatar",
+      "topics": [
+        "ai",
+        "model",
+        "developer",
+        "open-source"
       ],
       "reviewed": true
     },
@@ -2525,6 +3446,28 @@
       "channel": "x",
       "mode": "index",
       "region": "global",
+      "url": "https://x.com/deedydas/status/2137077449053676030",
+      "published_at": "2026-12-27T06:45:43.490Z",
+      "title_zh": "Deedy Das 用多个智能体查找卫星图像中的城市变迁",
+      "summary_zh": "他称，智能体用了超过 24 小时分析数十年的图像，找出了深圳扩建和路易斯安那州数据中心建设等变化。",
+      "handle": "deedydas",
+      "person": "Deedy Das",
+      "org": "Menlo Ventures",
+      "evidence_url": "https://followatlas.ai/en/discover/2026-12-27",
+      "cross_url": "https://teapawt.org/deedydas/status/2137077449053676030",
+      "discovery": false,
+      "topics": [
+        "ai",
+        "research",
+        "product"
+      ],
+      "reviewed": true,
+      "beat": "早期投资"
+    },
+    {
+      "channel": "x",
+      "mode": "index",
+      "region": "global",
       "url": "https://x.com/AravSrinivas/status/2137038547534401676",
       "published_at": "2026-12-27T04:11:08.645Z",
       "title_zh": "Perplexity CEO 称其编程智能体上线 9 天处理逾两万亿词元",
@@ -2775,6 +3718,25 @@
       ],
       "reviewed": true,
       "beat": "硬件与空间智能"
+    },
+    {
+      "channel": "github",
+      "mode": "new",
+      "repo": "skydivelight/SkydiveLight",
+      "company": "SkydiveLight",
+      "region": "global",
+      "url": "https://github.com/skydivelight/SkydiveLight",
+      "published_at": "2026-12-26T13:47:37.000Z",
+      "title_zh": "SkydiveLight 开源可实时听取语音指令的桌面智能体框架",
+      "summary_zh": "框架结合屏幕画面和双向语音交互，支持在 Windows 和 macOS 上跨应用操作。",
+      "evidence_url": "https://github.com/skydivelight/SkydiveLight",
+      "topics": [
+        "ai",
+        "developer",
+        "product",
+        "open-source"
+      ],
+      "reviewed": true
     },
     {
       "channel": "github",
